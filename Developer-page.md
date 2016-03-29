@@ -147,7 +147,7 @@ This means I will have the full rights to incorporate, distribute and/or further
 This is needed in open-source projects because you are automatically the copyright owner of your contribution by law, and I couldn't do anything with it without your permission.
 
 An example file header:
-```
-# Copyright (C) 2010 Radim Rehurek <radimrehurek@seznam.cz>
+```python
+# Copyright (C) 2016 Radim Rehurek <radim@rare-technologies.com>
 # Copyright (C) 2016 Your Name <me@gmail.com>
 ```
