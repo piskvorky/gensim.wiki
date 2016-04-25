@@ -225,3 +225,10 @@ ICML.
 ## Word Movers Distance for word2vec
 
 https://github.com/piskvorky/gensim/issues/482
+
+
+## SparseTools package
+
+A package for working with sparse matrices, built on top of scipy, optimized with Cython, memory-efficient and fast. An improvement and replacement on recently deprecated scipy's sparsetools package.
+
+Should also include faster (Cythonized) transformations between the "gensim streamed corpus" and various formats (scipy.sparse, numpy...). Similar to matutils (https://radimrehurek.com/gensim/matutils.html#gensim.matutils.corpus2csc )
