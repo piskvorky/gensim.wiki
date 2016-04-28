@@ -437,6 +437,8 @@ RaRe Technologies offers a financial reward as well as technical and academic as
 
 3. Learn modern, practical distributed project collaboration and engineering tools (git, mailing lists, continuous build, automated testing).
 
+4. A very interesting point here is adapting a Gibbs sampling paper to use Gensim's variational inference.
+
 **Deliverables**
 
 1. Code: a pull request against gensim [1] on github [2]. Gensim is an open-source Python library for Natural Language Processing. The pull request is expected to contain robust, well-tested and well-documented industry-strength implementation, not flimsy academic code. Check corner cases, summarize insights into documentation tips and examples. 
