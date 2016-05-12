@@ -5,5 +5,6 @@ May - July 2016:
 
 Nov 2016:
 - Running Gensim on Spark.
+- Reading the ouput of Spark MLLib LDA model into gensim.
 - GPU integration. Evaluation of word2veckeras.
 - Spacy integration.
