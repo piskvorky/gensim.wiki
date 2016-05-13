@@ -236,3 +236,8 @@ Should also include faster (Cythonized) transformations between the "gensim stre
 ## Glove word-embedding integration
 
 Integrate or re-write in an optimized way the glove word-embedding code by Maciej Kula (https://github.com/maciejkula/glove-python). Next step would be adding Swivel algorithm support
+
+## Automatic topic labeling
+Implement algorithm from the paper [Automatic Labeling of Multinomial Topic Models
+Qiaozhu Mei et al](http://sifaka.cs.uiuc.edu/czhai/pub/kdd07-label.pdf)
+Suggestion from [Jason Liu](http://jxnl.co/)
