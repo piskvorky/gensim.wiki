@@ -1,10 +1,12 @@
 May - July 2016:
-- Beginner doc2vec tutorial.
-- Intermediate word2vec and doc2vec tutorials based on common mailing list questions.
-- Visualisation for comparing two LDA models based on PyLDAVis.
+- ~~Beginner doc2vec tutorial.~~ See [tutorial](https://github.com/RaRe-Technologies/gensim/blob/develop/docs/notebooks/doc2vec-lee.ipynb)
+- ~~Intermediate word2vec and doc2vec tutorials based on common mailing list questions.~~ Fixed via [code warnings](https://github.com/RaRe-Technologies/gensim/pull/705).
+- Visualisation for comparing two LDA models based on PyLDAVis. Maybe rewrite in Bokeh so can keep developing in Python.
 
-Nov 2016:
-- Running Gensim on Spark.
+Jul - Nov 2016:
+- Running Gensim on Spark or Hadoop.
 - Reading the ouput of Spark MLLib LDA model into gensim.
-- GPU integration. Evaluation of word2veckeras.
-- Spacy integration.
+- GPU integration. Keras integration. Evaluation of word2veckeras.
+- SpaCy collaboration: sparsetools, common API.
+- Sklearn integration.
+- GPU part 2. TensorFlow SVD for LSI, word2vec and glove integration. Replacement of existing word2vec code.
