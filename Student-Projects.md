@@ -620,3 +620,6 @@ WordRank is a new word embedding algorithm.
 Investigate how it compares to word2vec by expanding on the approach in this [blog](http://deliprao.com/archives/124).
 
 ## BigARTM wrapper 
+## Add Montemurro and Zanette algorithm
+
+See https://github.com/RaRe-Technologies/gensim/issues/665
