@@ -274,6 +274,8 @@ RaRe Technologies offers a financial reward as well as technical and academic as
 
 ##  Supervised Latent Dirichlet Allocation
 
+**Note**: Consider integration with existing [Python sLDA](https://github.com/Savvysherpa/slda)
+
 **Background**: Supervised Latent Dirichlet Allocation (sLDA) [1] is a Natural Language Processing method based on Latent Dirichlet Allocation (LDA) [2]. It is used in predicting the number of "Likes" for a post or the number of stars in a movie review.
 
 In the vanilla LDA we treat the topic proportions for a text document as a draw from a Dirichlet distribution. We obtain the words in the document by repeatedly choosing a topic assignment from those proportions, then drawing a word from the corresponding topic. In Supervised Latent Dirichlet Allocation (sLDA), we add our target variable to the LDA model. For example, the number of stars assigned in a movie review or number of "Likes" of a post.
