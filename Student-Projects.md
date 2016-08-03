@@ -476,4 +476,6 @@ See https://github.com/RaRe-Technologies/gensim/issues/665
 
 A technique for Visualizing Large-scale and High-dimensional Data. Faster than t-SNE!
 
+Code in https://github.com/lferry007/LargeVis
+
 https://arxiv.org/abs/1602.00370
