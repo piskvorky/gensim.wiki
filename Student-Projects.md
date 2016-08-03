@@ -115,161 +115,6 @@ Proceedings of the 27th Annual Conference of the Cognitive Science Society
 
 
 
-## Topic coherence
-
-**Background**
-
-Unsupervised learning methods like Latent Dirichlet Allocation [1] and Latent Semantic Analysis [2] are attractive methods to bring structure to otherwise unstructured text data. However they give no guarantees on the interpretability of their output by humans. This interpretability can be measured by topic coherence. A good model must have high topic coherence, i.e. be understandable by humans.
-
-
-The "Agile Knowledge Engineering and Semantic Web (AKSW)" research group of Michael Röder recently found a topic coherence measure that outperforms others [3].
-
-While they released an implementation in Java [4,5], no Python implementation in Python exists.
-
-You will contribute a scalable implementation of AKSW Topic Coherence to the Python data science world. A quality implementation will be widely used in the industry.
-
-RaRe Technologies offers a financial reward as well as technical and academic assistance for completing this project. Please get in touch at student-projects@rare-technologies.com.
-
-**Goals**:
-
-1. Demonstrate understanding of topic coherence theory and practice, by describing, implementing and evaluating a scalable version of the AKSW topic coherence algorithm.
-
-2. Implement AKSW topic coherence and other coherence measures. The implementation must rely on Python's NumPy and SciPy libraries for high performance computing. Optionally implement a version that can use multiple cores on the same machine.
-
-3. Learn modern, practical distributed project collaboration and engineering tools (Git, Mailing lists, Continuous Builds, Automated Testing).
-
-**Deliverables**
-
-1. Code: a pull request against gensim [6] on github [7]. Gensim is an open-source Python library for Natural Language Processing. The pull request is expected to contain robust, well-tested and well-documented industry-strength implementation, not flimsy academic code. Check corner cases, summarize insights into documentation tips and examples.
-
-2. Report: timings and accuracy of your topic coherence implementation on the  corpora in [4]. A summary of insights into parameter selection and tuning of your topic coherence implementation. You can also evaluate AKSW topic coherence against other coherence measures, such as University of Massachussets Coherence (optional) [8].
-
-**Resources**:
-
-[1] [Blei, David M.; Ng, Andrew Y.; Jordan, Michael I (January 2003). Lafferty, John, ed. "Latent Dirichlet allocation". Journal of Machine Learning Research 3 (4–5): pp. 993–1022](http://jmlr.csail.mit.edu/papers/v3/blei03a.html)
-
-[2] Susan T. Dumais (2005). "Latent Semantic Analysis". Annual Review of Information Science and Technology 38: 188
-
-[3] [Röder, Michael, Andreas Both, and Alexander Hinneburg. "Exploring the space of topic coherence measures." Proceedings of the Eighth ACM International Conference on Web Search and Data Mining. ACM, 2015](http://svn.aksw.org/papers/2015/WSDM_Topic_Evaluation/public.pdf)
-
-[4]  [Topic coherence in Java: code and corpus](https://github.com/AKSW/Palmetto)
-
-[5] [Topic coherence web-app ] (http://palmetto.aksw.org/palmetto-webapp/)
-
-[6] [Radim Řehůřek and Petr Sojka (2010). Software framework for topic modelling with large corpora. Proc. LREC Workshop on New Challenges for NLP Frameworks](http://www.fi.muni.cz/usr/sojka/papers/lrec2010-rehurek-sojka.pdf)
-
-[7] [Gensim on github](https://github.com/piskvorky/gensim)
-
-[8] [Gensim implementation of University of Massachusets coherence](https://github.com/piskvorky/gensim/pull/311)
-
-## Performance evaluation of k-Nearest Neighbours algorithms in Text Processing
-
-**Background**: 
-k-Nearest Neighbours (kNN) is a very widely used machine learning technique. For example, it powers music recommendations at Spotify. [1]  
-
-kNN can retrieve "top-100 most similar" documents among millions in hundreds of milliseconds on a common laptop. [2] The exact kNN algorithm  scales linearly in the number of documents. However in many applications exact kNN results are not needed and approximate results obtained in sub-linear time are enough.
-
-While fast approximate kNN libraries exist [1,3,4], none of them are seamlessly integrated with a Python Natural Language Processing library. That complicates their use in industrial text processing.
-
-Writing a good and scalable k-NN library is a non-trivial task. Most academic implementations don't fit the bill [5]. Therefore you will evaluate and integrate the best library for the document similarity. It will be your contribution to the Python data science world based on an existing library. A quality implementation will be widely used in the industry.
-
-RaRe Technologies offers a financial reward as well as technical and academic assistance for completing this project. Please get in touch at student-projects@rare-technologies.com.
-
-**Goals**
-
-1. Demonstrate understanding of approximate information retrieval theory and practice by describing, implementing and evaluating an application of an approximate kNN library to text processing. Developers of all the packages mentioned above are responsive, aware of gensim and open to improvements/feedback.
-
-2. Integrate an open-source Natural Language Processing library gensim [6] with an out-of-core AkNN library.  Processing must be done in constant memory independent on the full indexed size. Optionally implement a version that can use multiple cores on the same machine. Optionally compare with a library capable of online (incremental) updates.
-
-3. Learn modern, practical distributed project collaboration and engineering tools (git, mailing lists, continuous build, automated testing).
-
-
-**Deliverables**
-
-1. Code: a pull request against gensim on github [7]. The pull request is expected to contain robust, well-tested and well-documented industry-strength implementation, not flimsy academic code. Check corner cases, summarize insights into documentation tips and examples. The integration must follow the Similarity API [8].
-
-2. Report: timings, memory use and accuracy of your AkNN integration on the corpus of English Wikipedia or another publicly available large text corpus. A summary of insights into parameter selection and tuning of AkNN libraries. Comparison to gensim's existing exact kNN. [2]
-
-
-**Resources**: 
-
-[1] [Spotify's Approximate kNN library Annoy](https://github.com/spotify/annoy)
-
-[2] [Gensim linear exact kNN](http://radimrehurek.com/gensim/similarities/docsim.html)
-
-[3] [NearPy Approximate kNN library](http://nearpy.io/)
-
-[4] Wei Dong, Moses Charikar, Kai Li. Efficient K-Nearest Neighbor Graph Construction for Generic Similarity Measures. WWW 2011 [kgraph Approximate kNN library](http://www.kgraph.org/)
-
-[5] [Performance shootout of Nearest Neighbours Contestants](http://radimrehurek.com/2013/12/performance-shootout-of-nearest-neighbours-contestants/#survivors)
-
-[6] [Radim Řehůřek and Petr Sojka (2010). Software framework for topic modelling with large corpora. Proc. LREC Workshop on New Challenges for NLP Frameworks](http://www.fi.muni.cz/usr/sojka/papers/lrec2010-rehurek-sojka.pdf)
-
-[7] [Gensim on github](https://github.com/piskvorky/gensim)
-
-[8] [Gensim similiarity API](http://radimrehurek.com/gensim/similarities/docsim.html)
-
-[9] [Github ticket #51](https://github.com/piskvorky/gensim/issues/51) has some theoretical pointers; this [benchmark](http://radimrehurek.com/2014/01/performance-shootout-of-nearest-neighbours-querying/) of kNN libraries on Wikipedia data (~3.5 million documents) has practical code and an ecosystem summary
-
-
-
-
-
-
-
-##  Dynamic Topic Models
-
-**Background**: Dynamic topic models [1,2,3,4] are used to analyze the evolution of topics of a collection of documents over time. For example, by analyzing the famous academic journal "Science" over last 120 years one can see the evolution of Atomic Physics. This topic gradually drops the word "matter" and picks up "quantum" [5].
-
-This family of models was proposed by David Blei and John Lafferty [4]. It is an extension to Latent Dirichlet Allocation (LDA) [6] that can handle sequential documents.
-
-While there is an academic implementation in C++ [7], no practical implementation exists. You will contribute a scalable implementation of DTM to the Python data science world. A quality implementation will be widely used in the industry.
-
-RaRe Technologies offers a financial reward as well as technical and academic assistance for completing this project.  Please get in touch at student-projects@rare-technologies.com.
-
-**Goals**
-
-1. Demonstrate understanding of topic modeling theory and practice by describing, implementing and evaluating Dynamic Topic Modelling.
-
-2. Implement a streamed DTM that is capable of online (incremental) updates.  Processing must be done in mini-batches of training samples, in constant memory independent on the full training set size. The implementation must rely on Python's NumPy and SciPy libraries for high performance computing. Optionally implement a version that can use multiple cores on the same machine. 
-
-3. Learn modern, practical distributed project collaboration and engineering tools (git, mailing lists, continuous build, automated testing).
-
-
-**Deliverables**
-
-1. Code: a pull request against gensim [8] on github [9]. Gensim is an open-source Python library for Natural Language Processing. The pull request is expected to contain robust, well-tested and well-documented industry-strength implementation, not flimsy academic code. Check corner cases, summarize insights into documentation tips and examples. Gensim doesn't include any support for "timed streams", or time tags, at the moment. So part of this project will be engineering a clean API for this new functionality.
-
-2. Report on timings, memory use and accuracy of your DTM implementation on a text corpus evolving through time. Include a summary of insights into parameter selection and tuning of DTM libraries. Compare to gensim's wrapper around the academic C++ DTM code. [10]
-
-
-**Resources**: 
-
-
-
-
-
-
-[1] [Dynamic Topic Models](http://en.wikipedia.org/wiki/Dynamic_topic_model)
-
-[2] [Wang, Chong, David Blei, and David Heckerman. "Continuous time dynamic topic models." arXiv preprint arXiv:1206.3298 (2012)](http://arxiv.org/pdf/1206.3298.pdf).
-
-[3] [Wang, Xuerui, and Andrew McCallum. "Topics over time: a non-Markov continuous-time model of topical trends." Proceedings of the 12th ACM SIGKDD international conference on Knowledge discovery and data mining. ACM, 2006](https://people.cs.umass.edu/~mccallum/papers/tot-kdd06.pdf).
-
-[4] [Blei, David M., and John D. Lafferty. "Dynamic topic models." Proceedings of the 23rd international conference on Machine learning. ACM, 2006](http://repository.cmu.edu/cgi/viewcontent.cgi?article=2036&context=compsci)
-
-[5] [David M. Blei and John D. Lafferty "Modeling the Evolution of Science" [interactive topic browser](http://topics.cs.princeton.edu/Science/)
-
-[6] [Blei, David M.; Ng, Andrew Y.; Jordan, Michael I (January 2003). Lafferty, John, ed. "Latent Dirichlet allocation". Journal of Machine Learning Research 3 (4–5): pp. 993–1022](http://jmlr.csail.mit.edu/papers/v3/blei03a.html)
-
-[7] Academic implementation of DTM on [David Blei's page](https://www.cs.princeton.edu/~blei/topicmodeling.html) and [github](https://github.com/magsilva/dtm)
-
-[8] [Radim Řehůřek and Petr Sojka (2010). Software framework for topic modelling with large corpora. Proc. LREC Workshop on New Challenges for NLP Frameworks](http://www.fi.muni.cz/usr/sojka/papers/lrec2010-rehurek-sojka.pdf)
-
-[9] [Gensim on github](https://github.com/piskvorky/gensim)
-
-[10] [Python wrapper for DTM C++ library in gensim](https://radimrehurek.com/gensim/models/dtmmodel.html)
-
 
 
 ##  Supervised Latent Dirichlet Allocation
@@ -625,3 +470,10 @@ Investigate how it compares to word2vec by expanding on the approach in this [bl
 ## Add Montemurro and Zanette algorithm
 
 See https://github.com/RaRe-Technologies/gensim/issues/665
+
+
+##LargeVis
+
+A technique for Visualizing Large-scale and High-dimensional Data. Faster than t-SNE!
+
+https://arxiv.org/abs/1602.00370
