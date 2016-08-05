@@ -479,3 +479,12 @@ A technique for Visualizing Large-scale and High-dimensional Data. Faster than t
 Code in https://github.com/lferry007/LargeVis
 
 https://arxiv.org/abs/1602.00370
+
+
+# Implement VarEmbed: Use morphology for word-embeddings
+
+Very useful in non-English languages.
+
+The paper mentions some Recurrent Neural Network code using `blocks` package.
+
+http://arxiv.org/pdf/1608.01056.pdf
