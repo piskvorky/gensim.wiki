@@ -488,3 +488,12 @@ Very useful in non-English languages.
 The paper mentions some Recurrent Neural Network code using `blocks` package.
 
 http://arxiv.org/pdf/1608.01056.pdf
+
+# Spectral LDA in Python
+
+Much better performance than current variational inference way to fit LDA.
+
+Either implement in Python or find a way to load the model trained on Spark.
+
+[Code and paper references](https://github.com/FurongHuang/SpectralLDA-TensorSpark)
+
