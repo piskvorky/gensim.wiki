@@ -497,3 +497,7 @@ Either implement in Python or find a way to load the model trained on Spark.
 
 [Code and paper references](https://github.com/FurongHuang/SpectralLDA-TensorSpark)
 
+# Intrinisic evaluation of word2vec models with QVec
+
+Shows how good your word2vec model is on specific syntactic and semantic tasks.
+Wrapper around this code https://github.com/ytsvetko/qvec
