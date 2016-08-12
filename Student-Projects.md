@@ -501,3 +501,16 @@ Either implement in Python or find a way to load the model trained on Spark.
 
 Shows how good your word2vec model is on specific syntactic and semantic tasks.
 Wrapper around this code https://github.com/ytsvetko/qvec
+
+# Word sense embedding
+
+A sense embedding is able to learn multiple representations per word capturing different word meanings. 
+
+Integrate one of existing word sense embeddings into gensim. Adagram is the best one currently.
+
+Consider:
+
+[Adagram](https://github.com/sbos/AdaGram.jl)
+
+[Sensegram](https://github.com/tudarmstadt-lt/sensegram) 
+ 
