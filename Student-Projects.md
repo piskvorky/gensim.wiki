@@ -508,6 +508,8 @@ A sense embedding is able to learn multiple representations per word capturing d
 
 Integrate one of existing word sense embeddings into gensim. Adagram is the best one currently.
 
+Low priority as rarely appears in production.
+
 Consider:
 
 [Adagram](https://github.com/sbos/AdaGram.jl)
