@@ -516,3 +516,6 @@ Consider:
 
 [Sensegram](https://github.com/tudarmstadt-lt/sensegram) 
  
+# Compare tensorflow and gensim summarizations
+
+https://research.googleblog.com/2016/08/text-summarization-with-tensorflow.html
