@@ -245,3 +245,9 @@ Suggestion from [Jason Liu](http://jxnl.co/)
 ## Joint embedding
 
 Slight modification of word2vec for the purpose of sponsored advertising. See this paper ["Joint Embedding of Query and Ad by Leveraging Implicit Feedback"](https://www.semanticscholar.org/paper/Joint-Embedding-of-Query-and-Ad-by-Leveraging-Lee-Hu/52266935a77e840ffb506b9da08becb4ced16fcd)
+
+
+## Implement OHDOCLUS – Online and Hierarchical Document Clustering
+
+See https://github.com/ruiEnca/ohDoclus
+
