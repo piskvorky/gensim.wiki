@@ -270,6 +270,8 @@ RaRe Technologies offers a financial reward as well as technical and academic as
 **Background**: Author-topic model [2] is a Natural Language Processing method
 that tells us about a person's writing. It can say how diverse is a range of topics covered by one author. It can also compare two authors and say how similar they are. 
 
+Best implementation is CVB below.
+
 The author-topic model adds information about an author into very popular Latent Dirichlet Allocation (LDA) [6] model.
 
 While there are academic implementations in Python and other languages [3, 4], they are very slow for large datasets. You will contribute a scalable implementation of Author-topic modelling to the data science world in Python. A quality implementation will be widely used in the industry.
@@ -307,6 +309,8 @@ RaRe Technologies offers a financial reward as well as technical and academic as
 [6] [Gensim on github](https://github.com/piskvorky/gensim)
 
 [7] [NIPS text corpus in MATLAB format](http://www.cs.toronto.edu/~roweis/data.html)
+
+[8] [Collapsed VB implementation](http://people.csail.mit.edu/ythomas/publications/2016AuthorTopicCVB-PRNI.pdf)
 
 
 ## Distributed computing for Latent Dirichlet Allocation
