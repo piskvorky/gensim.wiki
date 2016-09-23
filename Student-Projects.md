@@ -531,3 +531,9 @@ Translate from R into Python using existing Gensim code. Medium difficulty.
 From [gensim issue suggestion](https://github.com/RaRe-Technologies/gensim/issues/855):
 "Hi, it seems that wordspace model is very useful (http://infomap-nlp.sourceforge.net/doc/algorithm.html and https://cran.r-project.org/web/packages/wordspace/index.html). It is similar to the lsa model except that wordspace decomposes a co-occurrence matrix instead of term-document matrix."
 
+# Add cuckoo hashing to dictionary to avoid collisions
+
+Change [HashDictionary](https://github.com/RaRe-Technologies/gensim/master/gensim/corpora/hashdictionary.py) to use [cuckoo hashing](http://alex.smola.org/data/kdd2015/Cuckoo.pdf). 
+
+Hat-tip to A. Mueller
+
