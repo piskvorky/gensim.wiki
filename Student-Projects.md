@@ -537,3 +537,7 @@ Change [HashDictionary](https://github.com/RaRe-Technologies/gensim/master/gensi
 
 Hat-tip to A. Mueller
 
+# Add word embedding from "Learning Distributed Word Representations For
+Bidirectional LSTM Recurrent Neural Network" paper
+
+See [paper](https://www.aclweb.org/anthology/N/N16/N16-1064.pdf)
