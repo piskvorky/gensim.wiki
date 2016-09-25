@@ -4,6 +4,7 @@ May - July 2016:
 - Visualisation for comparing two LDA models based on PyLDAVis. Maybe rewrite in Bokeh so can keep developing in Python.
 
 Jul - Nov 2016:
+- update website on radimrehurek.com
 - Running Gensim on Spark or Hadoop.
 - Reading the ouput of Spark MLLib LDA model into gensim.
 - GPU integration. Keras integration. Evaluation of word2veckeras.
