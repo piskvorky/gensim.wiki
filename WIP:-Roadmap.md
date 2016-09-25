@@ -8,5 +8,5 @@ Jul - Nov 2016:
 - Reading the ouput of Spark MLLib LDA model into gensim.
 - GPU integration. Keras integration. Evaluation of word2veckeras.
 - SpaCy collaboration: sparsetools, common API.
-- Sklearn integration (here's how [keras does their sklearn wrappers](https://github.com/fchollet/keras/blob/master/keras/wrappers/scikit_learn.py)).
+- Sklearn integration (here's how [keras does their sklearn wrappers](https://github.com/fchollet/keras/blob/master/keras/wrappers/scikit_learn.py), add module to sklearn_contrib github repo).
 - GPU part 2. TensorFlow SVD for LSI, word2vec and glove integration. Replacement of existing word2vec code.
