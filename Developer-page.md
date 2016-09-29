@@ -9,8 +9,11 @@ Python docstrings are for an overview of the functionality, to anchor a class or
 
 **Gensim is in permanent need of better tutorials, usage examples, as well as clearer docstrings. Contributions are most welcome.**
 
+When adding a new file to the repo please add corresponding `rst` file in `docs/src`.
+
 API documentation that appears on the web is automatically generated from docstrings, via [Sphinx](http://sphinx.pocoo.org):
 
+    python setup.py install # so that autodoc can access newly added files
     cd docs/src
     make clean html 
     make upload # upload to web: need write access to radimrehurek.com
