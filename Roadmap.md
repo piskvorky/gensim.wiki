@@ -1,6 +1,6 @@
  - Collaborate with other ecosystems (spaCy, sklearn, Spark etc)
  - GPU and distributed computing
- - New neural network models
+ - New Deep Learning models
 
 
 May - July 2016:
