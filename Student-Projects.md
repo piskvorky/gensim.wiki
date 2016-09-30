@@ -1,4 +1,4 @@
-### A list of Google Summer of Code and student thesis projects for [Gensim](https://github.com/piskvorky/gensim/), a scientific Python package for efficient, large-scale topic modelling.
+### A list of student projects for a thesis or Google Summer of Code for [Gensim](https://github.com/piskvorky/gensim/), a scientific Python package for efficient, large-scale topic modeling.
 
 We offer financial reward as well as technical and academic assistance for completing these projects. Expectations are high though; read [this general summary before applying](https://wiki.python.org/moin/SummerOfCode/Expectations).
 
@@ -168,50 +168,9 @@ RaRe Technologies offers a financial reward as well as technical and academic as
 [11] [Jagarlamudi, Jagadeesh, Hal Daumé III, and Raghavendra Udupa. "Incorporating lexical priors into topic models." Proceedings of the 13th Conference of the European Chapter of the Association for Computational Linguistics. Association for Computational Linguistics, 2012 ](http://anthology.aclweb.org/P/P15/P15-1008.pdf) 
 
 
-## Online Word2Vec
+## Word Movers Distance for word2vec 
 
-
-**Background**: Word2Vec [1, 2] is a continous word representation technique for creating word vectors to capture the syntax and semantics of words. The vectors used to represent the words have many interesting features, for example `king−man+woman=queen`.
-
-This original Word2Vec algorithm can't add more words to vocabulary after an initial training. This is quite limiting for a news recommender engine encountering new words every day, for example. Many other real-world uses will benefit from being able to add new words to the vocabulary during training.
-This modification is called an online-training [3] of a Word2vec model.
-
-There is no robust implementation of Online Word2vec available in any programming language. You will contribute a scalable implementation of Online Word2Vec to the data science world in Python. A quality implementation will be widely used in the industry.
-
-RaRe Technologies offers a financial reward as well as technical and academic assistance for completing this project. Please get in touch at student-projects@rare-technologies.com.
-
-**Goals**
-
-1. Demonstrate understanding theory and practice of distributed representations of words by describing, implementing and evaluating Online word2vec.
-
-2. Implement a streamed Online word2vec that is capable of online (incremental) updates.  Processing must be done in mini-batches of training samples, in constant memory independent on the full training set size. The implementation must rely on Python's NumPy and SciPy libraries for high performance computing. Optionally implement a version that can use multiple cores on the same machine. 
-
-3. Learn modern, practical distributed project collaboration and engineering tools (git, mailing lists, continuous build, automated testing).
-
-**Deliverables**
-
-1. Code: a pull request against gensim [4] on github [5]. Gensim is an open-source Python library for Natural Language Processing. The pull request is expected to contain robust, well-tested and well-documented industry-strength implementation, not flimsy academic code. Check corner cases, summarize insights into documentation tips and examples. 
-
-2. Report: timings, memory use and accuracy of your Online word2vec using Lee corpus [6] of human similarity judgements included in gensim. A summary of insights into parameter selection and tuning of Online word2vec.
-
-**Resources**:
-[1] [Mikolov, Tomas, et al. "Efficient estimation of word representations in vector space." arXiv preprint arXiv:1301.3781 (2013)](http://arxiv.org/pdf/1301.3781v3.pdf)
-
-[2] [Gensim word2vec tutorial at Kaggle](https://www.kaggle.com/c/word2vec-nlp-tutorial/details/part-2-word-vectors)
-
-[3] [Online algorithm](https://en.wikipedia.org/wiki/Online_algorithm)
-
-[4] [Radim Řehůřek and Petr Sojka (2010). Software framework for topic modelling with large corpora. Proc. LREC Workshop on New Challenges for NLP Frameworks](http://www.fi.muni.cz/usr/sojka/papers/lrec2010-rehurek-sojka.pdf)
-
-[5] [Gensim on github](https://github.com/piskvorky/gensim)
-
-[6] Lee, M., Pincombe, B., & Welsh, M. (2005).
-An empirical evaluation of models of text document similarity.
-Proceedings of the 27th Annual Conference of the Cognitive Science Society
-
-
-
-## Word Movers Distance for word2vec
+**Already [being worked on](https://github.com/RaRe-Technologies/gensim/pull/800) by @RishabGoel**
 
 **Background**: Word2Vec [1, 2] is a continous word representation technique for creating word vectors to capture the syntax and semantics of words. The vectors used to represent the words have many interesting features, for example `king−man+woman=queen`.
 
@@ -265,6 +224,8 @@ RaRe Technologies offers a financial reward as well as technical and academic as
 
 
 ##  Author-Topic Models
+
+**Already [being worked on](https://github.com/RaRe-Technologies/gensim/pull/893) by @olavurmortensen**
 
 
 **Background**: Author-topic model [2] is a Natural Language Processing method
