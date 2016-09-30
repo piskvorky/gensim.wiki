@@ -1,5 +1,7 @@
 ### A list of student projects for a thesis or Google Summer of Code for [Gensim](https://github.com/piskvorky/gensim/), a scientific Python package for efficient, large-scale topic modeling.
 
+Projects on other topics are also possible - for example see shorter descriptions of the latest project ideas at [Ideas&Features page](https://github.com/RaRe-Technologies/gensim/wiki/Ideas-%26-Feature-proposals/).
+
 We offer financial reward as well as technical and academic assistance for completing these projects. Expectations are high though; read [this general summary before applying](https://wiki.python.org/moin/SummerOfCode/Expectations).
 
 **If you'd like to work on any of the topics below, or have your own ideas, get in touch at student-projects@rare-technologies.com.**
@@ -425,80 +427,5 @@ RaRe Technologies offers a financial reward as well as technical and academic as
 
 [12] [Gensim on github](https://github.com/piskvorky/gensim)
 
-## WordRank 
 
-WordRank is a new word embedding algorithm.
-
-Investigate how it compares to word2vec by expanding on the approach in this [blog](http://deliprao.com/archives/124).
-
-## BigARTM wrapper 
-## Add Montemurro and Zanette algorithm
-
-See https://github.com/RaRe-Technologies/gensim/issues/665
-
-
-##LargeVis
-
-A technique for Visualizing Large-scale and High-dimensional Data. Faster than t-SNE!
-
-Code in https://github.com/lferry007/LargeVis
-
-https://arxiv.org/abs/1602.00370
-
-
-# Implement VarEmbed: Use morphology for word-embeddings
-
-Very useful in non-English languages.
-
-The paper mentions some Recurrent Neural Network code using `blocks` package.
-
-http://arxiv.org/pdf/1608.01056.pdf
-
-# Spectral LDA in Python
-
-Much better performance than current variational inference way to fit LDA.
-
-Either implement in Python or find a way to load the model trained on Spark.
-
-[Code and paper references](https://github.com/FurongHuang/SpectralLDA-TensorSpark)
-
-# Intrinisic evaluation of word2vec models with QVec
-
-Shows how good your word2vec model is on specific syntactic and semantic tasks.
-Wrapper around this code https://github.com/ytsvetko/qvec
-
-# Word sense embedding
-
-A sense embedding is able to learn multiple representations per word capturing different word meanings. 
-
-Integrate one of existing word sense embeddings into gensim. Adagram is the best one currently.
-
-Low priority as rarely appears in production.
-
-Consider:
-
-[Adagram](https://github.com/sbos/AdaGram.jl)
-
-[Sensegram](https://github.com/tudarmstadt-lt/sensegram) 
- 
-# Compare tensorflow and gensim summarizations
-
-https://research.googleblog.com/2016/08/text-summarization-with-tensorflow.html
-
-# Implement Wordspace in Python
-
-Translate from R into Python using existing Gensim code. Medium difficulty.
-
-From [gensim issue suggestion](https://github.com/RaRe-Technologies/gensim/issues/855):
-"Hi, it seems that wordspace model is very useful (http://infomap-nlp.sourceforge.net/doc/algorithm.html and https://cran.r-project.org/web/packages/wordspace/index.html). It is similar to the lsa model except that wordspace decomposes a co-occurrence matrix instead of term-document matrix."
-
-# Add cuckoo hashing to dictionary to avoid collisions
-
-Change [HashDictionary](https://github.com/RaRe-Technologies/gensim/master/gensim/corpora/hashdictionary.py) to use [cuckoo hashing](http://alex.smola.org/data/kdd2015/Cuckoo.pdf). 
-
-Hat-tip to A. Mueller
-
-# Add word embedding from "Learning Distributed Word Representations For
-Bidirectional LSTM Recurrent Neural Network" paper
-
-See [paper](https://www.aclweb.org/anthology/N/N16/N16-1064.pdf)
+## Also see latest project ideas at [Ideas&Features page](https://github.com/RaRe-Technologies/gensim/wiki/Ideas-%26-Feature-proposals/)
