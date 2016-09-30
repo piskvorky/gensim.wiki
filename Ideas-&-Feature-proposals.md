@@ -1,5 +1,7 @@
 A list of ideas for new functionality and projects in [Gensim, topic modelling for humans](https://github.com/piskvorky/gensim/), a scientific Python package for efficient, large-scale topic modeling.
 
+This page contains an initial short description of a project. For longer, more academic descriptions of projects see our [Student Projects](https://github.com/RaRe-Technologies/gensim/wiki/Student-Projects) page. However, any of the projects below is fit for an Incubator project or for Google Summer of Code. We just didn't have the time yet to expand its description into a longer one.
+
 Gensim's design philosophy builds on **data streaming** to process very large datasets (larger than RAM; potentially infinite). Data points are processed one at a time, in constant RAM.
 
 This places stringent requirements on the internal algorithms used (online learning, single pass methods) as well as their implementation, to achieve top performance and robustness.
@@ -7,34 +9,6 @@ This places stringent requirements on the internal algorithms used (online learn
 If you'd like to work on any of the topics below, or have your own ideas, get in touch on the [gensim mailing list](https://groups.google.com/forum/#!forum/gensim).
 
 ---
-
-## Integrate a fast k-NN library
-
-**Background**: Gensim's scope also comprises search for topically related documents. A corpus of documents is analyzed for topics and then indexed, allowing fast queries for "most similar documents".
-
-The current implementation has linear complexity in the number of indexed documents, although with extremely low constant factors. It can retrieve "top-100 most similar" among millions of indexed documents in hundreds of milliseconds on a common laptop. The retrieved results are exact, which is an overkill in many applications: approximate results retrieved in sub-linear time may be enough.
-
-**To do**: Evaluate and integrate fast libraries for approximate k-NN search. Create a concise API that abstracts from a particular library, so that algorithms that need k-NN accept any implementation that follows this API. Create a gensim wrapper for select k-NN libraries that will follow this API.
-
-The desired API should follow the existing [Similarity](http://radimrehurek.com/gensim/similarities/docsim.html) API, but allowing existing libraries like [NearPy](http://nearpy.io/), [kgraph](http://www.kgraph.org/), [ANNoy](https://github.com/spotify/annoy) or similar to be "plugged in" as the k-NN execution engine as well.
-
-Ideally, the solution simply will wrap an existing dedicated, fast, robust library; writing a **good** and scalable k-NN library from scratch is a non-trivial task. Most academic implementations don't fit the bill; see exploration of the Python landscape and summary at http://radimrehurek.com/2013/12/performance-shootout-of-nearest-neighbours-contestants/#survivors
-
-**Resources**: Developers of all the packages mentioned above are responsive, aware of gensim and open to improvements/feedback. Gensim contains a super fast, linear scan for similarity search, which can serve as a baseline for any benchmarking and as API reference.
-
-[Github ticket #51](https://github.com/piskvorky/gensim/issues/51) has some theoretical pointers; this [benchmark](http://radimrehurek.com/2014/01/performance-shootout-of-nearest-neighbours-querying/) of kNN libraries on Wikipedia data (~3.5 million documents) has practical code and an ecosystem summary.
-
-## Distributed computing
-
-**Background**: Gensim contains distributed implementations of several algorithms. The implementations use [Pyro4](http://pythonhosted.org/Pyro4/) for network communication and are fairly low-level.
-
-**To do**: Investigate + integrate one of the higher level frameworks for distributed computation, so that gensim can plug into them without reinventing the wheel. Implement one of the algorithms in gensim in this framework: for example, adapt the distributed [online Latent Semantic Analysis](http://radimrehurek.com/gensim/models/lsimodel.html) or [online LDA](http://radimrehurek.com/gensim/models/ldamodel.html) that are already in gensim.
-
-The solution **must support online computation** (data coming as a non-repeatable stream of documents); batch processing is not enough.
-
-Integration with a framework that plays well with Python (i.e. avoids [Spark's serialisation](http://www.slideshare.net/wesm/pydata-the-next-generation) ) to disk would be better, so [Ibis](http://www.ibis-project.org/) is a good candidate.
-
-**Resources**: [Ibis](http://www.ibis-project.org/) [Celery](http://www.celeryproject.org/), [Spark](http://spark.apache.org/), [Disco](http://discoproject.org/), [Storm, Samza](http://samza.incubator.apache.org/learn/documentation/0.7.0/comparisons/storm.html). Get in touch on the [mailing list](https://groups.google.com/forum/#!forum/gensim)/[@radimrehurek](https://twitter.com/radimrehurek)/[@ogrisel](https://twitter.com/ogrisel).
 
 ## Visualizations
 
@@ -58,6 +32,33 @@ This results in runtime errors, which confuses novices. Even worse, where gensim
 **To do**: Collect/survey common newbie errors and then implement sanity checks that catch them early. This could be a method/set of methods that accept an object and check whether it's really a streamed corpus, whether it's empty, contains strange ids, ids in right order, strange feature weights... In case there's anything fishy, log a warning.
 
 **Resources**: `utils.is_corpus()` checks whether the input is a corpus, without destroying the data, in case the content is streamed and non-repeatable. Can serve as a starting point template.
+
+
+##  Model selection
+
+**Background**: Gensim strives for reasonable defaults/automatically tuned parameters, but there are usually a few knobs that can be turned for each model (such as the number of topics). Currently there is no support for automatically evaluating model quality, trying different values for these parameters. Users must write an explicit for-loop, going through desired values and recording the best performing combination.
+
+**To do**: Design an API that automates going through desired parameter values and records the best combination. Ideally, the evaluation happens in parallel, to speed things up and make better use of multicore/cluster setups.
+
+The API must support streamed input (iterables) and piping several transformations one after another, each with different set of available parameters (e.g. Dictionary's `filter_extremes` followed by TF-IDF's `normalization` followed by LSI's `num_topics`).
+
+**Resources**: Scikit-learn has a good [API for parameter grid search](http://scikit-learn.org/stable/modules/grid_search.html), including parallelization. Maybe integrate the scikit-learn search methods directly if they're powerful enough to do accept streamed data; otherwise reimplement the loops directly.
+
+Parallelization resources: [multiprocessing](https://docs.python.org/2/library/multiprocessing.html), [joblib](https://pythonhosted.org/joblib/), [celery](http://www.celeryproject.org/).
+
+
+## Distributed computing
+
+**Background**: Gensim contains distributed implementations of several algorithms. The implementations use [Pyro4](http://pythonhosted.org/Pyro4/) for network communication and are fairly low-level.
+
+**To do**: Investigate + integrate one of the higher level frameworks for distributed computation, so that gensim can plug into them without reinventing the wheel. Implement one of the algorithms in gensim in this framework: for example, adapt the distributed [online Latent Semantic Analysis](http://radimrehurek.com/gensim/models/lsimodel.html) or [online LDA](http://radimrehurek.com/gensim/models/ldamodel.html) that are already in gensim.
+
+The solution **must support online computation** (data coming as a non-repeatable stream of documents); batch processing is not enough.
+
+Integration with a framework that plays well with Python (i.e. avoids [Spark's serialisation](http://www.slideshare.net/wesm/pydata-the-next-generation) ) to disk would be better, so [Ibis](http://www.ibis-project.org/) is a good candidate.
+
+**Resources**: [Ibis](http://www.ibis-project.org/) [Celery](http://www.celeryproject.org/), [Spark](http://spark.apache.org/), [Disco](http://discoproject.org/), [Storm, Samza](http://samza.incubator.apache.org/learn/documentation/0.7.0/comparisons/storm.html). Get in touch on the [mailing list](https://groups.google.com/forum/#!forum/gensim)/[@radimrehurek](https://twitter.com/radimrehurek)/[@ogrisel](https://twitter.com/ogrisel).
+
 
 ## Distributed similarity queries
 
@@ -123,11 +124,11 @@ Evaluation can use the Lee corpus of human similarity judgements included in gen
 There's a tentative pull request on [github #107](https://github.com/piskvorky/gensim/pull/107), which is not up to gensim standards and needs further polishing/engineering.
 
 
-##  Dynamic Topic Models
+##  Dynamic Topic Models improvements
 
-**Background**: Dynamic topic models are generative models that can be used to analyze the evolution of (unobserved) topics of a collection of documents over time. This family of models was proposed by David Blei and John Lafferty and is an extension to Latent Dirichlet Allocation (LDA) that can handle sequential documents.
+**Background**: Dynamic topic models are generative models that can be used to analyze the evolution of (unobserved) topics of a collection of documents over time. This family of models was proposed by David Blei and John Lafferty and is an extension to Latent Dirichlet Allocation (LDA) that can handle sequential documents. DTM  has already been implemented in Gensim by Google Summer of Code student @bhargavvader
 
-**To do**: Implement DTM in gensim and evaluate. Optionally also implement a distributed cluster version, or a version that can use multiple cores on the same machine.
+**To do**: Implement a distributed cluster version of DTM, and a version that can use multiple cores on the same machine. Implement DIM in gensim and evaluate.
 
 Implementation must accept data in stream format (sequence of document vectors). It can use NumPy/SciPy as building blocks, pushing as much number crunching in low-level (ideally, BLAS) routines as possible.
 
@@ -145,7 +146,11 @@ Wang&McCallum: "Topics over time" [PDF](https://people.cs.umass.edu/~mccallum/pa
 
 Academic implementation of DTM on [David Blei's page](https://www.cs.princeton.edu/~blei/topicmodeling.html).
 
+Gensim implementation of [DTM](https://github.com/RaRe-Technologies/gensim/blob/develop/gensim/models/ldaseqmodel.py).
+
 ##  Author-Topic Models
+
+**Already [being worked on](https://github.com/RaRe-Technologies/gensim/pull/893) by @olavurmortensen**
 
 **Background:** A generative model for documents that extends LDA to include authorship information. Each author is associated with a multinomial distribution over topics and each topic is associated with a multinomial distribution over words. 
 
@@ -161,17 +166,6 @@ We aim for robust, industry-strength implementations in gensim, not flimsy acade
 
 Christopher Grainger [offered help](https://groups.google.com/d/msg/gensim/as9dE38r_B0/XOxVCm5yVIwJ).
 
-##  Model selection
-
-**Background**: Gensim strives for reasonable defaults/automatically tuned parameters, but there are usually a few knobs that can be turned for each model (such as the number of topics). Currently there is no support for automatically evaluating model quality, trying different values for these parameters. Users must write an explicit for-loop, going through desired values and recording the best performing combination.
-
-**To do**: Design an API that automates going through desired parameter values and records the best combination. Ideally, the evaluation happens in parallel, to speed things up and make better use of multicore/cluster setups.
-
-The API must support streamed input (iterables) and piping several transformations one after another, each with different set of available parameters (e.g. Dictionary's `filter_extremes` followed by TF-IDF's `normalization` followed by LSI's `num_topics`).
-
-**Resources**: Scikit-learn has a good [API for parameter grid search](http://scikit-learn.org/stable/modules/grid_search.html), including parallelization. Maybe integrate the scikit-learn search methods directly if they're powerful enough to do accept streamed data; otherwise reimplement the loops directly.
-
-Parallelization resources: [multiprocessing](https://docs.python.org/2/library/multiprocessing.html), [joblib](https://pythonhosted.org/joblib/), [celery](http://www.celeryproject.org/).
 
 ##  Nested Hierarchical Dirichlet Processes
 
@@ -222,9 +216,6 @@ UAI.
 Wallach, H. M. (2006). Topic modeling: beyond bag-ofwords.
 ICML.
 
-## Word Movers Distance for word2vec
-
-https://github.com/piskvorky/gensim/issues/482
 
 
 ## SparseTools package
@@ -237,7 +228,90 @@ Should also include faster (Cythonized) transformations between the "gensim stre
 
 Integrate or re-write in an optimized way the glove word-embedding code by Maciej Kula (https://github.com/maciejkula/glove-python). Next step would be adding Swivel algorithm support
 
+
+## WordRank 
+
+WordRank is a new word embedding algorithm.
+
+Investigate how it compares to word2vec by expanding on the approach in this [blog](http://deliprao.com/archives/124).
+
+## Wrapper for BigARTM Topic Modeling package
+
+See [BigARTM github page](https://github.com/bigartm/bigartm)
+
+## Add Montemurro and Zanette algorithm
+
+See https://github.com/RaRe-Technologies/gensim/issues/665
+
+
+##LargeVis
+
+A technique for Visualizing Large-scale and High-dimensional Data. Faster than t-SNE!
+
+Code in https://github.com/lferry007/LargeVis
+
+https://arxiv.org/abs/1602.00370
+
+
+# Implement VarEmbed: Use morphology for word-embeddings
+
+Very useful in non-English languages.
+
+The paper mentions some Recurrent Neural Network code using `blocks` package.
+
+http://arxiv.org/pdf/1608.01056.pdf
+
+# Spectral LDA in Python
+
+Much better performance than current variational inference way to fit LDA.
+
+Either implement in Python or find a way to load the model trained on Spark.
+
+[Code and paper references](https://github.com/FurongHuang/SpectralLDA-TensorSpark)
+
+# Intrinisic evaluation of word2vec models with QVec
+
+Shows how good your word2vec model is on specific syntactic and semantic tasks.
+Wrapper around this code https://github.com/ytsvetko/qvec
+
+# Word sense embedding
+
+A sense embedding is able to learn multiple representations per word capturing different word meanings. 
+
+Integrate one of existing word sense embeddings into gensim. Adagram is the best one currently.
+
+Low priority as rarely appears in production.
+
+Consider:
+
+[Adagram](https://github.com/sbos/AdaGram.jl)
+
+[Sensegram](https://github.com/tudarmstadt-lt/sensegram) 
+ 
+# Compare tensorflow and gensim summarizations
+
+https://research.googleblog.com/2016/08/text-summarization-with-tensorflow.html
+
+# Implement Wordspace in Python
+
+Translate from R into Python using existing Gensim code. Medium difficulty.
+
+From [gensim issue suggestion](https://github.com/RaRe-Technologies/gensim/issues/855):
+"Hi, it seems that wordspace model is very useful (http://infomap-nlp.sourceforge.net/doc/algorithm.html and https://cran.r-project.org/web/packages/wordspace/index.html). It is similar to the lsa model except that wordspace decomposes a co-occurrence matrix instead of term-document matrix."
+
+# Add cuckoo hashing to dictionary to avoid collisions
+
+Change [HashDictionary](https://github.com/RaRe-Technologies/gensim/master/gensim/corpora/hashdictionary.py) to use [cuckoo hashing](http://alex.smola.org/data/kdd2015/Cuckoo.pdf). 
+
+Hat-tip to A. Mueller
+
+# Add word embedding from "Learning Distributed Word Representations For
+Bidirectional LSTM Recurrent Neural Network" paper
+
+See [paper](https://www.aclweb.org/anthology/N/N16/N16-1064.pdf)
+
 ## Automatic topic labeling
+
 Implement algorithm from the paper [Automatic Labeling of Multinomial Topic Models
 Qiaozhu Mei et al](http://sifaka.cs.uiuc.edu/czhai/pub/kdd07-label.pdf)
 Suggestion from [Jason Liu](http://jxnl.co/)
