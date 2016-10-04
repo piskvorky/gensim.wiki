@@ -325,3 +325,6 @@ Slight modification of word2vec for the purpose of sponsored advertising. See th
 
 See https://github.com/ruiEnca/ohDoclus
 
+## Integrate with PhraseMachine - phrase detection based on part of speech tagging
+
+See code and paper at https://github.com/slanglab/phrasemachine
