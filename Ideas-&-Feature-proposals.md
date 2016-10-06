@@ -334,3 +334,7 @@ See code and paper at https://github.com/slanglab/phrasemachine
 See how it works, compare to existing techniques, maybe get in touch for inclusion / robust reimplementation in gensim.
 
 Code from 2014: https://github.com/cangermueller/vbmfa
+
+## Pivoted normalization for tfidf model
+
+See https://github.com/RaRe-Technologies/gensim/issues/220
