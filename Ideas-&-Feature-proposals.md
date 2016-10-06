@@ -328,3 +328,9 @@ See https://github.com/ruiEnca/ohDoclus
 ## Integrate with PhraseMachine - phrase detection based on part of speech tagging
 
 See code and paper at https://github.com/slanglab/phrasemachine
+
+## Factor analysis algorithms and code
+
+See how it works, compare to existing techniques, maybe get in touch for inclusion / robust reimplementation in gensim.
+
+Code from 2014: https://github.com/cangermueller/vbmfa
