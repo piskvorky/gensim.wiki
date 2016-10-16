@@ -220,6 +220,8 @@ ICML.
 
 ## SparseTools package
 
+See https://github.com/scikit-learn/scikit-learn/issues/6186
+
 A package for working with sparse matrices, built on top of scipy, optimized with Cython, memory-efficient and fast. An improvement and replacement on recently deprecated scipy's sparsetools package.
 
 Should also include faster (Cythonized) transformations between the "gensim streamed corpus" and various formats (scipy.sparse, numpy...). Similar to matutils (https://radimrehurek.com/gensim/matutils.html#gensim.matutils.corpus2csc )
