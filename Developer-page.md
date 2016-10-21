@@ -114,7 +114,7 @@ If you don't have twine, then use this instead: python ./setup.py register sdist
 (Please don't create a local UNIX wheel as PyPi doesn't accept UNIX wheels.)
 (Please don't create a universal wheel as pip prefers it over C-extensions.)
 
-And update documentation at http://radimrehurek.com/gensim :
+And update documentation at http://radimrehurek.com/gensim. Make sure to use *Sphinx 1.4.6*:
 
     $ cd docs/src && make clean html upload
 
