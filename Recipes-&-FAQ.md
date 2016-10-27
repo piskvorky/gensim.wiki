@@ -179,3 +179,5 @@ The fix is on your side and it is to either:
 a) Store your model using a program that understands unicode and utf8 (such as gensim). Some C and Java word2vec tools are known to **truncate the strings at *byte* boundaries**, which can result in cutting a multi-byte utf8 character in half, making it non-valid utf8, leading to this error.
 
 b) Set the `unicode_errors` flag when running `load_word2vec_model`, e.g. `load_word2vec_model(..., unicode_errors='ignore')`. Note that this silences the error, but the utf8 problem is still there -- invalid utf8 characters will just be ignored in this case.
+
+### Q11:How can I see the actual words rather than an integer that represents the word? Basically, how do I know what integer represents what words?
