@@ -366,3 +366,8 @@ Some Word2Vec/Doc2Vec papers or projects suggest they've used 'Adagrad' to speed
 From the [mailing list comment](https://groups.google.com/d/msg/gensim/sQcc9TFqhhQ/uozprWPtAQAJ)
 
 The testing that's occurred with this new feature has really only verified that new tokens are available with at-a-glance somewhat-meaningful vectors. The effect on existing tokens, or relations with tokens that don't appear in later training batches, hasn't been evaluated. (I'm also not sure it's doing the best thing with respect to features like frequent-word downsampling.)
+
+### Unsupervised Seq2seq
+
+Implement in tensorflow.
+Reproduce this [paper](https://arxiv.org/abs/1506.05869) or try another GAN model
