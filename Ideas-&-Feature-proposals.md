@@ -371,3 +371,8 @@ The testing that's occurred with this new feature has really only verified that 
 
 Implement in tensorflow.
 Reproduce this [paper](https://arxiv.org/abs/1506.05869) or try another GAN model
+
+### Decompose dense embeddings into sparse interpretable components
+
+Similar to this [blog](http://gabgoh.github.io/ThoughtVectors/) on images of faces
+
