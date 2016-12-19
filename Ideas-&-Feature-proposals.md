@@ -376,3 +376,6 @@ Reproduce this [paper](https://arxiv.org/abs/1506.05869) or try another GAN mode
 
 Similar to this [blog](http://gabgoh.github.io/ThoughtVectors/) on images of faces
 
+### Structural Topic Models
+
+See https://github.com/RaRe-Technologies/gensim/issues/1038
