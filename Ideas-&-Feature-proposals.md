@@ -271,7 +271,7 @@ Either implement in Python or find a way to load the model trained on Spark.
 
 [Code and paper references](https://github.com/FurongHuang/SpectralLDA-TensorSpark)
 
-# Intrinisic evaluation of word2vec models with QVec
+# Intrinsic evaluation of word2vec models with QVec
 
 Shows how good your word2vec model is on specific syntactic and semantic tasks.
 Wrapper around this code https://github.com/ytsvetko/qvec
@@ -350,6 +350,9 @@ Section 2.2 of '[Skip-Thought Vectors](http://arxiv.org/abs/1506.06726)' uses a 
 The same technique could be valuable for adapting to drifting word representations, when training over large datasets over long timeframes. Specifically: as new information introduces extra words, and newer examples of word usage, older words may (and probably should) relocate for the model to continue to perform optimally on the training task, on more-recent text. (In a sense, words should rearrange to 'make room' for the new words and examples.) As these changes accumulate, older representations (or cached byproducts) may not be directly comparable to the latest representations – unless a translation-matrix-like adjustment is made. (The specifics of the translation may also indicate areas of interest, where usage or meanings are changing rapidly.)
 
 [Implementation work by Georgiana Dinu](http://clic.cimec.unitn.it/~georgiana.dinu/down/), linked from the word2vec homepage, may be relevant if license-compatible. (*Update:* In correspondence, Dinu has given approval to re-use that code in gensim, if it's helpful.)
+
+[Implementation with normal equations](https://www.academia.edu/24535763/Clustering_Comparable_Corpora_of_Russian_and_Ukrainian_Academic_Texts_Word_Embeddings_and_Semantic_Fingerprints) Successfully used with Gensim to `translate' between Ukrainian and Russian. [Code](https://cloud.mail.ru/public/Eune/tN7ssqtWj).
+I (@akutuzov) plan to integrate this into Gensim.
 
 [Jason of jxieeducation.com blog](http://jxieeducation.com/2016-06-06/Translation-Between-Word-Embeddings/) has also run an experiment suggesting the usefulness of this approach, in this case using sklearn's Linear Regression to learn the projection.
 
