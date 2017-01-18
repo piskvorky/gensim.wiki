@@ -51,6 +51,7 @@ To start a new release, first branch off `develop`:
 
 **Bump up version in `setup.py` and in `docs/src/conf.py`**.
 
+If updating README.md, then update LONG_DESCRIPTION in RST format in setup.py
 
 To finalize the release, re-generate Cython files (if changed): 
 
