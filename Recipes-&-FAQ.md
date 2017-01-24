@@ -111,7 +111,13 @@ corpora.MmCorpus.serialize('filtered_corpus.mm', vt[corpus], id2word=new_dict)
 
 ###Q9: How do I load a model in Python 3 that was trained and saved using Python 2?
 
-A: (by [Matti Lyra](https://github.com/mattilyra))
+A: 
+
+This has been [fixed](https://github.com/RaRe-Technologies/gensim/pull/1039) in 0.13.4 release
+
+If you are using an earlier version, read the solution below.
+
+(by [Matti Lyra](https://github.com/mattilyra))
 
 Python pickling is not backward compatible. There are two things standing in your way:
 
