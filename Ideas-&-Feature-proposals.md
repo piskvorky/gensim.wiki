@@ -382,3 +382,9 @@ Similar to this [blog](http://gabgoh.github.io/ThoughtVectors/) on images of fac
 ### Structural Topic Models
 
 See https://github.com/RaRe-Technologies/gensim/issues/1038
+
+### LazySVD
+
+Fast SVD algorithm. Requires knowledge of C and algorithmic optimizations.
+
+https://arxiv.org/abs/1607.03463
