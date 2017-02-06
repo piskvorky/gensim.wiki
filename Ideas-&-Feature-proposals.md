@@ -388,3 +388,8 @@ See https://github.com/RaRe-Technologies/gensim/issues/1038
 Fast SVD algorithm. Requires knowledge of C and algorithmic optimizations.
 
 https://arxiv.org/abs/1607.03463
+
+### Unsupervised segmentation into blocks/sentences/words
+
+See discussion in
+https://github.com/RaRe-Technologies/gensim/issues/1135#issuecomment-277529491
