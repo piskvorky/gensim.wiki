@@ -393,3 +393,7 @@ https://arxiv.org/abs/1607.03463
 
 See discussion in
 https://github.com/RaRe-Technologies/gensim/issues/1135#issuecomment-277529491
+
+### Integration with shorttext supervised learning package
+
+This integration with sklearn and keras should be a part of gensim: https://github.com/stephenhky/PyShortTextCategorization
