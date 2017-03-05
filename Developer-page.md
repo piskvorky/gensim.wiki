@@ -49,7 +49,7 @@ To start a new release, first branch off `develop`:
     $ export RELEASE=0.7.8
     $ git checkout -b release-${RELEASE} develop
 
-**Bump up version in `setup.py` and in `docs/src/conf.py`**.
+**Bump up version in `setup.py` and in `docs/src/conf.py` and [init.py](https://github.com/RaRe-Technologies/gensim/blob/develop/gensim/__init__.py#L9)**.
 
 If updating README.md, then update LONG_DESCRIPTION in RST format in setup.py
 
