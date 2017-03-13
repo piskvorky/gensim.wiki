@@ -2,7 +2,7 @@ A list of ideas for [Google Summer of Code 2017](https://summerofcode.withgoogle
 
 **If you'd like to work on any of the topics below, or have your own ideas, get in touch at student-projects@rare-technologies.com.**
 
-# Visualisations
+# Visualizations
 
 ## Training and Topic Visualization
 
@@ -45,31 +45,37 @@ Also see the [TODO](https://github.com/stephenhky/PyShortTextCategorization/blob
 
 
 **Background**: 
+Gensim contains distributed implementations of several algorithms. The implementations use [Pyro4](http://pythonhosted.org/Pyro4/) for network communication and are fairly low-level.
 
 **To do**: 
+Re-implement gensim word2vec algorithm in [Tensorflow](https://www.tensorflow.org/) in order to enable distributed computation. During log model's log in a way that can be displayed in Tensorboard UI.
+
+**Resources**: 
+[TensorFlow word2vec implementation](https://www.tensorflow.org/tutorials/word2vec), [Gensim word2vec implementation](https://github.com/RaRe-Technologies/gensim/blob/develop/gensim/models/word2vec.py)
+
+
+##Word2vec on single/multiple GPUs on the same machine
+
+
+
+**Background**: Many frameworks have tried to make word2vec run faster by using the GPU but most of the time it runs slower on GPU than on CPU due to the large memory requirements and not all operations being placed on GPU. There are implementations in [DL4J](https://deeplearning4j.org/word2vec.html), [Tensorflow](https://www.tensorflow.org/tutorials/word2vec) and Keras but only [BIDmach](https://github.com/BIDData/BIDMach) implementation runs [faster than on CPU](http://people.eecs.berkeley.edu/~jfc/papers/15/PID3922265.pdf).
+
+**To do**: 
+Use Tensorflow framework to utilise a single/multiple GPUs on a single machine.
+
+Make sure that all operations are being placed on gpu to avoid expensive I/O between CPU and GPU. Make sure that batch size is optimal to use all of the GPU memory and minimize number of times that GPU memory is being written into.
+
+If Tensorflow performance is not satisfactory than use a lower level GPU framework, 
+
+Optionally make it support multiple nodes i.e. distributed.
 
 **Resources**: 
 
+Paper benchmarking BIDMach on GPU http://people.eecs.berkeley.edu/~jfc/papers/15/PID3922265.pdf, [blog](https://www.tensorflow.org/tutorials/word2vec) showing that word2vec on Keras is slower on GPU than on CPU, 
 
-Tensorflow integration. Loss logged in Tensorboard while training
+# Performance
 
-##Word2vec on GPU/multiple gpus on the same machine
-
-Tensorflow or lower-level library integration.
-
-Has to be faster than on gpu. All existing python frameworks are slower on gpu than on cpu due to the algorithm being memory-intensive and not all operations being placed on gpu. Use tensorflow or lower level framework.
-
-
-
-
-**Background**: 
-
-**To do**: 
-
-**Resources**: 
-
-
-Performance improvements in Gensim and ShallowLearn
+## Performance improvements in Gensim and ShallowLearn
 
 Cythonize phrases and other easy bottlenecks. Also cythonize FastText Python code to match FastText’s C++ performance.
 New algos
