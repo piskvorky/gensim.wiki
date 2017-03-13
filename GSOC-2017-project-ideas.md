@@ -2,11 +2,15 @@ A list of ideas for [Google Summer of Code 2017](https://summerofcode.withgoogle
 
 The ideas are listed in the order of importance to the project.
 
+Potential mentors: Radim Rehurek, Stephen Kwan-Yuet Ho and Lev Konstantinovskiy. More mentors coming soon.
+
 **If you'd like to work on any of the topics below, or have your own ideas, get in touch at student-projects@rare-technologies.com.**
 
 # Visualizations
 
 ## Training and Topic Visualization
+
+**Difficulty**:Intermediate.
 
 **Background**: Gensim's motto is "topic modelling for humans". Humans like visualizations, topic modelling and word embeddings lend themselves to multi-dimensional diagrams, pie charts and document graphs very naturally.
 
@@ -33,6 +37,8 @@ Technologies to use:  [d3.js](http://d3js.org/), or Continuum's [Bokeh](http://b
 
 ## Gensim integration with scikit-learn and Keras. Joint project with ShortText package.
 
+**Difficulty**:Intermediate.
+
 **Background**: Gensim is a package for unsupervised learning. That means that in order to apply it to a business problem it's output must go to a supervised classifier. Most popular supervised learning packages are scikit-learn and Keras for neural networks. [ShortText](https://github.com/stephenhky/PyShortTextCategorization) package already provides some integration but it is a 3 month old project with a lot of room for contributions. This will be a joint project with ShortText author Stephen Kwan-Yuet Ho.
 
 **To do**: 
@@ -45,6 +51,7 @@ Also see the [TODO](https://github.com/stephenhky/PyShortTextCategorization/blob
 
 ## Distributed Word2vec on CPUs on multiple machines
 
+**Difficulty**:Intermediate.
 
 **Background**: 
 Gensim contains distributed implementations of several algorithms. The implementations use [Pyro4](http://pythonhosted.org/Pyro4/) for network communication and are fairly low-level.
@@ -58,7 +65,7 @@ Re-implement gensim word2vec algorithm in [Tensorflow](https://www.tensorflow.or
 
 ##Word2vec on single/multiple GPUs on the same machine
 
-
+**Difficulty**:Hard.
 
 **Background**: Many frameworks have tried to make word2vec run faster by using the GPU but most of the time it runs slower on GPU than on CPU due to the large memory requirements and not all operations being placed on GPU. There are implementations in [DL4J](https://deeplearning4j.org/word2vec.html), [Tensorflow](https://www.tensorflow.org/tutorials/word2vec) and Keras but only [BIDmach](https://github.com/BIDData/BIDMach) implementation runs [faster than on CPU](http://people.eecs.berkeley.edu/~jfc/papers/15/PID3922265.pdf).
 
@@ -79,6 +86,7 @@ Paper benchmarking BIDMach on GPU http://people.eecs.berkeley.edu/~jfc/papers/15
 
 ## Performance improvements in Gensim and FastText
 
+**Difficulty**:Intermediate.
 
 **Background**:
  
@@ -92,6 +100,8 @@ Cythonize gensim [phrases](https://github.com/RaRe-Technologies/gensim/issues/11
 # New algorithms
 
 ## Online NNMF
+
+**Difficulty**:Hard.
 
 **Background**: Non-negative matrix factorization is an algorithm similar to Latent Semantic Analysis/Latent Dirichlet Allocation. It falls into matrix factorization methods and can be phrased as an online learning algorithm.
 
@@ -110,6 +120,8 @@ Evaluation can use the Lee corpus of human similarity judgements included in gen
 
 ## Performant FastText in Python in Gensim
 
+**Difficulty**:Intermediate.
+
 **Background**: Facebook AI Research has released a new word embedding [FastText](https://github.com/facebookresearch/fastText/). It performs better than old popular Word2vec on syntactic tasks and supports out-of-vocabulary words. The initial implementation was in C++, later @giacbrd produced a Python implementation building on top of Gensim code.
 
 **To do**:
@@ -121,6 +133,8 @@ Refactoring, performance improvement and evaluation of FastText in Python(aka La
 Labeled Word2vec [PR](https://github.com/RaRe-Technologies/gensim/pull/1153) by @giacbrd in gensim
 
 ##  Supervised LDA
+
+**Difficulty**:Easy.
 
 **Background**: Many users have requested "supervised Latent Dirichlet Allocation, LDA" in gensim.
 
@@ -146,6 +160,9 @@ Implementation of SLDA in [Python with Cython](https://github.com/Savvysherpa/sl
 
 ##Word2Vec/Doc2Vec: Implement 'Translation Matrix' of 'Exploiting similarities among languages for machine translation'
 
+**Difficulty**:Easy.
+
+**Background**:
 Section 4 of Mikolov, Le, & Sutskever's paper on [word2vec for machine translation](http://arxiv.org/pdf/1309.4168.pdf) describes a way to map words between two separate vector models, as in the example of word vectors induced for two different natural languages. 
 
 Section 2.2 of '[Skip-Thought Vectors](http://arxiv.org/abs/1506.06726)' uses a similar technique to bootstrap a larger vocabulary in their model, from a pre-existing larger word2vec model. 
