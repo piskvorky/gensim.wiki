@@ -1,5 +1,7 @@
 A list of ideas for [Google Summer of Code 2017](https://summerofcode.withgoogle.com/) of new functionality and projects in [Gensim, topic modelling for humans](https://github.com/piskvorky/gensim/), a scientific Python package for efficient, large-scale topic modeling.
 
+The ideas are listed in the order of importance to the project.
+
 **If you'd like to work on any of the topics below, or have your own ideas, get in touch at student-projects@rare-technologies.com.**
 
 # Visualizations
@@ -75,21 +77,86 @@ Paper benchmarking BIDMach on GPU http://people.eecs.berkeley.edu/~jfc/papers/15
 
 # Performance
 
-## Performance improvements in Gensim and ShallowLearn
-
-Cythonize phrases and other easy bottlenecks. Also cythonize FastText Python code to match FastText’s C++ performance.
-New algos
-
-Online NMF
-
-Base on libMF.
-SLDA
-
-https://github.com/Savvysherpa/slda
-
-Labeled word2vec
-
-Refactoring, performance improvement and evaluation of Labeled Word2vec, an implementation of FastText algorithm by giacbrd
+## Performance improvements in Gensim and FastText
 
 
-https://github.com/RaRe-Technologies/gensim/pull/1153
+**Background**:
+ 
+Python performance can be greatly improved by re-writing frequently used and time consuming part in a Cython format that compiles to C. For example, that is how the Gensim word2vec algorithm in Python became [faster than in C](https://rare-technologies.com/word2vec-in-python-part-two-optimizing/)
+
+**To do**: 
+
+Cythonize gensim [phrases](https://github.com/RaRe-Technologies/gensim/issues/1141#issuecomment-285646650) module and other easy bottlenecks. Also cythonize [FastText in Python](https://github.com/giacbrd/ShallowLearn) code to match FastText’s C++ performance.
+
+
+# New algorithms
+
+## Online NNMF
+
+**Background**: Non-negative matrix factorization is an algorithm similar to Latent Semantic Analysis/Latent Dirichlet Allocation. It falls into matrix factorization methods and can be phrased as an online learning algorithm.
+
+**To do**: 
+Based on existing online parallel implemenation in [libmf](http://www.csie.ntu.edu.tw/~cjlin/libmf/), implement NNMF in Pytohn/Cython in gensim and evaluate. Must support multiple cores on the same machine. Optionally also implement a distributed cluster version using Tensorflow.
+
+Implementation must accept data in stream format (sequence of document vectors). It can use NumPy/SciPy as building blocks, pushing as much number crunching in low-level (ideally, BLAS) routines as possible.
+
+We aim for robust, industry-strength implementations in gensim, not flimsy academic code. Check corner cases, summarize insights into documentation tips and examples.
+
+Evaluation can use the Lee corpus of human similarity judgements included in gensim, or evaluate in some other way.
+
+**Resources**: [Online NMF](http://en.wikipedia.org/wiki/Online_NMF). [Gensim github issue #132](https://github.com/piskvorky/gensim/issues/132). [NMF in scikit-learn(not online, not out-of-core)](http://scikit-learn.org/stable/auto_examples/applications/topics_extraction_with_nmf_lda.html), [Libmf paper](http://www.csie.ntu.edu.tw/~cjlin/papers/libmf/libmf_journal.pdf)
+
+
+
+## Performant FastText in Python in Gensim
+
+**Background**: Facebook AI Research has released a new word embedding [FastText](https://github.com/facebookresearch/fastText/). It performs better than old popular Word2vec on syntactic tasks and supports out-of-vocabulary words. The initial implementation was in C++, later @giacbrd produced a Python implementation building on top of Gensim code.
+
+**To do**:
+
+Refactoring, performance improvement and evaluation of FastText in Python(aka Labeled word2vec). Distributed, multicore and GPU versions. Some parts will need to be re-written in Cython and Tensorflow.
+
+**Resources**:
+
+Labeled Word2vec [PR](https://github.com/RaRe-Technologies/gensim/pull/1153) by @giacbrd in gensim
+
+##  Supervised LDA
+
+**Background**: Many users have requested "supervised Latent Dirichlet Allocation, LDA" in gensim.
+
+**To do**: Implement sLDA in a scalable manner in gensim and evaluate. Also implement a distributed cluster version on Tensorflow, and a version that can use multiple cores on the same machine.
+
+Implementation must accept data in stream format (sequence of document vectors). It can use NumPy/SciPy as building blocks, pushing as much number crunching in low-level (ideally, BLAS) routines as possible.
+
+We aim for robust, industry-strength implementations in gensim, not flimsy academic code. Check corner cases, summarize insights into documentation tips and examples.
+
+Evaluation can use the Lee corpus of human similarity judgements included in gensim, or evaluate in some other way.
+
+**Resources**: Wang&Blei&Fei's [sLDA paper](http://www.cs.cmu.edu/~chongw/slda/).
+
+Ramage &al's [Labeled LDA](http://aclweb.org/anthology//D/D09/D09-1026.pdf).
+
+Jagarlamundi's [Seeded LDA](http://www.umiacs.umd.edu/~jags/index.html) 
+
+Implementation of sLDA on [David Blei's page](https://www.cs.princeton.edu/~blei/topicmodeling.html).
+
+Implementation of SLDA in [Python with Cython](https://github.com/Savvysherpa/slda)
+
+[Gensim github issue #121](https://github.com/piskvorky/gensim/issues/121).
+
+##Word2Vec/Doc2Vec: Implement 'Translation Matrix' of 'Exploiting similarities among languages for machine translation'
+
+Section 4 of Mikolov, Le, & Sutskever's paper on [word2vec for machine translation](http://arxiv.org/pdf/1309.4168.pdf) describes a way to map words between two separate vector models, as in the example of word vectors induced for two different natural languages. 
+
+Section 2.2 of '[Skip-Thought Vectors](http://arxiv.org/abs/1506.06726)' uses a similar technique to bootstrap a larger vocabulary in their model, from a pre-existing larger word2vec model. 
+
+The same technique could be valuable for adapting to drifting word representations, when training over large datasets over long timeframes. Specifically: as new information introduces extra words, and newer examples of word usage, older words may (and probably should) relocate for the model to continue to perform optimally on the training task, on more-recent text. (In a sense, words should rearrange to 'make room' for the new words and examples.) As these changes accumulate, older representations (or cached byproducts) may not be directly comparable to the latest representations – unless a translation-matrix-like adjustment is made. (The specifics of the translation may also indicate areas of interest, where usage or meanings are changing rapidly.)
+
+[Implementation work by Georgiana Dinu](http://clic.cimec.unitn.it/~georgiana.dinu/down/), linked from the word2vec homepage, may be relevant if license-compatible. (*Update:* In correspondence, Dinu has given approval to re-use that code in gensim, if it's helpful.)
+
+[Implementation with normal equations](https://www.academia.edu/24535763/Clustering_Comparable_Corpora_of_Russian_and_Ukrainian_Academic_Texts_Word_Embeddings_and_Semantic_Fingerprints). In paper by [Andrey Kutuzov](https://github.com/akutuzov) this was successfully used with Gensim to `translate' between Ukrainian and Russian. [Code](https://cloud.mail.ru/public/Eune/tN7ssqtWj). Can be easily integrated into Gensim.
+
+
+[Jason of jxieeducation.com blog](http://jxieeducation.com/2016-06-06/Translation-Between-Word-Embeddings/) has also run an experiment suggesting the usefulness of this approach, in this case using sklearn's Linear Regression to learn the projection.
+
+The [Procrustes matrix alignment example code](https://gist.github.com/quadrismegistus/09a93e219a6ffc4f216fb85235535faf) by [Ryan Heuser](https://github.com/quadrismegistus) based on [HistWords by William Hamilton](https://github.com/williamleif/histwords) does something similar and may be of direct use, or use as a model.
