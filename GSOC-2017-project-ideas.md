@@ -1,6 +1,6 @@
 A list of ideas for [Google Summer of Code 2017](https://summerofcode.withgoogle.com/) of new functionality and projects in [Gensim, topic modelling for humans](https://github.com/piskvorky/gensim/), a scientific Python package for efficient, large-scale topic modeling.
 
-The ideas are listed in the order of importance to the project.
+The ideas are listed in the order of descending importance to the project.
 
 Potential mentors: Radim Rehurek, Stephen Kwan-Yuet Ho and Lev Konstantinovskiy. More mentors coming soon.
 
