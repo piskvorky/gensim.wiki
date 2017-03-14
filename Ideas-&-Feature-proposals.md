@@ -397,3 +397,12 @@ https://github.com/RaRe-Technologies/gensim/issues/1135#issuecomment-277529491
 ### Integration with shorttext supervised learning package
 
 This integration with sklearn and keras should be a part of gensim: https://github.com/stephenhky/PyShortTextCategorization
+
+### SentencePiece: Unsupervised language-agnostic tokenization
+
+Google has recently released [Code](https://github.com/google/sentencepiece) for SentencePiece algorithm.
+
+Implement a gensim wrapper if it produces a good benchmark against supervised tokenization 
+
+It fits in the same space as existing Gensim module Phrases. This module is useful to a lot of people even though it is simple and general.
+
