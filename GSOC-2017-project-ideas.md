@@ -63,7 +63,7 @@ Re-implement gensim word2vec algorithm in [Tensorflow](https://www.tensorflow.or
 [TensorFlow word2vec implementation](https://www.tensorflow.org/tutorials/word2vec), [Gensim word2vec implementation](https://github.com/RaRe-Technologies/gensim/blob/develop/gensim/models/word2vec.py)
 
 
-##Word2vec on single/multiple GPUs on the same machine
+## Word2vec on single/multiple GPUs on the same machine
 
 **Difficulty**:Hard.
 
