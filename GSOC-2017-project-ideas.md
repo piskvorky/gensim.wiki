@@ -32,6 +32,28 @@ Technologies to use:  [d3.js](http://d3js.org/), or Continuum's [Bokeh](http://b
 
 **Resources**: [Survey of LDA visualisations(in Russian)](http://www.machinelearning.ru/wiki/images/2/27/Aysina-2015-visptm.pdf) by  Aysina R.M., Jason Chuang's [Termite](https://github.com/uwdata/termite-data-server) package. Allison Chaney's [TMVE, Topic Model Visualization Engine](https://code.google.com/p/tmve/). [pyLDAvis](https://pypi.python.org/pypi/pyLDAvis/1.0.0) which has been ported from the R package of the same name. 
 
+# Performance
+
+## Performance improvements in Gensim and FastText
+
+
+**Difficulty**:Intermediate.
+
+**Background**: Facebook AI Research has released a new word embedding [FastText](https://github.com/facebookresearch/fastText/). It performs better than old popular Word2vec on syntactic tasks and supports out-of-vocabulary words. The initial implementation was in C++, later @giacbrd produced a Python implementation building on top of Gensim code.
+
+Python performance can be greatly improved by re-writing frequently used and time consuming part in a Cython format that compiles to C. For example, that is how the Gensim word2vec algorithm in Python became [faster than in C](https://rare-technologies.com/word2vec-in-python-part-two-optimizing/)
+
+
+**To do**:
+
+Refactoring, performance improvement and evaluation of FastText in Python(aka Labeled word2vec). Distributed, multicore and GPU versions. Some parts will need to be re-written in Cython and Tensorflow.
+
+Cythonize gensim [phrases](https://github.com/RaRe-Technologies/gensim/issues/1141#issuecomment-285646650) module and other easy bottlenecks. Also cythonize [FastText in Python](https://github.com/giacbrd/ShallowLearn) code to match FastText’s C++ performance.
+
+**Resources**:
+
+Labeled Word2vec [PR](https://github.com/RaRe-Technologies/gensim/pull/1153) by @giacbrd in gensim
+
 
 # Integrations
 
@@ -82,19 +104,10 @@ Optionally make it support multiple nodes i.e. distributed.
 
 Paper benchmarking BIDMach on GPU http://people.eecs.berkeley.edu/~jfc/papers/15/PID3922265.pdf, [blog](https://www.tensorflow.org/tutorials/word2vec) showing that word2vec on Keras is slower on GPU than on CPU, 
 
-# Performance
 
-## Performance improvements in Gensim and FastText
 
-**Difficulty**:Intermediate.
 
-**Background**:
- 
-Python performance can be greatly improved by re-writing frequently used and time consuming part in a Cython format that compiles to C. For example, that is how the Gensim word2vec algorithm in Python became [faster than in C](https://rare-technologies.com/word2vec-in-python-part-two-optimizing/)
 
-**To do**: 
-
-Cythonize gensim [phrases](https://github.com/RaRe-Technologies/gensim/issues/1141#issuecomment-285646650) module and other easy bottlenecks. Also cythonize [FastText in Python](https://github.com/giacbrd/ShallowLearn) code to match FastText’s C++ performance.
 
 
 # New algorithms
@@ -117,20 +130,6 @@ Evaluation can use the Lee corpus of human similarity judgements included in gen
 **Resources**: [Online NMF](http://en.wikipedia.org/wiki/Online_NMF). [Gensim github issue #132](https://github.com/piskvorky/gensim/issues/132). [NMF in scikit-learn(not online, not out-of-core)](http://scikit-learn.org/stable/auto_examples/applications/topics_extraction_with_nmf_lda.html), [Libmf paper](http://www.csie.ntu.edu.tw/~cjlin/papers/libmf/libmf_journal.pdf)
 
 
-
-## Performant FastText in Python in Gensim
-
-**Difficulty**:Intermediate.
-
-**Background**: Facebook AI Research has released a new word embedding [FastText](https://github.com/facebookresearch/fastText/). It performs better than old popular Word2vec on syntactic tasks and supports out-of-vocabulary words. The initial implementation was in C++, later @giacbrd produced a Python implementation building on top of Gensim code.
-
-**To do**:
-
-Refactoring, performance improvement and evaluation of FastText in Python(aka Labeled word2vec). Distributed, multicore and GPU versions. Some parts will need to be re-written in Cython and Tensorflow.
-
-**Resources**:
-
-Labeled Word2vec [PR](https://github.com/RaRe-Technologies/gensim/pull/1153) by @giacbrd in gensim
 
 ##  Supervised LDA
 
@@ -158,7 +157,7 @@ Implementation of SLDA in [Python with Cython](https://github.com/Savvysherpa/sl
 
 [Gensim github issue #121](https://github.com/piskvorky/gensim/issues/121).
 
-##Word2Vec/Doc2Vec: Implement 'Translation Matrix' of 'Exploiting similarities among languages for machine translation'
+## Word2Vec/Doc2Vec: Implement 'Translation Matrix' of 'Exploiting similarities among languages for machine translation'
 
 **Difficulty**:Easy.
 
