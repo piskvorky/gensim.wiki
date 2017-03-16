@@ -34,6 +34,7 @@ Technologies to use:  [d3.js](http://d3js.org/), or Continuum's [Bokeh](http://b
 
 [pca vizualization showing linear substructure in glove](https://nlp.stanford.edu/projects/glove/). Here is a link to how it is [made](https://twitter.com/stanfordnlp/status/839333232071991297)
 
+[text viz collection)(http://textvis.lnu.se/)
 
 # Performance
 
