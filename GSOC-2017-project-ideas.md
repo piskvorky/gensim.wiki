@@ -54,6 +54,8 @@ Cythonize gensim [phrases](https://github.com/RaRe-Technologies/gensim/issues/11
 
 Labeled Word2vec [PR](https://github.com/RaRe-Technologies/gensim/pull/1153) by @giacbrd in gensim
 
+Official FastText discussion group on [Facebook](https://www.facebook.com/groups/1174547215919768/)
+
 
 # Integrations
 
@@ -79,7 +81,7 @@ Also see the [TODO](https://github.com/stephenhky/PyShortTextCategorization/blob
 Gensim contains distributed implementations of several algorithms. The implementations use [Pyro4](http://pythonhosted.org/Pyro4/) for network communication and are fairly low-level.
 
 **To do**: 
-Re-implement gensim word2vec algorithm in [Tensorflow](https://www.tensorflow.org/) in order to enable distributed computation. During log model's log in a way that can be displayed in Tensorboard UI.
+Re-implement gensim word2vec algorithm in [Tensorflow](https://www.tensorflow.org/) or Spark in order to enable distributed computation. During log model's log in a way that can be displayed in Tensorboard UI.
 
 **Resources**: 
 [TensorFlow word2vec implementation](https://www.tensorflow.org/tutorials/word2vec), [Gensim word2vec implementation](https://github.com/RaRe-Technologies/gensim/blob/develop/gensim/models/word2vec.py)
