@@ -32,6 +32,9 @@ Technologies to use:  [d3.js](http://d3js.org/), or Continuum's [Bokeh](http://b
 
 **Resources**: [Survey of LDA visualisations(in Russian)](http://www.machinelearning.ru/wiki/images/2/27/Aysina-2015-visptm.pdf) by  Aysina R.M., Jason Chuang's [Termite](https://github.com/uwdata/termite-data-server) package. Allison Chaney's [TMVE, Topic Model Visualization Engine](https://code.google.com/p/tmve/). [pyLDAvis](https://pypi.python.org/pypi/pyLDAvis/1.0.0) which has been ported from the R package of the same name. 
 
+[pca vizualization showing linear substructure in glove](https://nlp.stanford.edu/projects/glove/). Here is a link to how it is [made](https://twitter.com/stanfordnlp/status/839333232071991297)
+
+
 # Performance
 
 ## Performance improvements in Gensim and FastText
