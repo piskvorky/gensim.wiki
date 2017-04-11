@@ -406,3 +406,7 @@ Implement a gensim wrapper if it produces a good benchmark against supervised to
 
 It fits in the same space as existing Gensim module Phrases. This module is useful to a lot of people even though it is simple and general.
 
+### Port ldatuning metrics to gensim
+
+Very useful metrics for selecting the number of topics in LDA
+http://rpubs.com/siri/ldatuning
