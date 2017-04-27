@@ -1,11 +1,11 @@
 Add your useful code snippets and recipes here. You can also post a short question -- please only ask questions that can be fully answered in a sentence or two. No open-ended questions or discussions here.
 
-###Q1: How many times does a feature with id `123` appear in a corpus?
+### Q1: How many times does a feature with id `123` appear in a corpus?
 A: `total_sum = sum(dict(doc).get(123, 0) for doc in corpus)`
 
 ---
 
-###Q2: How do you calculate the vector length of a term?
+### Q2: How do you calculate the vector length of a term?
 A: (note that "vector length" only makes sense for non-zero vectors): 
 
 1. If the input vector `vec` is in gensim sparse format (a list of 2-tuples) : `length = math.sqrt(sum(val**2 for _, val in vec))`, or use `length = gensim.matutils.veclen(vec)`.
@@ -16,23 +16,23 @@ Also note that if you want the length just to normalize a vector to unit length,
 
 ---
 
-###Q3: How do you calculate the matrix V in LSI space?
+### Q3: How do you calculate the matrix V in LSI space?
 A: Given a model `lsi = LsiModel(X, ...)`, with the truncated singular value decomposition of your corpus `X` being `X=U*S*V^T`, doing `lsi[X]` computes `U^-1*X`, which equals `V*S` (basic linear algebra). So if you want `V`, divide `lsi[X]` by `S`: 
 
   `V = gensim.matutils.corpus2dense(lsi[X], len(lsi.projection.s)).T / lsi.projection.s`, to get `V` as a 2d numpy array.
 
-###Q4: How do you output the U, S, V^T matrices of LSI?
+### Q4: How do you output the U, S, V^T matrices of LSI?
 A: After creating the LSI model `lsi = models.LsiModel(corpus, ...)`, the U and S matrices are in `lsi.projection.u` and `lsi.projection.s`. The V (or V^T) matrix is not stored explicitly, because it may not fit in memory (its shape is `num_docs * num_topics`). If you need V, you can compute it with an extra pass over `corpus`, using gensim's streaming `lsi[corpus]` API (see Q3 above).
 
 
-###Q5: I am getting out of memory errors with LSI. How much memory do I need?
+### Q5: I am getting out of memory errors with LSI. How much memory do I need?
 A: The final model is stored as a matrix of `num_terms x num_topics` numbers. With 8 bytes per number (double precision), that's `8 * num_terms * num_topics`, i.e. for 100k terms in dictionary and 500 topics, the model will be `8*100,000*500 = 400MB`. 
 
 That's just the output -- during the actual computation of this model, temporary copies are needed, so in practice, you'll need about 3x that amount. For the 100k dictionary and 500 topics example, you'll actually need ~1.2GB to create the LSI model.
 
 When out of memory, you'll have to either reduce the dictionary size or the number of topics (or add RAM!). The memory footprint is not affected by the number of training documents, though.
 
-###Q6: I have many text files under a directory, each file is a single document. How do I create a corpus from that?
+### Q6: I have many text files under a directory, each file is a single document. How do I create a corpus from that?
 A: See http://radimrehurek.com/gensim/tut1.html#corpus-streaming-one-document-at-a-time . If you're having trouble going through the files, have a look at the following snippet (it accepts all `.txt` files, even in nested subdirectories):
 
 ```python
@@ -60,7 +60,7 @@ for vector in corpus: # convert each document to a bag-of-word vector
     ...
 ```
 
-###Q7: I have many text files under a directory, each file is a single document. How do I create a word2vec model from that?
+### Q7: I have many text files under a directory, each file is a single document. How do I create a word2vec model from that?
 
 A: (by [Christian Ledermann](https://github.com/cleder))
 
@@ -84,7 +84,7 @@ class DirOfPlainTextCorpus(object):
 model = gensim.models.Word2Vec(DirOfPlainTextCorpus('/path/to/dir'), size=200, min_count=5, workers=2)
 ```
 
-###Q8: How can I filter a saved corpus and its corresponding dictionary?
+### Q8: How can I filter a saved corpus and its corresponding dictionary?
 
 A: (by [Yaser Martinez](https://github.com/elyase))
 
@@ -109,7 +109,7 @@ corpora.MmCorpus.serialize('filtered_corpus.mm', vt[corpus], id2word=new_dict)
 
 ```
 
-###Q9: How do I load a model in Python 3 that was trained and saved using Python 2?
+### Q9: How do I load a model in Python 3 that was trained and saved using Python 2?
 
 A: 
 
