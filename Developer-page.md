@@ -13,6 +13,8 @@ When adding a new file to the repo please add corresponding `rst` file in `docs/
 
 API documentation that appears on the web is automatically generated from docstrings, via [Sphinx](http://sphinx.pocoo.org):
 
+    virtualenv -p python3 gensim_env # Create virtual environment.
+    source gensim_env/bin/activate
     pip3 install sphinx sphinxcontrib-napoleon
     python3 setup.py install # so that autodoc can access newly added files
     cd docs/src
