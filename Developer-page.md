@@ -47,6 +47,10 @@ Doc strings
 
 All docstrings should follow google style format. See the example below:
 ```
+"""One line header explaining what the functions does.
+
+Longer description of the function on more lines.
+
 Args:
     path (str): The path of the file to wrap
     field_storage (FileStorage): The :class:`FileStorage` instance to wrap
@@ -55,6 +59,10 @@ Args:
 
 Returns:
     BufferedFileStorage: A buffered writable file descriptor
+
+Raises:
+    IOError: If `path` is invalid.
+"""
 ```
 For a more detailed explanation of google doc strings see the official [google code style guide](https://google.github.io/styleguide/pyguide.html?showone=Comments#Comments). For more examples of google
 doc strings see [this document](https://sphinxcontribnapoleon.readthedocs.io/en/latest/example_google.html#example-google).
