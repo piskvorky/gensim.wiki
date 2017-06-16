@@ -90,6 +90,8 @@ Now every commit inside the `gensim` directory will be first checked by this hoo
     $ find gensim -name '*.py' | xargs sed -i 's/\s*$//'
 ```
 
+I you are not sure if something is a good coding practice we encourage you to consult it with [google code style](https://google.github.io/styleguide/pyguide.html). 
+
 Making a new release
 ----------------------
 
