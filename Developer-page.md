@@ -45,7 +45,8 @@ To merge a feature back into `develop`:
 Doc strings
 -----------
 
-All docstrings should follow google style format. See the example below:
+All doc strings should follow google style format. The doc strings are used for generating documentation so
+we really care about the quality of the doc strings. See the example of google style doc string below:
 ```
 """One line header explaining what the functions does.
 
