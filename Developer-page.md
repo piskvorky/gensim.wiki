@@ -42,6 +42,23 @@ To merge a feature back into `develop`:
     $ git branch -d myfeature
     $ git push --tags origin develop
 
+Doc strings
+-----------
+
+All docstrings should follow google style format. See the example below:
+```
+Args:
+    path (str): The path of the file to wrap
+    field_storage (FileStorage): The :class:`FileStorage` instance to wrap
+    temporary (bool): Whether or not to delete the file when the File
+       instance is destructed
+
+Returns:
+    BufferedFileStorage: A buffered writable file descriptor
+```
+For a more detailed explanation of google doc strings see the official [google code style guide](https://google.github.io/styleguide/pyguide.html?showone=Comments#Comments). For more examples of google
+doc strings see [this document](https://sphinxcontribnapoleon.readthedocs.io/en/latest/example_google.html#example-google).
+
 Making a new release
 ----------------------
 
