@@ -42,11 +42,11 @@ To merge a feature back into `develop`:
     $ git branch -d myfeature
     $ git push --tags origin develop
 
-Doc strings
+Docstrings
 -----------
 
-All doc strings should follow google style format. The doc strings are used for generating documentation so
-we really care about the quality of the doc strings. See the example of google style doc string below:
+All docstrings should follow google style format. The docstrings are used for generating documentation so
+we really care about the quality of the doc strings. See the example of google style docstring below:
 ```
 """One line header explaining what the functions does.
 
@@ -65,8 +65,8 @@ Raises:
     IOError: If `path` is invalid.
 """
 ```
-For a more detailed explanation of google doc strings see the official [google code style guide](https://google.github.io/styleguide/pyguide.html?showone=Comments#Comments). For more examples of google
-doc strings see [this document](https://sphinxcontribnapoleon.readthedocs.io/en/latest/example_google.html#example-google).
+For a more detailed explanation of google docstrings see the official [google code style guide](https://google.github.io/styleguide/pyguide.html?showone=Comments#Comments). For more examples of google
+docstrings see [this document](https://sphinxcontribnapoleon.readthedocs.io/en/latest/example_google.html#example-google).
 
 Code style
 -----------
