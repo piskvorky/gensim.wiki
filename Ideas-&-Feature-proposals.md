@@ -410,3 +410,11 @@ It fits in the same space as existing Gensim module Phrases. This module is usef
 
 Very useful metrics for selecting the number of topics in LDA
 http://rpubs.com/siri/ldatuning
+
+
+### Anchored CorEx: Hierarchical Topic Modeling with Minimal Domain Knowledge
+
+Implement a gensim version of this algorithm. Main features: topic seeding through "anchor words" and hierarchical TM.
+
+Paper: [Anchored Correlation Explanation: Topic Modeling with Minimal Domain Knowledge](https://arxiv.org/pdf/1611.10277.pdf)
+Implementation: [/gregversteeg/corex_topic](https://github.com/gregversteeg/corex_topic)
