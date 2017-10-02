@@ -109,6 +109,7 @@ If updating README.md, then update LONG_DESCRIPTION in RST format in setup.py
 
 To finalize the release, re-generate Cython files (if changed): 
 
+For MacOS
 ```sh
     # regenerate word2vec C file
     cython gensim/models/word2vec_inner.pyx
@@ -116,6 +117,18 @@ To finalize the release, re-generate Cython files (if changed):
     # regenerate doc2vec file
     cython gensim/models/doc2vec_inner.pyx
     sed -i '' -e's/[[:space:]]*$//' gensim/models/doc2vec_inner.c
+
+    git commit -a -m "regenerated C files with Cython"
+```
+
+For Linux
+```sh
+    # regenerate word2vec C file
+    cython gensim/models/word2vec_inner.pyx
+    sed -i -e's/[[:space:]]*$//' gensim/models/word2vec_inner.c
+    # regenerate doc2vec file
+    cython gensim/models/doc2vec_inner.pyx
+    sed -i -e's/[[:space:]]*$//' gensim/models/doc2vec_inner.c
 
     git commit -a -m "regenerated C files with Cython"
 ```
