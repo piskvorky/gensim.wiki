@@ -9,17 +9,18 @@ Python docstrings are for an overview of the functionality, to anchor a class or
 
 **Gensim is in permanent need of better tutorials, usage examples, as well as clearer docstrings. Contributions are most welcome.**
 
-When adding a new file to the repo please add corresponding `rst` file in `docs/src`.
+When adding a new file to the repo please add corresponding `rst` file in `docs/src` and update `apiref.rst`
 
 API documentation that appears on the web is automatically generated from docstrings, via [Sphinx](http://sphinx.pocoo.org):
 
-    virtualenv -p python3 gensim_env # Create virtual environment.
-    source gensim_env/bin/activate
-    pip3 install sphinx sphinxcontrib-napoleon
-    python3 setup.py install # so that autodoc can access newly added files
-    cd docs/src
-    make clean html 
-    make upload # upload to web: need write access to radimrehurek.com
+    tox -e docs  # generate new docs version, will be available in docs/src/_build/html
+    tox -e docs-upload  # generate new docs version and upload it to site (need ssh permissions)
+
+Docstrings
+-----------
+
+All docstrings should follow [numpy-style format](http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_numpy.html). The docstrings are used for generating documentation so
+we really care about the quality of the doc strings. See the example of numpy-style docstring on [sphinx page](http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_numpy.html) and [numpy docstrings detailed guide](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt)
 
 Git flow
 ---------
@@ -42,55 +43,14 @@ To merge a feature back into `develop`:
     $ git branch -d myfeature
     $ git push --tags origin develop
 
-Docstrings
------------
-
-All docstrings should follow google style format. The docstrings are used for generating documentation so
-we really care about the quality of the doc strings. See the example of google style docstring below:
-```
-"""One line header explaining what the functions does.
-
-Longer description of the function on more lines.
-
-Args:
-    path (str): The path of the file to wrap
-    field_storage (FileStorage): The :class:`FileStorage` instance to wrap
-    temporary (bool): Whether or not to delete the file when the File
-       instance is destructed
-
-Returns:
-    BufferedFileStorage: A buffered writable file descriptor
-
-Raises:
-    IOError: If `path` is invalid.
-"""
-```
-For a more detailed explanation of google docstrings see the official [google code style guide](https://google.github.io/styleguide/pyguide.html?showone=Comments#Comments). For more examples of google
-docstrings see [this document](https://sphinxcontribnapoleon.readthedocs.io/en/latest/example_google.html#example-google).
-
 Code style
 -----------
 
-No trailing whitespace in source code. Whitespace on empty Python lines (lines separating blocks of code/methods etc.) is fine and even desirable, but not supported in git natively and therefore more difficult to work around.
-
-To make sure you didn't introduce any trailing whitespace in your commit, enable the pre-commit hook (=move file `.git/hooks/pre-commit.sample` to `.git/hooks/pre-commit`). In this file, there should be a line:
-
-    exec git diff-index --check --cached $against --
-
-Change it to:
-
-    exec git diff-index --check --cached $against gensim
-
-Now every commit inside the `gensim` directory will be first checked by this hook. If there is trailing whitespace, the hook will refuse the commit and give you the offending line(s), which you must fix first. Fix either manually or en-masse with:
-
+(PEP8)[https://www.python.org/dev/peps/pep-0008/] in common: no trailing whitespace in the source code, whitespace on empty Python lines (lines separating blocks of code/methods etc.) and so on. No vertical indents (only hanging indents).
+For automating checking your code style (except indents), please run
 ```sh
-    $ # for MacOS and other BSD's
-    $ find gensim -name '*.py' | xargs sed -i '' 's/[[:space:]]*$//'
-    $ # for GNU sed (i.e. GNU/Linux distros)
-    $ find gensim -name '*.py' | xargs sed -i 's/\s*$//'
+tox -e flake8
 ```
-
-I you are not sure if something is a good coding practice we encourage you to consult it with [google code style](https://google.github.io/styleguide/pyguide.html). 
 
 Making a new release
 ----------------------
@@ -99,11 +59,12 @@ Check OSX and Win builds that track develop are passing:
  [MacPython PR](https://github.com/MacPython/gensim-wheels/pull/1) anad [Appveyor](https://ci.appveyor.com/project/tmylk/gensim-ahs80)
 
 To start a new release, first branch off `develop`:
+```sh
+export RELEASE=0.7.8
+git checkout -b release-${RELEASE} develop
+```
 
-    $ export RELEASE=0.7.8
-    $ git checkout -b release-${RELEASE} develop
-
-**Bump up version in `setup.py` and in `docs/src/conf.py` and [init.py](https://github.com/RaRe-Technologies/gensim/blob/develop/gensim/__init__.py#L9)**.
+**Bump up version in `setup.py`, `docs/src/conf.py` and [init.py](https://github.com/RaRe-Technologies/gensim/blob/develop/gensim/__init__.py#L9)**.
 
 If updating README.md, then update LONG_DESCRIPTION in RST format in setup.py
 
@@ -111,82 +72,82 @@ To finalize the release, re-generate Cython files (if changed):
 
 For MacOS
 ```sh
-    # regenerate word2vec C file
-    cython gensim/models/word2vec_inner.pyx
-    sed -i '' -e's/[[:space:]]*$//' gensim/models/word2vec_inner.c
-    # regenerate doc2vec file
-    cython gensim/models/doc2vec_inner.pyx
-    sed -i '' -e's/[[:space:]]*$//' gensim/models/doc2vec_inner.c
+# regenerate word2vec C file
+cython gensim/models/word2vec_inner.pyx
+sed -i '' -e's/[[:space:]]*$//' gensim/models/word2vec_inner.c
+# regenerate doc2vec file
+cython gensim/models/doc2vec_inner.pyx
+sed -i '' -e's/[[:space:]]*$//' gensim/models/doc2vec_inner.c
 
-    git commit -a -m "regenerated C files with Cython"
+git commit -a -m "regenerated C files with Cython"
 ```
 
 For Linux
 ```sh
-    # regenerate word2vec C file
-    cython gensim/models/word2vec_inner.pyx
-    sed -i -e's/[[:space:]]*$//' gensim/models/word2vec_inner.c
-    # regenerate doc2vec file
-    cython gensim/models/doc2vec_inner.pyx
-    sed -i -e's/[[:space:]]*$//' gensim/models/doc2vec_inner.c
+# regenerate word2vec C file
+cython gensim/models/word2vec_inner.pyx
+sed -i -e's/[[:space:]]*$//' gensim/models/word2vec_inner.c
+# regenerate doc2vec file
+cython gensim/models/doc2vec_inner.pyx
+sed -i -e's/[[:space:]]*$//' gensim/models/doc2vec_inner.c
 
-    git commit -a -m "regenerated C files with Cython"
+git commit -a -m "regenerated C files with Cython"
 ```
 
-and then merge the branch into `master` and `develop`, tagging `master`:
-
-    git checkout master
-    git merge --no-ff release-${RELEASE}
-    git tag -a ${RELEASE} -m "${RELEASE}"
-    git push --tags origin master
-    git checkout develop
-    git merge --no-ff release-${RELEASE}
-    git branch -d release-${RELEASE}
-    git push origin develop
-
+and then merge the branch into `master`, tag and merge `master` to `develop`:
+```sh
+git checkout master
+git merge --no-ff release-${RELEASE}
+git tag -a ${RELEASE} -m "${RELEASE}"
+git push --tags origin master
+git checkout develop
+git merge --no-ff master
+git push origin develop
+```
 
 Add text description in https://github.com/piskvorky/gensim/tags
 
 Update MacPython repo to build and upload to Rackspace OSX wheel:
-
-    git clone https://github.com/MacPython/gensim-wheels.git /tmp/gensim_wheels
-    cd /tmp/gensim_wheels
-    # delete gensim
-    rm -rf gensim
-    git submodule init
-    git submodule update
-    cd gensim
-    git checkout master && git pull
-    cd ..
-    git add gensim
-    git commit -m "updating gensim to latest"
-    git push
-    Wait for build and upload to finish in https://travis-ci.org/MacPython/gensim-wheels
+```sh
+git clone https://github.com/MacPython/gensim-wheels.git /tmp/gensim_wheels
+cd /tmp/gensim_wheels
+# delete gensim
+rm -rf gensim
+git submodule init
+git submodule update
+cd gensim
+git checkout master && git pull
+cd ..
+git add gensim
+git commit -m "updating gensim to latest"
+git push
+# Wait for build and upload to finish in https://travis-ci.org/MacPython/gensim-wheels
+```
 
 Check [Appveyor build](https://ci.appveyor.com/project/piskvorky/gensim/) has finished and uploaded new wheel to [storag](http://17a25141cb7f75c18ee4-676a79255544e7711e0dd8bccdcdd1cb.r23.cf2.rackcdn.com)
 
-Create clean folder for upload and run tests:
-
-    git clone https://github.com/piskvorky/gensim.git --branch master /tmp/gensim
-    cd /tmp/gensim
-    DTM_PATH=~/dtm/dtm_binary MALLET_HOME=~/Downloads/mallet-2.0.7 python ./setup.py test # run tests
-Download Windows and OSX wheels(Note: Designed for upload in twine):
-
-    rm -rf dist && python setup.py sdist fetch_artifacts
-
-Upload to [PyPI](https://pypi.python.org/pypi/gensim):
+Run all tests (you need to install all wrappers first):
+```sh
+FT_HOME=/home/ivan/release/fastText WR_HOME=/home/ivan/release/wordrank  VOWPAL_WABBIT_PATH=/home/ivan/release/vowpal_wabbit/vowpalwabbit/vw DTM_PATH=/home/ivan/release/dtm/dtm/main MALLET_HOME=/home/ivan/release/Mallet tox -e py27
+```
     
-    twine upload dist/*
+Download Windows and OSX wheels:
+```sh
+tox -e download-wheels
+```
 
-If you don't have twine, then use this instead: python ./setup.py register sdist upload
-(Please don't create a local UNIX wheel as PyPi doesn't accept UNIX wheels.)
-(Please don't create a universal wheel as pip prefers it over C-extensions.)
+Load all wheels to [PyPI](https://pypi.python.org/pypi/gensim):
+    
+```sh
+tox -e upload-wheels
+```
 
-Ping [Anaconda](https://github.com/ContinuumIO/anaconda-recipes/issues/73) to update Gensim to latest. 
+And update documentation at http://radimrehurek.com/gensim:
+```sh
+tox -e docs-upload
+```
 
-And update documentation at http://radimrehurek.com/gensim. Make sure to use *Sphinx 1.4.6*:
-
-    $ cd docs/src && make clean html upload
+Update [coda-forge repository](https://github.com/conda-forge/gensim-feedstock) and post tweet / maillist message about the release.
 
 Legal
 ------
