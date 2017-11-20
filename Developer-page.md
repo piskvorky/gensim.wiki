@@ -46,7 +46,7 @@ To merge a feature back into `develop`:
 Code style
 -----------
 
-(PEP8)[https://www.python.org/dev/peps/pep-0008/] in common: no trailing whitespace in the source code, whitespace on empty Python lines (lines separating blocks of code/methods etc.) and so on. No vertical indents (only hanging indents).
+[PEP8](https://www.python.org/dev/peps/pep-0008/) in common: no trailing whitespace in the source code, whitespace on empty Python lines (lines separating blocks of code/methods etc.) and so on. No vertical indents (only hanging indents).
 For automating checking your code style (except indents), please run
 ```sh
 tox -e flake8
