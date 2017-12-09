@@ -62,7 +62,7 @@ export RELEASE=X.Y.Z
 git checkout -b release-${RELEASE} develop
 ```
 
-**Bump up version in `setup.py`, `docs/src/conf.py` and [init.py](https://github.com/RaRe-Technologies/gensim/blob/develop/gensim/__init__.py#L9)**.
+Bump up version in `setup.py`, `docs/src/conf.py` and `gensim/__init__.py`, [commit example](https://github.com/RaRe-Technologies/gensim/commit/9600638587c03785fd18559d03b85e7d45ab341f).
 
 If updating `README.md`, then update `LONG_DESCRIPTION` in `setup.py`
 
