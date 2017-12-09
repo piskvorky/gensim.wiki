@@ -95,7 +95,7 @@ Update https://github.com/MacPython/gensim-wheels (`BUILD_COMMIT` in travis/appv
 
 Run all tests (you need to install all wrappers first):
 ```sh
-FT_HOME=/home/ivan/release/fastText WR_HOME=/home/ivan/release/wordrank  VOWPAL_WABBIT_PATH=/home/ivan/release/vowpal_wabbit/vowpalwabbit/vw DTM_PATH=/home/ivan/release/dtm/dtm/main MALLET_HOME=/home/ivan/release/Mallet tox -e py27
+FT_HOME=/home/ivan/release/fastText WR_HOME=/home/ivan/release/wordrank  VOWPAL_WABBIT_PATH=/home/ivan/release/vowpal_wabbit/vowpalwabbit/vw DTM_PATH=/home/ivan/release/dtm/dtm/main MALLET_HOME=/home/ivan/release/Mallet tox -e py27-linux
 ```
     
 After CI in gensim-wheels repo will finish, download all wheels + generate sdist:
