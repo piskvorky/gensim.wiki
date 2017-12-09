@@ -54,44 +54,27 @@ tox -e flake8
 
 Making a new release
 ----------------------
+Check that all CI in gensim repository passed correctly for last commit in 'develop`
 
-Check OSX and Win builds that track develop are passing:
- [MacPython PR](https://github.com/MacPython/gensim-wheels/pull/1) anad [Appveyor](https://ci.appveyor.com/project/tmylk/gensim-ahs80)
-
-To start a new release, first branch off `develop`:
+To start a new release, first, branch off `develop`:
 ```sh
-export RELEASE=0.7.8
+export RELEASE=X.Y.Z
 git checkout -b release-${RELEASE} develop
 ```
 
 **Bump up version in `setup.py`, `docs/src/conf.py` and [init.py](https://github.com/RaRe-Technologies/gensim/blob/develop/gensim/__init__.py#L9)**.
 
-If updating README.md, then update LONG_DESCRIPTION in RST format in setup.py
+If updating `README.md`, then update `LONG_DESCRIPTION` in `setup.py`
 
 To finalize the release, re-generate Cython files (if changed): 
 
-For MacOS
 ```sh
-# regenerate word2vec C file
 cython gensim/models/word2vec_inner.pyx
-sed -i '' -e's/[[:space:]]*$//' gensim/models/word2vec_inner.c
-# regenerate doc2vec file
 cython gensim/models/doc2vec_inner.pyx
-sed -i '' -e's/[[:space:]]*$//' gensim/models/doc2vec_inner.c
+cython gensim/models/fasttext_inner.pyx
 
-git commit -a -m "regenerated C files with Cython"
-```
-
-For Linux
-```sh
-# regenerate word2vec C file
-cython gensim/models/word2vec_inner.pyx
-sed -i -e's/[[:space:]]*$//' gensim/models/word2vec_inner.c
-# regenerate doc2vec file
-cython gensim/models/doc2vec_inner.pyx
-sed -i -e's/[[:space:]]*$//' gensim/models/doc2vec_inner.c
-
-git commit -a -m "regenerated C files with Cython"
+git add gensim/models/doc2vec_inner.c  gensim/models/fasttext_inner.c gensim/models/word2vec_inner.c
+git commit -m "regenerated C files with Cython"
 ```
 
 and then merge the branch into `master`, tag and merge `master` to `develop`:
@@ -107,24 +90,8 @@ git push origin develop
 
 Add text description in https://github.com/piskvorky/gensim/tags
 
-Update MacPython repo to build and upload to Rackspace OSX wheel:
-```sh
-git clone https://github.com/MacPython/gensim-wheels.git /tmp/gensim_wheels
-cd /tmp/gensim_wheels
-# delete gensim
-rm -rf gensim
-git submodule init
-git submodule update
-cd gensim
-git checkout master && git pull
-cd ..
-git add gensim
-git commit -m "updating gensim to latest"
-git push
-# Wait for build and upload to finish in https://travis-ci.org/MacPython/gensim-wheels
-```
+Update https://github.com/MacPython/gensim-wheels (`BUILD_COMMIT` in travis/appveyor config + update subrepo)
 
-Check [Appveyor build](https://ci.appveyor.com/project/piskvorky/gensim/) has finished and uploaded new wheel to [storag](http://17a25141cb7f75c18ee4-676a79255544e7711e0dd8bccdcdd1cb.r23.cf2.rackcdn.com)
 
 Run all tests (you need to install all wrappers first):
 ```sh
