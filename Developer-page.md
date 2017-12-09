@@ -98,12 +98,17 @@ Run all tests (you need to install all wrappers first):
 FT_HOME=/home/ivan/release/fastText WR_HOME=/home/ivan/release/wordrank  VOWPAL_WABBIT_PATH=/home/ivan/release/vowpal_wabbit/vowpalwabbit/vw DTM_PATH=/home/ivan/release/dtm/dtm/main MALLET_HOME=/home/ivan/release/Mallet tox -e py27
 ```
     
-Download Windows and OSX wheels:
+After CI in gensim-wheels repo will finish, download all wheels + generate sdist:
 ```sh
 tox -e download-wheels
 ```
 
-Load all wheels to [PyPI](https://pypi.python.org/pypi/gensim):
+Test gensim with [test PyPI](https://testpypi.python.org/pypi), check that all looks good after loading [on gensim page](https://testpypi.python.org/pypi?:action=display&name=gensim)
+```sh
+tox -e test-pypi
+```
+
+Load all wheels to "wild" [PyPI](https://pypi.python.org/pypi/gensim):
     
 ```sh
 tox -e upload-wheels
