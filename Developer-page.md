@@ -90,7 +90,7 @@ git push origin develop
 
 Add text description in https://github.com/piskvorky/gensim/tags
 
-Update https://github.com/MacPython/gensim-wheels (`BUILD_COMMIT` in travis/appveyor config + update subrepo)
+Update https://github.com/MacPython/gensim-wheels (`BUILD_COMMIT` in travis/appveyor config + update subrepo, exaple: https://github.com/MacPython/gensim-wheels/commit/db196de8de3c8c1115d014b3d0bfa66803b47ec5)
 
 
 Run all tests (you need to install all wrappers first):
