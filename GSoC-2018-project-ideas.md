@@ -5,5 +5,24 @@ Potential mentors:
 - [Jayant Jain](https://github.com/jayantj)
 - [Shiva Manne](https://github.com/manneshiva)
 
-**If you'd like to work on any of the topics below, or have your own ideas, get in touch at student-projects@rare-technologies.com.**
+First of all, please have a look to [gensim roadmap 2018](https://github.com/RaRe-Technologies/gensim/wiki/Roadmap-(2018)), this demonstrates our main ideas target for this year. 
+
+You can suggest **any project** related to NLP, which, in your opinion, will be a successful addition to gensim, but please consider our wishes. 
+
+Below you will find the directions that we would be very happy to see in gensim
+
+Documentation
+-------------
+**Difficulty:**  medium
+
+**Background:**
+
+**ToDo:**
+
+**Resources:**
+
+
+
+
+If you'd like to work on any of the topics below, or have your own ideas, get in touch at student-projects@rare-technologies.com.
 
