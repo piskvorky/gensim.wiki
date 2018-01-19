@@ -51,10 +51,22 @@ Should also include faster (Cythonized) transformations between the "gensim stre
 - [Thread from maillist](https://groups.google.com/forum/#!topic/gensim/BVEtU6m-QVI)
 
 ## Multiple-stream API
+
 **Difficulty**: medium/hard
-**Background**:
+
+**Background**: On powerful machines (>10 cores) we lose ~linear-scalability of performance, the reason is "IO-bottleneck", i.e. we read corpus really slow, for this reason, if we increase the number of workers, we didn't receive any performance boost, good example described [here](https://github.com/RaRe-Technologies/gensim/issues/336) To fix this situation, our corpus should be read with multiple threads and this should be supported by all gensim models (word2vec, LDA, LSI, etc). This task is very engineering, need serious programming skill.
+
 **To do**:
+  - Analyze bottleneck, how it happens and why
+  - Develop multi-threaded corpus
+  - Integrate it with all models
+
+
 **Resources**:
+  - [w2v issue](https://github.com/RaRe-Technologies/gensim/issues/336)
+  - [w2v benchmark](https://rare-technologies.com/machine-learning-hardware-benchmarks/)
+
+
 
 # Models
 ## Online NNMF
