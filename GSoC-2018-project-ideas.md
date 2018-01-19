@@ -34,6 +34,22 @@ Below you will find the directions that we would be very happy to see in gensim
   - [Daniele Procida: "How documentation works, and how to make it work for your project", video, PyCon 2017](https://www.youtube.com/watch?v=azf6yzuJt54&feature=youtu.be&list=PLBQrpodM6rL-LDUw_gTZKhpYOidQXJNQe)
   - [Daniele Procida: "What nobody tells you about documentation", blogpost](https://www.divio.com/en/blog/documentation/)
 
+# Performance
+## SparseTools package
+
+**Difficulty**: Medium
+
+**Background**: A package for working with sparse matrices, built on top of scipy, optimized with Cython, memory-efficient and fast. An improvement and replacement on recently deprecated scipy's sparsetools package.
+
+Should also include faster (Cythonized) transformations between the "gensim streamed corpus" and various formats (scipy.sparse, numpy...). Similar to matutils. **Must** allows to make multiplication (and other) operation with sparce matricies fastly.
+
+**To do**: Need to develop new package (or any alternative way) that will replace `scipy` in gensim. Should significantly increase perfomace of sparce multiplication.
+
+**Resources**:
+- [Cython-Blis](https://github.com/explosion/cython-blis)
+- [Sklearn old issue](https://github.com/scikit-learn/scikit-learn/issues/6186)
+- [Thread from maillist](https://groups.google.com/forum/#!topic/gensim/BVEtU6m-QVI)
+
 
 # Models
 ## Online NNMF
@@ -74,5 +90,6 @@ Evaluation can use the Lee corpus of human similarity judgments included in gens
 
 
 
-If you'd like to work on any of the topics below, or have your own ideas, get in touch at student-projects@rare-technologies.com.
+
+If you'd like to **work on any of the topics below**, or **have your own ideas**, get in touch at student-projects@rare-technologies.com.
 
