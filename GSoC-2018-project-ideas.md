@@ -19,7 +19,7 @@ Below you will find the directions that we would be very happy to see in gensim
 
 **Background:** We already have a large number of models, therefore, we want to pay more attention to quality (documentation is main thing here), because if we have a great model and lack of documentation - nobody will use it! For this reason, we want to significantly improve our documentation.
 
-**ToDo:**
+**To do:**
   - [WIP] Docstrings for all stuff in gensim
   - New "beginner tutorial chain" (persistent on site and in repository)
   - User-guides for all stuff (sphinx-gallery)
@@ -56,6 +56,22 @@ Evaluation can use the Lee corpus of human similarity judgments included in gens
 - [Gensim github issue #132](https://github.com/piskvorky/gensim/issues/132). 
 - [NMF in scikit-learn(not online, not out-of-core)](http://scikit-learn.org/stable/auto_examples/applications/topics_extraction_with_nmf_lda.html)
 - [Libmf paper](http://www.csie.ntu.edu.tw/~cjlin/papers/libmf/libmf_journal.pdf)
+
+
+## Neural networks (similarity learning, state-of-the-art language models)
+
+**Difficulty**: Medium
+
+**Background**: Gensim is **gen**eral **sim**ilarity, all the previous time we work with vector representation for words, sentences, texts, etc. But our general target is **well-defined similarity function**. In fact, it is not so important for us to **present the document**, it is important for us to **distance** them. This problem looks like [similarity learning](https://en.wikipedia.org/wiki/Similarity_learning), and we think that neural networks will help us.
+
+**To do**: Need to develop a universal neural network for this task (full process: from collecting data to publishing benchmark results). Idea - pass 2 documents (as list of tokens) and receive one number as output of network - distance between this documents.
+**Must** support streaming & multicore + gensim-like API. 
+
+**Resources**: 
+- [Similarity learning](https://en.wikipedia.org/wiki/Similarity_learning)
+- [Keras](https://keras.io/)
+- [PyTorch](http://pytorch.org/)
+
 
 
 If you'd like to work on any of the topics below, or have your own ideas, get in touch at student-projects@rare-technologies.com.
