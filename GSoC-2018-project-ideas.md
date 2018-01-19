@@ -50,6 +50,11 @@ Should also include faster (Cythonized) transformations between the "gensim stre
 - [Sklearn old issue](https://github.com/scikit-learn/scikit-learn/issues/6186)
 - [Thread from maillist](https://groups.google.com/forum/#!topic/gensim/BVEtU6m-QVI)
 
+## Multiple-stream API
+**Difficulty**: medium/hard
+**Background**:
+**To do**:
+**Resources**:
 
 # Models
 ## Online NNMF
