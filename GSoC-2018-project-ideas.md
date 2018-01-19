@@ -15,7 +15,7 @@ Below you will find the directions that we would be very happy to see in gensim
 
 # Documentation
 
-**Difficulty:**  medium
+**Difficulty:**  Medium
 
 **Background:** We already have a large number of models, therefore, we want to pay more attention to quality (documentation is main thing here), because if we have a great model and lack of documentation - nobody will use it! For this reason, we want to significantly improve our documentation.
 
@@ -27,17 +27,35 @@ Below you will find the directions that we would be very happy to see in gensim
   - New structure of documentation
 
 **Resources:**
-  - https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt
-  - http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_numpy.html
-  - https://github.com/sphinx-gallery/sphinx-gallery
-  - https://github.com/RaRe-Technologies/gensim/projects/4
-  - https://www.youtube.com/watch?v=azf6yzuJt54&feature=youtu.be&list=PLBQrpodM6rL-LDUw_gTZKhpYOidQXJNQe
-  - https://www.divio.com/en/blog/documentation/
+  - [Numpy docstring style](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt)
+  - [Numpy docstring style from sphinx](http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_numpy.html)
+  - [Sphinx-Gallery](https://github.com/sphinx-gallery/sphinx-gallery)
+  - [Gensim documentation project](https://github.com/RaRe-Technologies/gensim/projects/4)
+  - [Daniele Procida: "How documentation works, and how to make it work for your project", video, PyCon 2017](https://www.youtube.com/watch?v=azf6yzuJt54&feature=youtu.be&list=PLBQrpodM6rL-LDUw_gTZKhpYOidQXJNQe)
+  - [Daniele Procida: "What nobody tells you about documentation", blogpost](https://www.divio.com/en/blog/documentation/)
 
 
 # Models
+## Online NNMF
 
-## NNMF
+**Difficulty**: Hard
+
+**Background**: Non-negative matrix factorization is an algorithm similar to Latent Semantic Analysis/Latent Dirichlet Allocation. It falls into matrix factorization methods and can be phrased as an online learning algorithm.
+
+**To do**: 
+Based on existing online parallel implementation in [libmf](http://www.csie.ntu.edu.tw/~cjlin/libmf/), implement NNMF in Python/Cython in gensim and evaluate. **Must** support multiple cores on the same machine.
+
+Implementation must accept data in stream format (sequence of document vectors). It can use NumPy/SciPy as building blocks, pushing as much number crunching in low-level (ideally, BLAS) routines as possible.
+
+We aim for robust, industry-strength implementations in gensim, not flimsy academic code. Check corner cases, summarize insights into documentation tips and examples.
+
+Evaluation can use the Lee corpus of human similarity judgments included in gensim or evaluate in some other way.
+
+**Resources**: 
+- [Online NMF](http://en.wikipedia.org/wiki/Online_NMF). 
+- [Gensim github issue #132](https://github.com/piskvorky/gensim/issues/132). 
+- [NMF in scikit-learn(not online, not out-of-core)](http://scikit-learn.org/stable/auto_examples/applications/topics_extraction_with_nmf_lda.html)
+- [Libmf paper](http://www.csie.ntu.edu.tw/~cjlin/papers/libmf/libmf_journal.pdf)
 
 
 If you'd like to work on any of the topics below, or have your own ideas, get in touch at student-projects@rare-technologies.com.
