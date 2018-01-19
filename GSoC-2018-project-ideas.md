@@ -7,7 +7,7 @@ Potential mentors:
 - [Jayant Jain](https://github.com/jayantj)
 - [Shiva Manne](https://github.com/manneshiva)
 
-First of all, please have a look to [gensim roadmap 2018](https://github.com/RaRe-Technologies/gensim/wiki/Roadmap-(2018)), this demonstrates our main ideas target for this year. 
+First of all, please have a look to [gensim road-map 2018](https://github.com/RaRe-Technologies/gensim/wiki/Roadmap-(2018)), this demonstrates our main ideas target for this year. 
 
 You can suggest **any project** related to NLP, which, in your opinion, will be a successful addition to gensim, but please consider our wishes. 
 
@@ -39,11 +39,11 @@ Below you will find the directions that we would be very happy to see in gensim
 
 **Difficulty**: Medium
 
-**Background**: A package for working with sparse matrices, built on top of scipy, optimized with Cython, memory-efficient and fast. An improvement and replacement on recently deprecated scipy's sparsetools package.
+**Background**: A package for working with sparse matrices, built on top of scipy, optimized with Cython, memory-efficient, and fast. An improvement and replacement on recently deprecated scipy's sparsetools package.
 
-Should also include faster (Cythonized) transformations between the "gensim streamed corpus" and various formats (scipy.sparse, numpy...). Similar to matutils. **Must** allows to make multiplication (and other) operation with sparce matricies fastly.
+Should also include faster (Cythonized) transformations between the "gensim streamed corpus" and various formats (scipy.sparse, numpy...). Similar to matutils. **Must** allows making multiplication (and other) operation with sparse matrices fastly.
 
-**To do**: Need to develop new package (or any alternative way) that will replace `scipy` in gensim. Should significantly increase perfomace of sparce multiplication.
+**To do**: Need to develop new package (or any alternative way) that will replace `scipy` in gensim. Should significantly increase the performance of sparse multiplication.
 
 **Resources**:
 - [Cython-Blis](https://github.com/explosion/cython-blis)
@@ -85,7 +85,7 @@ Evaluation can use the Lee corpus of human similarity judgments included in gens
 
 **Background**: Gensim is **gen**eral **sim**ilarity, all the previous time we work with vector representation for words, sentences, texts, etc. But our general target is **well-defined similarity function**. In fact, it is not so important for us to **present the document**, it is important for us to **distance** them. This problem looks like [similarity learning](https://en.wikipedia.org/wiki/Similarity_learning), and we think that neural networks will help us.
 
-**To do**: Need to develop a universal neural network for this task (full process: from collecting data to publishing benchmark results). Idea - pass 2 documents (as list of tokens) and receive one number as output of network - distance between this documents.
+**To do**: Need to develop a universal neural network for this task (full process: from collecting data to publishing benchmark results). Idea - pass 2 documents (as a list of tokens) and receive one number as an output of network - a distance between this documents.
 **Must** support streaming & multicore + gensim-like API. 
 
 **Resources**: 
