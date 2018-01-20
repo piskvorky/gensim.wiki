@@ -7,24 +7,24 @@ Potential mentors:
 - [Jayant Jain](https://github.com/jayantj)
 - [Shiva Manne](https://github.com/manneshiva)
 
-First of all, please have a look to [gensim road-map 2018](https://github.com/RaRe-Technologies/gensim/wiki/Roadmap-(2018)), this demonstrates our main ideas target for this year. 
+First of all, please have a look at [Gensim's road-map 2018](https://github.com/RaRe-Technologies/gensim/wiki/Roadmap-(2018)), which describes our main targets for this year. 
 
-You can suggest **any project** related to NLP, which, in your opinion, will be a successful addition to gensim, but please consider our wishes. 
+You can suggest **any project** related to NLP and machine learning, which, in your opinion, will be a successful addition to Gensim, but considering our wishes will improve your chances of being accepted.
 
-Below you will find the directions that we would be very happy to see in gensim
+Below you will find the directions that we would be very happy to see in Gensim.
 
 # Documentation
 
-**Difficulty:**  Medium
+**Difficulty:**  Medium; requires excellent UX skills and native English
 
-**Background:** We already have a large number of models, therefore, we want to pay more attention to quality (documentation is main thing here), because if we have a great model and lack of documentation - nobody will use it! For this reason, we want to significantly improve our documentation.
+**Background:** We already have a large number of models, therefore, we want to pay more attention to the model quality (documentation and model discovery being the main thing here). If we have a great model users don't know how (or when) to use - they won't use it! For this reason, we want to significantly improve our documentation.
 
 **To do:**
-  - [WIP] Docstrings for all stuff in gensim
-  - New "beginner tutorial chain" (persistent on site and in repository)
-  - User-guides for all stuff (sphinx-gallery)
-  - New documentation website
-  - New structure of documentation
+  - [already WIP] Consistent docstrings for all methods in Gensim
+  - New "beginner tutorial chain"
+  - User-guides for all models and use-case pipelines (sphinx-gallery)
+  - New slick project website
+  - Improved UX: a logical structure for all documentation, intuitive navigation, discovery
 
 **Resources:**
   - [Numpy docstring style](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt)
@@ -37,18 +37,18 @@ Below you will find the directions that we would be very happy to see in gensim
 # Performance
 ## SparseTools package
 
-**Difficulty**: Medium
+**Difficulty**: Medium; requires excellent C and optimization skills
 
-**Background**: A package for working with sparse matrices, built on top of scipy, optimized with Cython, memory-efficient, and fast. An improvement and replacement on recently deprecated scipy's sparsetools package.
+**Background**: A package for working with sparse matrices, optimized with Cython, memory-efficient, and **fast**. An improvement or replacement over the recently deprecated scipy's `sparsetools` package, which is only single-threaded, memory-hungry with unnecessary copies, and too slow.
 
-Should also include faster (Cythonized) transformations between the "gensim streamed corpus" and various formats (scipy.sparse, numpy...). Similar to matutils. **Must** allows making multiplication (and other) operation with sparse matrices fastly.
+Should also include fast (Cythonized) transformations between the "Gensim streamed corpus" and various formats (scipy.sparse, numpy...). Similar to our existing [matutils](https://github.com/RaRe-Technologies/gensim/blob/develop/gensim/matutils.py) module. **Must** support fast operation with sparse matrices, such as multiplying a sparse CSC matrix with a dense matrix, multiplying CSC by a random matrix etc.
 
-**To do**: Need to develop new package (or any alternative way) that will replace `scipy` in gensim. Should significantly increase the performance of sparse multiplication.
+**To do**: Need to develop a new package to replace `scipy.sparse` in Gensim. Should significantly increase the performance of sparse multiplications, using multi-threading.
 
 **Resources**:
 - [Cython-Blis](https://github.com/explosion/cython-blis)
 - [Sklearn old issue](https://github.com/scikit-learn/scikit-learn/issues/6186)
-- [Thread from maillist](https://groups.google.com/forum/#!topic/gensim/BVEtU6m-QVI)
+- [Excellent thread from maillist, with a partial solution](https://groups.google.com/forum/#!topic/gensim/BVEtU6m-QVI)
 
 ## Multiple-stream API
 
