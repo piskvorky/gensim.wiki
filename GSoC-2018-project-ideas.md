@@ -13,26 +13,6 @@ You can suggest **any project** related to NLP and machine learning, which, in y
 
 Below you will find the directions that we would be very happy to see in Gensim.
 
-# Better Documentation
-
-**Difficulty:**  Medium; requires excellent UX skills and native English
-
-**Background:** We already have a large number of models, therefore, we want to pay more attention to the model quality (documentation and model discovery being the main thing here). If we have a great model users don't know how (or when) to use - they won't use it! For this reason, we want to significantly improve our documentation.
-
-**To do:**
-  - [already WIP] Consistent docstrings for all methods in Gensim
-  - New "beginner tutorial chain"
-  - User-guides for all models and use-case pipelines (sphinx-gallery)
-  - New slick project website
-  - Improved UX: a logical structure for all documentation, intuitive navigation, discovery
-
-**Resources:**
-  - [Numpy docstring style](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt)
-  - [Numpy docstring style from sphinx](http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_numpy.html)
-  - [Sphinx-Gallery](https://github.com/sphinx-gallery/sphinx-gallery)
-  - [Gensim documentation project](https://github.com/RaRe-Technologies/gensim/projects/4)
-  - [Daniele Procida: "How documentation works, and how to make it work for your project", video, PyCon 2017](https://www.youtube.com/watch?v=azf6yzuJt54&feature=youtu.be&list=PLBQrpodM6rL-LDUw_gTZKhpYOidQXJNQe)
-  - [Daniele Procida: "What nobody tells you about documentation", blogpost](https://www.divio.com/en/blog/documentation/)
 
 # Performance and API Improvements
 ## SparseTools package
@@ -102,6 +82,26 @@ Evaluation can use the Lee corpus of human similarity judgments included with Ge
 - [Keras](https://keras.io/)
 - [PyTorch](http://pytorch.org/)
 
+# Better Documentation
+
+**Difficulty:**  Medium; requires excellent UX skills and native English
+
+**Background:** We already have a large number of models, therefore, we want to pay more attention to the model quality (documentation and model discovery being the main thing here). If we have a great model users don't know how (or when) to use - they won't use it! For this reason, we want to significantly improve our documentation.
+
+**To do:**
+  - [already WIP] Consistent docstrings for all methods in Gensim
+  - New "beginner tutorial chain"
+  - User-guides for all models and use-case pipelines (sphinx-gallery)
+  - New slick project website
+  - Improved UX: a logical structure for all documentation, intuitive navigation, discovery
+
+**Resources:**
+  - [Numpy docstring style](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt)
+  - [Numpy docstring style from sphinx](http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_numpy.html)
+  - [Sphinx-Gallery](https://github.com/sphinx-gallery/sphinx-gallery)
+  - [Gensim documentation project](https://github.com/RaRe-Technologies/gensim/projects/4)
+  - [Daniele Procida: "How documentation works, and how to make it work for your project", video, PyCon 2017](https://www.youtube.com/watch?v=azf6yzuJt54&feature=youtu.be&list=PLBQrpodM6rL-LDUw_gTZKhpYOidQXJNQe)
+  - [Daniele Procida: "What nobody tells you about documentation", blogpost](https://www.divio.com/en/blog/documentation/)
 
 -------
 
