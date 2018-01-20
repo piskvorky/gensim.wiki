@@ -82,7 +82,7 @@ Evaluation can use the Lee corpus of human similarity judgments included with Ge
 - [Keras](https://keras.io/)
 - [PyTorch](http://pytorch.org/)
 
-# Better Documentation
+# Improved Documentation Tooling
 
 **Difficulty:**  Medium; requires excellent UX skills and native English
 
