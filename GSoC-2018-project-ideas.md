@@ -41,9 +41,9 @@ Below you will find the directions that we would be very happy to see in Gensim.
 
 **Background**: A package for working with sparse matrices, optimized with Cython, memory-efficient, and **fast**. An improvement or replacement over the recently deprecated scipy's `sparsetools` package, which is only single-threaded, memory-hungry with unnecessary copies, and too slow.
 
-Should also include fast (Cythonized) transformations between the "Gensim streamed corpus" and various formats (scipy.sparse, numpy...). Similar to our existing [matutils](https://github.com/RaRe-Technologies/gensim/blob/develop/gensim/matutils.py) module. **Must** support fast operation with sparse matrices, such as multiplying a sparse CSC matrix with a dense matrix, multiplying CSC by a random matrix etc.
+Should also include fast (Cythonized) transformations between the "Gensim streamed corpus" and various formats (scipy.sparse, numpy...). Similar to our existing [matutils](https://github.com/RaRe-Technologies/gensim/blob/develop/gensim/matutils.py) module. **Must** support fast operations with sparse matrices, such as multiplying a sparse CSC matrix with a dense matrix, multiplying CSC by a random matrix etc.
 
-**To do**: Need to develop a new package to replace `scipy.sparse` in Gensim. Should significantly increase the performance of sparse multiplications, using multi-threading.
+**To do**: Need to develop a new package to replace `scipy.sparse` in Gensim. Should significantly increase the performance of sparse multiplications, making use of multiple cores.
 
 **Resources**:
 - [Cython-Blis](https://github.com/explosion/cython-blis)
@@ -52,23 +52,21 @@ Should also include fast (Cythonized) transformations between the "Gensim stream
 
 ## Multiple-stream API
 
-**Difficulty**: medium/hard
+**Difficulty**: Medium; requires good API design skills
 
-**Background**: On powerful machines (>10 cores) we lose ~linear-scalability of performance, the reason is "IO-bottleneck", i.e. we read corpus really slow, for this reason, if we increase the number of workers, we didn't receive any performance boost, good example described [here](https://github.com/RaRe-Technologies/gensim/issues/336) To fix this situation, our corpus should be read with multiple threads and this should be supported by all gensim models (word2vec, LDA, LSI, etc). This task is very engineering, need serious programming skill.
+**Background**: On powerful machines (>10 cores) we lose ~linear-scalability of our parallelized models. The reason is "worker starvation": on-the-fly reading of the input corpus from its persistent storage (disk, database, generated) and chunking it into jobs for the parallel workers becomes the bottle neck. The master worker is overwhelmed managing the data reading, chunking and data distribution to workers. An example is described [here](https://github.com/RaRe-Technologies/gensim/issues/336). To fix this, we want to allow our users to **supply their input in multiple streams**, as opposed to the single stream right now. This new multi-stream API should be supported by all Gensim models (word2vec, LDA, LSI, etc).
 
 **To do**:
-  - Analyze bottleneck, how it happens and why
-  - Develop multi-threaded corpus
-  - Integrate it with all models
-
+  - Understand the current bottlenecks, how it happens and why
+  - Develop the API for a "multi-threaded corpus"
+  - Integrate the new API into all models; e.g. by introducing a new parameter `input_streams` (of which the current parameter `corpus` stream is a special case, `input_streams = [corpus]`)
 
 **Resources**:
   - [w2v issue](https://github.com/RaRe-Technologies/gensim/issues/336)
   - [w2v benchmark](https://rare-technologies.com/machine-learning-hardware-benchmarks/)
 
 
-
-# Models
+# New Machine Learning Models
 ## Online NNMF
 
 **Difficulty**: Hard
