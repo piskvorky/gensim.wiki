@@ -27,3 +27,15 @@ Gensim objectives in 2018
       - Preference for existing NN libraries such as Keras or PyTorch (don't implement from scratch)
       - Simple Gensim-style API (input streaming support, model serialization, etc)
       - Clear tutorial on **why** and **how** to use the model, in addition to technical docstrings.
+
+3. **Discoverability and communication**
+
+    Better communication with our users -- share what is happening and why, on a regular and frequent basis. Right now, the development process is opaque, with many cool features and incremental improvements hidden in obscure code comments and notebooks, and never heard about by people who'd actually use them or could give us feedback. For example, Gensim includes a cool WMD (word movers distance) implementation, but doesn't even come up in Google results for "wmd in python".
+
+    We want to encourage and engage our community more, both in terms of direct contributions (code, documentation, reviews, testing) and spreading the word. 
+
+    Possible tools:
+      - Twitter [@gensim_py](https://twitter.com/gensim_py/)
+      - [Gensim mailing list](https://groups.google.com/forum/#!forum/gensim)
+      - Our RARE newsletter
+      - other?
