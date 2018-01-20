@@ -38,5 +38,5 @@ Gensim objectives in 2018
       - Twitter [@gensim_py](https://twitter.com/gensim_py/)
       - [Gensim mailing list](https://groups.google.com/forum/#!forum/gensim)
       - Our RARE newsletter
-      - a clear description of the contribution process (in explicit steps): what we need, what are our standards
+      - a clear description of the contribution process (in explicit steps): what we need, what are our standards, where to go to learn more / ask for help
       - other?
