@@ -13,7 +13,7 @@ You can suggest **any project** related to NLP and machine learning, which, in y
 
 Below you will find the directions that we would be very happy to see in Gensim.
 
-# Documentation
+# Better Documentation
 
 **Difficulty:**  Medium; requires excellent UX skills and native English
 
@@ -34,7 +34,7 @@ Below you will find the directions that we would be very happy to see in Gensim.
   - [Daniele Procida: "How documentation works, and how to make it work for your project", video, PyCon 2017](https://www.youtube.com/watch?v=azf6yzuJt54&feature=youtu.be&list=PLBQrpodM6rL-LDUw_gTZKhpYOidQXJNQe)
   - [Daniele Procida: "What nobody tells you about documentation", blogpost](https://www.divio.com/en/blog/documentation/)
 
-# Performance
+# Performance and API Improvements
 ## SparseTools package
 
 **Difficulty**: Medium; requires excellent C and optimization skills
@@ -71,16 +71,16 @@ Should also include fast (Cythonized) transformations between the "Gensim stream
 
 **Difficulty**: Hard
 
-**Background**: Non-negative matrix factorization is an algorithm similar to Latent Semantic Analysis/Latent Dirichlet Allocation. It falls into matrix factorization methods and can be phrased as an online learning algorithm.
+**Background**: Non-negative matrix factorization is an algorithm similar to Latent Semantic Analysis/Latent Dirichlet Allocation. It belongs among *matrix factorization methods* and can be phrased as an *online learning algorithm*, where the model is updated on-the-fly, without the entire training corpus residing in main memory or requiring random access to individual documents. We want a streamed, on-the-fly, efficient implementation.
 
 **To do**: 
-Based on existing online parallel implementation in [libmf](http://www.csie.ntu.edu.tw/~cjlin/libmf/), implement NNMF in Python/Cython in gensim and evaluate. **Must** support multiple cores on the same machine.
+Based on an existing online parallel implementation in [libmf](http://www.csie.ntu.edu.tw/~cjlin/libmf/), implement NNMF in Python/Cython in Gensim and evaluate its quality and performance. **Must** support multiple cores on the same machine (multi-threading or multi-processing) and online training.
 
-Implementation must accept data in stream format (sequence of document vectors). It can use NumPy/SciPy as building blocks, pushing as much number crunching in low-level (ideally, BLAS) routines as possible.
+Implementation must accept input data in a streamed format (a sequence of document vectors). It can use NumPy/SciPy as its building blocks, pushing as much number crunching in the low-level (ideally, BLAS) routines as possible.
 
-We aim for robust, industry-strength implementations in gensim, not flimsy academic code. Check corner cases, summarize insights into documentation tips and examples.
+We aim for a robust, industry-strength implementations in Gensim, not flimsy academic code. Check corner cases, summarize performance insights into documentation tips and usage examples.
 
-Evaluation can use the Lee corpus of human similarity judgments included in gensim or evaluate in some other way.
+Evaluation can use the Lee corpus of human similarity judgments included with Gensim or evaluate in some other way.
 
 **Resources**: 
 - [Online NMF](http://en.wikipedia.org/wiki/Online_NMF). 
@@ -93,10 +93,9 @@ Evaluation can use the Lee corpus of human similarity judgments included in gens
 
 **Difficulty**: Medium
 
-**Background**: Gensim is **gen**eral **sim**ilarity, all the previous time we work with vector representation for words, sentences, texts, etc. But our general target is **well-defined similarity function**. In fact, it is not so important for us to **present the document**, it is important for us to **distance** them. This problem looks like [similarity learning](https://en.wikipedia.org/wiki/Similarity_learning), and we think that neural networks will help us.
+**Background**: Gensim stands for **gen**erate **sim**ilar, and has traditionally focused on working with vector representations for words, sentences and documents, followed by e.g. cosine similarity to assess the similarity between these word/sentence/document vectors: `sim = cossim(vector1, vector2)`. But in fact, it is not so important for us to represent the texts as vectors as a required intermediate step; it is only important to **assess the similarity**: `sim = blackbox(text1, text2). Methods that don't use vectors, or methods that use vectors only internally as an ancillary step, are fine too. This problem is also called [similarity learning](https://en.wikipedia.org/wiki/Similarity_learning), and neural networks lends themselves naturally.
 
-**To do**: Need to develop a universal neural network for this task (full process: from collecting data to publishing benchmark results). Idea - pass 2 documents (as a list of tokens) and receive one number as an output of network - a distance between this documents.
-**Must** support streaming & multicore + gensim-like API. 
+**To do**: Develop a neural network for this task, from collecting data to publishing benchmark results.
 
 **Resources**: 
 - [Similarity learning](https://en.wikipedia.org/wiki/Similarity_learning)
@@ -104,7 +103,6 @@ Evaluation can use the Lee corpus of human similarity judgments included in gens
 - [PyTorch](http://pytorch.org/)
 
 
+-------
 
-
-If you'd like to **work on any of the topics below**, or **have your own ideas**, get in touch at student-projects@rare-technologies.com.
-
+If you'd like to **work on any of the topics above**, or **have your own ideas for a project**, get in touch at student-projects@rare-technologies.com.
