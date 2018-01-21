@@ -85,7 +85,7 @@ Evaluation can use the Lee corpus of human similarity judgements included in gen
 
 **Resources**: [Online NMF](http://en.wikipedia.org/wiki/Online_NMF). [Gensim github issue #132](https://github.com/piskvorky/gensim/issues/132).
 
-# Improved Documentation Tooling
+## Documentation Tooling
 
 **Difficulty:**  Medium; requires excellent UX skills and native English
 
