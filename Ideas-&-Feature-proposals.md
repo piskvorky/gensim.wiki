@@ -92,11 +92,12 @@ Evaluation can use the Lee corpus of human similarity judgements included in gen
 **Background:** We already have a large number of models, therefore, we want to pay more attention to the model quality (documentation and model discovery being the main thing here). If we have a great model users don't know how (or when) to use - they won't use it! For this reason, we want to significantly improve our documentation.
 
 **To do:**
-  - [already WIP] Consistent docstrings for all methods in Gensim
-  - New "beginner tutorial chain"
-  - User-guides for all models and use-case pipelines (sphinx-gallery)
-  - New slick project website
-  - Improved UX: a logical structure for all documentation, intuitive navigation, discovery
+  - [already under way, WIP] Consistent docstrings for all methods and classes in Gensim
+  - An updated new "beginner tutorial chain": an API-centric walk through the Gensim terminology, design   choices, ways of doing things the Gensim way, best practices, FAQ
+  - Use-case-centric User-guides for majorall models and use-case pipelines (sphinx-gallery), focusing on how to  solve concrete popular task X
+  - A modernnNew slick project website: the current website https://radimrehurek.com/gensim/ is very popular in terms of visitors, but looks embarrassingly dated.
+  - Improved UX: analysis of visitor flow, minimizing clicks for common documentation patterns, a logical structure for all documentation, intuitive navigation, improving information discovery for the different types of visitor types (newbies, API docs, use-case docs, power users…)
+
 
 **Resources:**
   - [Numpy docstring style](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt)
