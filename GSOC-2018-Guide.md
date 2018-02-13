@@ -13,10 +13,11 @@ Skills you'll need
 ---------
 
 Base skills:
-- Git
-- Python
-- GitHub ("How to submit PR", "How to merge upstream from repository", etc)
-- Additional skills (depends on concrete project):
+  - Git
+  - Python
+  - GitHub ("How to submit PR", "How to merge upstream from repository", etc)
+
+Additional skills (depends on concrete project):
   - Cython, or C or C++ with Python bindings (for implementing new models from scratch or optimization projects)
   - PyTorch/Keras for NN projects.
 
