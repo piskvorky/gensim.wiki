@@ -29,7 +29,7 @@ Experience shows that the best thing to help your application is to contact [the
 You can do several things:
 - Introduce yourself on our [mailing list](https://groups.google.com/forum/#!forum/gensim), engage and answer questions of Gensim users.
 - Fix [open bugs](https://github.com/RaRe-Technologies/gensim/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+label%3Abug+). Feel free to ping [@menshikh-iv](https://github.com/menshikh-iv) & the issue author if you're stuck with your solution or the bug is unclear.
-- Help us with docstrings, check out the [Documentation project](https://github.com/RaRe-Technologies/gensim/projects/4) and [its progress](https://gist.github.com/menshikh-iv/b0c3e4d016e217ee1e4c67da1f2e23a7)
+- Help us with docstrings, check out the [Documentation project](https://github.com/RaRe-Technologies/gensim/projects/4) and [its progress](https://gist.github.com/menshikh-iv/b0c3e4d016e217ee1e4c67da1f2e23a7).
 
 Proposal tips (in addition to the great [NumFOCUS intro](https://github.com/numfocus/gsoc/blob/master/CONTRIBUTING-students.md#how-to-write-a-great-proposal))
 -----------
