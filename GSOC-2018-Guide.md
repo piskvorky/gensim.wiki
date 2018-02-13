@@ -45,4 +45,4 @@ Proposal tips (in addition to the great [NumFOCUS intro](https://github.com/numf
      - Your proposal (PDF)
      - Your CV
      - A letter covering your personal motivation to participate in GSoC with Gensim, your experience and background.
-4. Submit your proposal to the [NumFOCUS-repo](https://github.com/numfocus/gsoc) and [to Google](https://github.com/numfocus/gsoc/blob/master/CONTRIBUTING-students.md#final-proposal)
+4. Submit your proposal to the [NumFOCUS-repo](https://github.com/numfocus/gsoc) and [to Google](https://github.com/numfocus/gsoc/blob/master/CONTRIBUTING-students.md#final-proposal).
