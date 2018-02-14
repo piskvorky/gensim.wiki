@@ -137,5 +137,38 @@ UAI.
 Wallach, H. M. (2006). Topic modeling: beyond bag-ofwords.
 ICML.
 
+## Glove word-embedding integration
+
+Integrate or re-write in an optimized way the glove word-embedding code by Maciej Kula (https://github.com/maciejkula/glove-python). Next step would be adding Swivel algorithm support
+
+## Wrapper for BigARTM Topic Modeling package
+
+See [BigARTM github page](https://github.com/bigartm/bigartm)
+
+# Spectral LDA in Python
+
+Much better performance than current variational inference way to fit LDA.
+
+Either implement in Python or find a way to load the model trained on Spark.
+
+[Code and paper references](https://github.com/FurongHuang/SpectralLDA-TensorSpark)
+
+# Intrinsic evaluation of word2vec models with QVec
+
+Shows how good your word2vec model is on specific syntactic and semantic tasks.
+Wrapper around this code https://github.com/ytsvetko/qvec
+
+
+# Compare tensorflow and gensim summarizations
+
+https://research.googleblog.com/2016/08/text-summarization-with-tensorflow.html
+
+# Implement Wordspace in Python
+
+Translate from R into Python using existing Gensim code. Medium difficulty.
+
+From [gensim issue suggestion](https://github.com/RaRe-Technologies/gensim/issues/855):
+"Hi, it seems that wordspace model is very useful (http://infomap-nlp.sourceforge.net/doc/algorithm.html and https://cran.r-project.org/web/packages/wordspace/index.html). It is similar to the lsa model except that wordspace decomposes a co-occurrence matrix instead of term-document matrix."
+
 
 
