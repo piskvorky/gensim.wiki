@@ -45,6 +45,28 @@ Should also include fast (Cythonized) transformations between the "Gensim stream
   - [w2v issue](https://github.com/RaRe-Technologies/gensim/issues/336)
   - [w2v benchmark](https://rare-technologies.com/machine-learning-hardware-benchmarks/)
 
+## Documentation Tooling
+
+**Difficulty:**  Medium; requires excellent UX skills and native English
+
+**Background:** We already have a large number of models, therefore, we want to pay more attention to the model quality (documentation and model discovery being the main thing here). If we have a great model users don't know how (or when) to use - they won't use it! For this reason, we want to significantly improve our documentation.
+
+**To do:**
+  - [already under way, WIP] Consistent docstrings for all methods and classes in Gensim
+  - An updated new "beginner tutorial chain": an API-centric walk through the Gensim terminology, design   choices, ways of doing things the Gensim way, best practices, FAQ
+  - Use-case-centric User-guides for majorall models and use-case pipelines (sphinx-gallery), focusing on how to  solve concrete popular task X
+  - A modernnNew slick project website: the current website https://radimrehurek.com/gensim/ is very popular in terms of visitors, but looks embarrassingly dated.
+  - Improved UX: analysis of visitor flow, minimizing clicks for common documentation patterns, a logical structure for all documentation, intuitive navigation, improving information discovery for the different types of visitor types (newbies, API docs, use-case docs, power users…)
+
+
+**Resources:**
+  - [Numpy docstring style](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt)
+  - [Numpy docstring style from sphinx](http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_numpy.html)
+  - [Sphinx-Gallery](https://github.com/sphinx-gallery/sphinx-gallery)
+  - [Gensim documentation project](https://github.com/RaRe-Technologies/gensim/projects/4)
+  - [Daniele Procida: "How documentation works, and how to make it work for your project", video, PyCon 2017](https://www.youtube.com/watch?v=azf6yzuJt54&feature=youtu.be&list=PLBQrpodM6rL-LDUw_gTZKhpYOidQXJNQe)
+  - [Daniele Procida: "What nobody tells you about documentation", blogpost](https://www.divio.com/en/blog/documentation/)
+
 
 # New Machine Learning Models
 ## Online NNMF
