@@ -116,156 +116,17 @@ Proceedings of the 27th Annual Conference of the Cognitive Science Society
 [10] Susan T. Dumais (2005). "Latent Semantic Analysis". Annual Review of Information Science and Technology 38: 188
 
 
-## Distributed computing for Latent Dirichlet Allocation
 
-**Background**: 
-Latent Dirichlet Allocation (LDA) [1] is a very popular algorithm for modelling topics of text documents.
+## Distributed computing
 
-Modern data mining relies on high-level distributed [2] frameworks like Hadoop, Spark [3], Celery [4], Disco [5], Samza [6] and Ibis [7].
+**Background**: Gensim contains distributed implementations of several algorithms. The implementations use [Pyro4](http://pythonhosted.org/Pyro4/) for network communication and are fairly low-level.
 
-While there are implementations of distributed LDA in Scala over Spark and in other languages, there is no established distributed computing framework that contains an LDA implementation in Python. You will contribute a scalable implementation of distributed LDA to the data science world in Python, building on top of one of the existing distributed frameworks. A quality implementation will be widely used in the industry.
+**To do**: Investigate + integrate one of the higher level frameworks for distributed computation, so that gensim can plug into them without reinventing the wheel. Implement one of the algorithms in gensim in this framework: for example, adapt the distributed [online Latent Semantic Analysis](http://radimrehurek.com/gensim/models/lsimodel.html) or [online LDA](http://radimrehurek.com/gensim/models/ldamodel.html) that are already in gensim.
 
-RaRe Technologies offers a financial reward as well as technical and academic assistance for completing this project. Please get in touch at student-projects@rare-technologies.com.
+The solution **must support online computation** (data coming as a non-repeatable stream of documents); batch processing is not enough.
 
-**Goals**
+Integration with a framework that plays well with Python (i.e. avoids [Spark's serialisation](http://www.slideshare.net/wesm/pydata-the-next-generation) ) to disk would be better, so [Ibis](http://www.ibis-project.org/) is a good candidate.
 
-1. Demonstrate understanding of theory and practice of distributed computing and topic modelling by describing, implementing and evaluating distributed LDA.
-
-2. Implement a streamed distributed LDA model that is capable of online (incremental) updates.  Processing must be done in mini-batches of training samples, in constant memory independent on the full training set size. The implementation must rely on Python's NumPy and SciPy libraries for high performance computing. By integrating with one of the existing distributed frameworks, it must simultaneously use multiple machines and multiple cores on the same machine.
-
-3. Learn modern, practical distributed project collaboration and engineering tools (git, mailing lists, continuous build, automated testing).
-
-
-**Deliverables**
-
-1. Code: a pull request against gensim [8] on github [9]. Gensim is an open-source Python library for Natural Language Processing. The pull request is expected to contain robust, well-tested and well-documented industry-strength implementation, not flimsy academic code. Check corner cases, summarize insights into documentation tips and examples. Gensim contains a very manual low-level distributed implementation of LDA [8] that you can build on. 
-
-2. Report: timings, memory use and accuracy of your distributed LDA implementation on the English Wikipedia corpus. A summary of insights into parameter selection and tuning of the model. In particular, how performance changes by adding cores and machines to the cluster.
-
-**Resources**:
-
-[1] [Hoffman, Blei, Bach: Online Learning for Latent Dirichlet Allocation, NIPS 2010](http://www.cs.princeton.edu/~mdhoffma)
-
-[2] [MapReduce: Simplified Data Processing on Large Clusters](http://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf)
-
-[3] [Spark distributed computing framework](http://spark.apache.org/)
-
-[4] [Celery](http://www.celeryproject.org/)
-  
-[5] [Disco](http://discoproject.org/)
-
-[6] [Storm, Samza](http://samza.incubator.apache.org/learn/documentation/0.7.0/comparisons/storm.html). 
-
-[7] [Ibis](http://www.ibis-project.org/)
-
-[8] [Radim Řehůřek and Petr Sojka (2010). Software framework for topic modelling with large corpora. Proc. LREC Workshop on New Challenges for NLP Frameworks](http://www.fi.muni.cz/usr/sojka/papers/lrec2010-rehurek-sojka.pdf)
-
-[9] [Gensim on github](https://github.com/piskvorky/gensim)
-
-[10] [Low-level distributed LDA in gensim](https://radimrehurek.com/gensim/dist_lda.html)
-
-
-## Distributed computing for Latent Semantic Indexing
-
-**Background**: 
-Latent Semantic Indexing (LSI) [1] is a very popular algorithm for modelling topics of text documents.
-
-Modern data mining relies on high-level distributed [2] frameworks like Hadoop, Spark [3], Celery [4], Disco [5], Samza [6] and Ibis [7].
-
-While there are implementations of distributed LSI in Scala over Spark and in other languages, there is no established distributed computing framework that contains an LSI implementation in Python. You will contribute a scalable implementation of distributed LSI to the data science world in Python, building on top of one of the existing distributed frameworks. A quality implementation will be widely used in the industry.
-
-RaRe Technologies offers a financial reward as well as technical and academic assistance for completing this project. Please get in touch at student-projects@rare-technologies.com.
-
-**Goals**
-
-1. Demonstrate understanding theory and practice of distributed computing and topic modelling by describing, implementing and evaluating distributed LSI.
-
-2. Implement a streamed distributed LSI model that is capable of online (incremental) updates.  Processing must be done in mini-batches of training samples, in constant memory independent on the full training set size. The implementation must rely on Python's NumPy and SciPy libraries for high performance computing.  By integrating with one of the existing distributed frameworks, it must simultaneously use multiple machines and multiple cores on the same machine. 
-
-3. Learn modern, practical distributed project collaboration and engineering tools (git, mailing lists, continuous build, automated testing).
-
-
-**Deliverables**
-
-1. Code: a pull request against gensim [8] on github [9]. Gensim is an open-source Python library for Natural Language Processing. The pull request is expected to contain robust, well-tested and well-documented industry-strength implementation, not flimsy academic code. Check corner cases, summarize insights into documentation tips and examples. Gensim contains a very manual low-level distributed implementation of LSI [10] that you can build on. 
-
-2. Report: timings, memory use and accuracy of your distributed LSI implementation on the English Wikipedia corpus. A summary of insights into parameter selection and tuning of the model.
-
-**Resources**:
-
-[1] Susan T. Dumais (2005). "Latent Semantic Analysis". Annual Review of Information Science and Technology 38: 188
-
-[2] [MapReduce: Simplified Data Processing on Large Clusters](http://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf)
-
-[3] [Spark distributed computing framework](http://spark.apache.org/)
-
-[4] [Celery](http://www.celeryproject.org/)
-  
-[5] [Disco](http://discoproject.org/)
-
-[6] [Storm, Samza](http://samza.incubator.apache.org/learn/documentation/0.7.0/comparisons/storm.html). 
-
-[7] [Ibis](http://www.ibis-project.org/)
-
-[8] [Radim Řehůřek and Petr Sojka (2010). Software framework for topic modelling with large corpora. Proc. LREC Workshop on New Challenges for NLP Frameworks](http://www.fi.muni.cz/usr/sojka/papers/lrec2010-rehurek-sojka.pdf)
-
-[9] [Gensim on github](https://github.com/piskvorky/gensim)
-
-[10] [Low-level distributed LSI in gensim](https://radimrehurek.com/gensim/dist_lsi.html)
-
-[11] [LSI on Spark](https://github.com/akopich/dplsa)
-
-## Distributed computing for word2vec
-
-**Background**: Word2Vec [1, 2] is a continous word representation technique for creating word vectors to capture the syntax and semantics of words. The vectors used to represent the words have many interesting features, for example `king−man+woman=queen`.
-
-Modern data mining relies on high-level distributed [3] frameworks like Hadoop, Spark [4], Celery [5], Disco [6], Samza [7] and Ibis [8].
-
-
-While there are implementations of distributed word2vec in Scala over Spark [9] and in other languages [10], there is no established distributed computing framework that contains a word2vec implementation in Python. You will contribute a scalable implementation of distributed word2vec to the data science world in Python, building on top of one of the existing distributed frameworks. A quality implementation will be widely used in the industry.
-
-RaRe Technologies offers a financial reward as well as technical and academic assistance for completing this project. Please get in touch at student-projects@rare-technologies.com.
-
-**Goals**
-
-1. Demonstrate understanding theory and practice of distributed computing and word representations by describing, implementing and evaluating distributed word2vec.
-
-2. Implement a streamed distributed word2vec model that is capable of online (incremental) updates.  Processing must be done in mini-batches of training samples, in constant memory independent on the full training set size. The implementation must rely on Python's NumPy and SciPy libraries for high performance computing.  By integrating with one of the existing distributed frameworks, it must simultaneously use multiple machines and multiple cores on the same machine. 
-
-3. Learn modern, practical distributed project collaboration and engineering tools (git, mailing lists, continuous build, automated testing).
-
-**Deliverables**
-
-1. Code: a pull request against gensim [11] on github [12]. Gensim is an open-source Python library for Natural Language Processing. The pull request is expected to contain robust, well-tested and well-documented industry-strength implementation, not flimsy academic code. Check corner cases, summarize insights into documentation tips and examples. Gensim contains a very manual low-level distributed implementation of distributed word2vec that you can build on. 
-
-2. Report: timings, memory use and accuracy of your distributed word2vec implementation on the English Wikipedia corpus. A summary of insights into parameter selection and tuning of the model.
-
-**Resources**:
-
-[1]  [Mikolov, Tomas, et al. "Efficient estimation of word representations in vector space." arXiv preprint arXiv:1301.3781 (2013).](http://arxiv.org/pdf/1301.3781v3.pdf)
-
-
-[2] [Gensim word2vec tutorial at Kaggle](https://www.kaggle.com/c/word2vec-nlp-tutorial/details/part-2-word-vectors)
-
-[3] [MapReduce: Simplified Data Processing on Large Clusters](http://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf)
-
-[4] [Spark distributed computing framework](http://spark.apache.org/)
-
-[5] [Celery](http://www.celeryproject.org/)
-  
-[6] [Disco](http://discoproject.org/)
-
-[7] [Storm, Samza](http://samza.incubator.apache.org/learn/documentation/0.7.0/comparisons/storm.html). 
-
-[8] [Ibis](http://www.ibis-project.org/)
-
-[9] [word2vec in Spark](https://spark.apache.org/docs/1.1.0/mllib-feature-extraction.html#word2vec)
-
-[10] [word2vec in DeepLearning4J](http://deeplearning4j.org/word2vec.html)
-
-[11] [Radim Řehůřek and Petr Sojka (2010). Software framework for topic modelling with large corpora. Proc. LREC Workshop on New Challenges for NLP Frameworks](http://www.fi.muni.cz/usr/sojka/papers/lrec2010-rehurek-sojka.pdf)
-
-[12] [Gensim on github](https://github.com/piskvorky/gensim)
-
+**Resources**: [Ibis](http://www.ibis-project.org/) [Celery](http://www.celeryproject.org/), [Spark](http://spark.apache.org/), [Disco](http://discoproject.org/), [Storm, Samza](http://samza.incubator.apache.org/learn/documentation/0.7.0/comparisons/storm.html). Get in touch on the [mailing list](https://groups.google.com/forum/#!forum/gensim)/[@radimrehurek](https://twitter.com/radimrehurek)/[@ogrisel](https://twitter.com/ogrisel).
 
 ## Also see latest project ideas at [Ideas&Features page](https://github.com/RaRe-Technologies/gensim/wiki/Ideas-%26-Feature-proposals/)
