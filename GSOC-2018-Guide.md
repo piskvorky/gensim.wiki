@@ -1,4 +1,4 @@
-Into
+Intro
 ----
 Gensim is participating in GSoC 2018 under the [NumFOCUS umbrella](https://github.com/numfocus/gsoc). General useful information for students available [here](https://github.com/numfocus/gsoc#students).
 
