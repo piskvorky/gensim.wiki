@@ -1,6 +1,6 @@
-A list of ideas for new functionality and projects in [Gensim, topic modelling for humans](https://github.com/piskvorky/gensim/), a scientific Python package for efficient, large-scale topic modeling.
+A list of ideas for new functionality and projects in [Gensim, topic modelling for humans](https://github.com/RaRe-Technologies/gensim/), a scientific Python package for efficient, large-scale topic modeling.
 
-This page contains an initial short description of a project. For longer, more academic descriptions of projects see our [Student Projects](https://github.com/RaRe-Technologies/gensim/wiki/Student-Projects) page. However, any of the projects below is fit for an Incubator project or for Google Summer of Code. We just didn't have the time yet to expand its description into a longer one.
+This page contains an initial short description of a project.
 
 Gensim's design philosophy builds on **data streaming** to process very large datasets (larger than RAM; potentially infinite). Data points are processed one at a time, in constant RAM.
 
@@ -172,77 +172,15 @@ A package for working with sparse matrices, built on top of scipy, optimized wit
 
 Should also include faster (Cythonized) transformations between the "gensim streamed corpus" and various formats (scipy.sparse, numpy...). Similar to matutils (https://radimrehurek.com/gensim/matutils.html#gensim.matutils.corpus2csc )
 
-
-# Word sense embedding
-
-A sense embedding is able to learn multiple representations per word capturing different word meanings. 
-
-Integrate one of existing word sense embeddings into gensim. Adagram is the best one currently.
-
-Low priority as rarely appears in production.
-
-Consider:
-
-[Adagram](https://github.com/sbos/AdaGram.jl)
-
-[Sensegram](https://github.com/tudarmstadt-lt/sensegram) 
- 
-# Add cuckoo hashing to dictionary to avoid collisions
-
-Change [HashDictionary](https://github.com/RaRe-Technologies/gensim/master/gensim/corpora/hashdictionary.py) to use [cuckoo hashing](http://alex.smola.org/data/kdd2015/Cuckoo.pdf). 
-
-Hat-tip to A. Mueller
-
-# Add word embedding from "Learning Distributed Word Representations For
-Bidirectional LSTM Recurrent Neural Network" paper
-
-See [paper](https://www.aclweb.org/anthology/N/N16/N16-1064.pdf)
-
 ## Automatic topic labeling
 
 Implement algorithm from the paper [Automatic Labeling of Multinomial Topic Models
 Qiaozhu Mei et al](http://sifaka.cs.uiuc.edu/czhai/pub/kdd07-label.pdf)
 Suggestion from [Jason Liu](http://jxnl.co/)
 
-## Joint embedding
-
-Slight modification of word2vec for the purpose of sponsored advertising. See this paper ["Joint Embedding of Query and Ad by Leveraging Implicit Feedback"](https://www.semanticscholar.org/paper/Joint-Embedding-of-Query-and-Ad-by-Leveraging-Lee-Hu/52266935a77e840ffb506b9da08becb4ced16fcd)
-
-
-## Implement OHDOCLUS – Online and Hierarchical Document Clustering
-
-See https://github.com/ruiEnca/ohDoclus
-
-## Integrate with PhraseMachine - phrase detection based on part of speech tagging
-
-See code and paper at https://github.com/slanglab/phrasemachine
-
-## Factor analysis algorithms and code
-
-See how it works, compare to existing techniques, maybe get in touch for inclusion / robust reimplementation in gensim.
-
-Code from 2014: https://github.com/cangermueller/vbmfa
-
 ## Pivoted normalization for tfidf model
 
 See https://github.com/RaRe-Technologies/gensim/issues/220
-
-## Word2Vec/Doc2Vec: Implement 'Translation Matrix' of 'Exploiting similarities among languages for machine translation'
-
-Section 4 of Mikolov, Le, & Sutskever's paper on [word2vec for machine translation](http://arxiv.org/pdf/1309.4168.pdf) describes a way to map words between two separate vector models, as in the example of word vectors induced for two different natural languages. 
-
-Section 2.2 of '[Skip-Thought Vectors](http://arxiv.org/abs/1506.06726)' uses a similar technique to bootstrap a larger vocabulary in their model, from a pre-existing larger word2vec model. 
-
-The same technique could be valuable for adapting to drifting word representations, when training over large datasets over long timeframes. Specifically: as new information introduces extra words, and newer examples of word usage, older words may (and probably should) relocate for the model to continue to perform optimally on the training task, on more-recent text. (In a sense, words should rearrange to 'make room' for the new words and examples.) As these changes accumulate, older representations (or cached byproducts) may not be directly comparable to the latest representations – unless a translation-matrix-like adjustment is made. (The specifics of the translation may also indicate areas of interest, where usage or meanings are changing rapidly.)
-
-[Implementation work by Georgiana Dinu](http://clic.cimec.unitn.it/~georgiana.dinu/down/), linked from the word2vec homepage, may be relevant if license-compatible. (*Update:* In correspondence, Dinu has given approval to re-use that code in gensim, if it's helpful.)
-
-[Implementation with normal equations](https://www.academia.edu/24535763/Clustering_Comparable_Corpora_of_Russian_and_Ukrainian_Academic_Texts_Word_Embeddings_and_Semantic_Fingerprints). In paper by [Andrey Kutuzov](https://github.com/akutuzov) this was successfully used with Gensim to `translate' between Ukrainian and Russian. [Code](https://cloud.mail.ru/public/Eune/tN7ssqtWj). Can be easily integrated into Gensim.
-
-
-[Jason of jxieeducation.com blog](http://jxieeducation.com/2016-06-06/Translation-Between-Word-Embeddings/) has also run an experiment suggesting the usefulness of this approach, in this case using sklearn's Linear Regression to learn the projection.
-
-The [Procrustes matrix alignment example code](https://gist.github.com/quadrismegistus/09a93e219a6ffc4f216fb85235535faf) by [Ryan Heuser](https://github.com/quadrismegistus) based on [HistWords by William Hamilton](https://github.com/williamleif/histwords) does something similar and may be of direct use, or use as a model.
 
 ---
 
@@ -255,11 +193,6 @@ Some Word2Vec/Doc2Vec papers or projects suggest they've used 'Adagrad' to speed
 From the [mailing list comment](https://groups.google.com/d/msg/gensim/sQcc9TFqhhQ/uozprWPtAQAJ)
 
 The testing that's occurred with this new feature has really only verified that new tokens are available with at-a-glance somewhat-meaningful vectors. The effect on existing tokens, or relations with tokens that don't appear in later training batches, hasn't been evaluated. (I'm also not sure it's doing the best thing with respect to features like frequent-word downsampling.)
-
-### Unsupervised Seq2seq
-
-Implement in tensorflow.
-Reproduce this [paper](https://arxiv.org/abs/1506.05869) or try another GAN model
 
 ### Decompose dense embeddings into sparse interpretable components
 
@@ -275,10 +208,6 @@ Fast SVD algorithm. Requires knowledge of C and algorithmic optimizations.
 
 https://arxiv.org/abs/1607.03463
 
-### Unsupervised segmentation into blocks/sentences/words
-
-See discussion in
-https://github.com/RaRe-Technologies/gensim/issues/1135#issuecomment-277529491
 
 ### Integration with shorttext supervised learning package
 
