@@ -170,5 +170,60 @@ Translate from R into Python using existing Gensim code. Medium difficulty.
 From [gensim issue suggestion](https://github.com/RaRe-Technologies/gensim/issues/855):
 "Hi, it seems that wordspace model is very useful (http://infomap-nlp.sourceforge.net/doc/algorithm.html and https://cran.r-project.org/web/packages/wordspace/index.html). It is similar to the lsa model except that wordspace decomposes a co-occurrence matrix instead of term-document matrix."
 
+# Word sense embedding
+
+A sense embedding is able to learn multiple representations per word capturing different word meanings. 
+
+Integrate one of existing word sense embeddings into gensim. Adagram is the best one currently.
+
+Low priority as rarely appears in production.
+
+Consider:
+
+[Adagram](https://github.com/sbos/AdaGram.jl)
+
+[Sensegram](https://github.com/tudarmstadt-lt/sensegram) 
+ 
+# Add cuckoo hashing to dictionary to avoid collisions
+
+Change [HashDictionary](https://github.com/RaRe-Technologies/gensim/master/gensim/corpora/hashdictionary.py) to use [cuckoo hashing](http://alex.smola.org/data/kdd2015/Cuckoo.pdf). 
+
+Hat-tip to A. Mueller
+
+# Add word embedding from "Learning Distributed Word Representations For
+Bidirectional LSTM Recurrent Neural Network" paper
+
+See [paper](https://www.aclweb.org/anthology/N/N16/N16-1064.pdf)
+
+
+
+## Joint embedding
+
+Slight modification of word2vec for the purpose of sponsored advertising. See this paper ["Joint Embedding of Query and Ad by Leveraging Implicit Feedback"](https://www.semanticscholar.org/paper/Joint-Embedding-of-Query-and-Ad-by-Leveraging-Lee-Hu/52266935a77e840ffb506b9da08becb4ced16fcd)
+
+
+## Implement OHDOCLUS – Online and Hierarchical Document Clustering
+
+See https://github.com/ruiEnca/ohDoclus
+
+## Integrate with PhraseMachine - phrase detection based on part of speech tagging
+
+See code and paper at https://github.com/slanglab/phrasemachine
+
+## Factor analysis algorithms and code
+
+See how it works, compare to existing techniques, maybe get in touch for inclusion / robust reimplementation in gensim.
+
+Code from 2014: https://github.com/cangermueller/vbmfa
+
+### Unsupervised Seq2seq
+
+Implement in tensorflow.
+Reproduce this [paper](https://arxiv.org/abs/1506.05869) or try another GAN model
+
+### Unsupervised segmentation into blocks/sentences/words
+
+See discussion in
+https://github.com/RaRe-Technologies/gensim/issues/1135#issuecomment-277529491
 
 
