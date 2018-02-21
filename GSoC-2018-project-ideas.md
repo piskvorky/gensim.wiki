@@ -7,7 +7,7 @@ Potential mentors:
 - [Jayant Jain](https://github.com/jayantj)
 - [Shiva Manne](https://github.com/manneshiva)
 
-First of all, please have a look at [Gensim's road-map 2018](https://github.com/RaRe-Technologies/gensim/wiki/Roadmap-(2018)), which describes our main targets for this year. 
+First of all, please have a look at [Gensim's road-map 2018](https://github.com/RaRe-Technologies/gensim/wiki/Roadmap-(2018)), which describes our main targets for this year, also, check [GSoC 2018 Guide](https://github.com/RaRe-Technologies/gensim/wiki/GSOC-2018-Guide).
 
 You can suggest **any project** related to NLP and machine learning, which, in your opinion, will be a successful addition to Gensim, but considering our wishes will improve your chances of being accepted.
 
