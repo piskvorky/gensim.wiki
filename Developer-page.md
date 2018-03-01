@@ -70,6 +70,12 @@ git commit -m "bump version to ${RELEASE}"
 
 If updating `README.md`, then update `LONG_DESCRIPTION` in `setup.py`
 
+Also, **don't forget to update `CHANGELOG.md`**
+```sh
+git add CHANGELOG.md
+git commit -m "bump changelos to ${RELEASE}"
+```
+
 To finalize the release, re-generate Cython files (if changed): 
 
 ```sh
@@ -94,17 +100,10 @@ git checkout develop
 git merge --no-ff master
 git push origin develop
 ```
-
 Add text description in https://github.com/piskvorky/gensim/tags
 
 Update https://github.com/MacPython/gensim-wheels (`BUILD_COMMIT` in [Travis](https://github.com/MacPython/gensim-wheels/blob/master/.travis.yml#L4)/[AppVeyor](https://github.com/MacPython/gensim-wheels/blob/master/appveyor.yml#L3) config + update gensim subrepository, [commit example](https://github.com/MacPython/gensim-wheels/commit/db196de8de3c8c1115d014b3d0bfa66803b47ec5))
 
-
-Run all tests (you need to install all wrappers first):
-```sh
-FT_HOME=/home/ivan/release/fastText WR_HOME=/home/ivan/release/wordrank  VOWPAL_WABBIT_PATH=/home/ivan/release/vowpal_wabbit/vowpalwabbit/vw DTM_PATH=/home/ivan/release/dtm/dtm/main MALLET_HOME=/home/ivan/release/Mallet tox -e py27-linux
-```
-    
 After CI in gensim-wheels repo will finish, download all wheels + generate sdist:
 ```sh
 tox -e download-wheels
@@ -118,15 +117,22 @@ tox -e test-pypi
 Load all wheels to "wild" [PyPI](https://pypi.python.org/pypi/gensim):
     
 ```sh
-tox -e download-wheels,upload-wheels
+tox -e upload-wheels
 ```
+
+Update [coda-forge repository](https://github.com/conda-forge/gensim-feedstock), see [commit example](https://github.com/conda-forge/gensim-feedstock/commit/fee2ff7f74dc5986a1aa8ed3d047458f6dd11d89)
+- version (+ build information if this isn't "real" release, more information available [in README.md])(https://github.com/conda-forge/gensim-feedstock/blob/master/README.md#updating-gensim-feedstock)
+- hash (needed hash will be available at https://pypi.org/project/gensim/#files SHA256 of `gensim-X.Y.Z.tar.gz` )
+
 
 And update documentation at http://radimrehurek.com/gensim:
 ```sh
-tox -e docs-upload
+tox -e docs
+cd docs/src
+make upload
 ```
 
-Update [coda-forge repository](https://github.com/conda-forge/gensim-feedstock) and post tweet / maillist message about the release.
+Tweet about successfull release :+1: 
 
 Legal
 ------
