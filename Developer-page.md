@@ -64,16 +64,23 @@ git checkout -b release-${RELEASE} develop
 
 Bump up version in `setup.py`, `docs/src/conf.py` and `gensim/__init__.py`, [commit example](https://github.com/RaRe-Technologies/gensim/commit/9600638587c03785fd18559d03b85e7d45ab341f).
 
+```sh
+git commit -m "bump version to ${RELEASE}"
+```
+
 If updating `README.md`, then update `LONG_DESCRIPTION` in `setup.py`
 
 To finalize the release, re-generate Cython files (if changed): 
 
 ```sh
-cython gensim/models/word2vec_inner.pyx
-cython gensim/models/doc2vec_inner.pyx
+cython gensim/corpora/_mmreader.pyx
+cython gensim/_matutils.pyx
 cython gensim/models/fasttext_inner.pyx
+cython gensim/models/doc2vec_inner.pyx
+cython gensim/models/word2vec_inner.pyx
+cython gensim/models/_utils_any2vec.pyx
 
-git add gensim/models/doc2vec_inner.c  gensim/models/fasttext_inner.c gensim/models/word2vec_inner.c
+git add gensim/corpora/_mmreader.c gensim/_matutils.c gensim/models/fasttext_inner.c gensim/models/doc2vec_inner.c gensim/models/word2vec_inner.c gensim/models/_utils_any2vec.c
 git commit -m "regenerated C files with Cython"
 ```
 
