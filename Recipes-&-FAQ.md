@@ -1,12 +1,31 @@
 Add your useful code snippets and recipes here. You can also post a short question -- please only ask questions that can be fully answered in a sentence or two. No open-ended questions or discussions here.
 
+### Table of contents
+
+* LSI, LsiModel, Latent Semantic Indexing:
+  - [Q1: How many times does a feature with id `123` appear in a corpus?](#q1-how-many-times-does-a-feature-with-id-123-appear-in-a-corpus)
+  - [Q2: How do you calculate the vector length of a term?](#q2-how-do-you-calculate-the-vector-length-of-a-term)
+  - [Q3: How do you calculate the matrix V in LSI space?](#q3-how-do-you-calculate-the-matrix-v-in-lsi-space)
+  - [Q4: How do you output the U, S, V^T matrices of LSI?](#q4-how-do-you-output-the-u-s-vt-matrices-of-lsi)
+  - [Q5: I am getting out of memory errors with LSI. How much memory do I need?](#q5-i-am-getting-out-of-memory-errors-with-lsi-how-much-memory-do-i-need)
+* General I/O:
+  - [Q6: I have many text files under a directory, each file is a single document. How do I create a corpus from that?](#q6-i-have-many-text-files-under-a-directory-each-file-is-a-single-document-how-do-i-create-a-corpus-from-that)
+  - [Q8: How can I filter a saved corpus and its corresponding dictionary?](#q8-how-can-i-filter-a-saved-corpus-and-its-corresponding-dictionary)
+  - [Q9: How do I load a model in Python 3 that was trained and saved using Python 2?](#q9-how-do-i-load-a-model-in-python-3-that-was-trained-and-saved-using-python-2)
+* Word2vec, Doc2vec, Fasttext
+  - [Q7: I have many text files under a directory, each file is a single document. How do I create a word2vec model from that?](#q7-i-have-many-text-files-under-a-directory-each-file-is-a-single-document-how-do-i-create-a-word2vec-model-from-that)
+  - [Q10: Loading a word2vec model fails with `UnicodeDecodeError: 'utf-8' codec can't decode bytes in position …`](#q10-loading-a-word2vec-model-fails-with-unicodedecodeerror-utf-8-codec-cant-decode-bytes-in-position-)
+  - [Q11: I've trained my Word2Vec/Doc2Vec/etc model repeatedly using the exact same text corpus, but the vectors are different each time. Is there a bug or have I made a mistake?](#q11-ive-trained-my-word2vecdoc2vecetc-model-repeatedly-using-the-exact-same-text-corpus-but-the-vectors-are-different-each-time-is-there-a-bug-or-have-i-made-a-mistake-2vec-training-non-determinism)
+  - [Q12: I've used Doc2Vec infer_vector() on a single text, but the resulting vector is different each time. Is there a bug or have I made a mistake?](#q12-ive-used-doc2vec-infer_vector-on-a-single-text-but-the-resulting-vector-is-different-each-time-is-there-a-bug-or-have-i-made-a-mistake-doc2vec-inference-non-determinism)
+
+ 
 ### Q1: How many times does a feature with id `123` appear in a corpus?
-A: `total_sum = sum(dict(doc).get(123, 0) for doc in corpus)`
+**Answer:** `total_sum = sum(dict(doc).get(123, 0) for doc in corpus)`
 
 ---
 
 ### Q2: How do you calculate the vector length of a term?
-A: (note that "vector length" only makes sense for non-zero vectors): 
+**Answer:** (note that "vector length" only makes sense for non-zero vectors): 
 
 1. If the input vector `vec` is in gensim sparse format (a list of 2-tuples) : `length = math.sqrt(sum(val**2 for _, val in vec))`, or use `length = gensim.matutils.veclen(vec)`.
 2. If the input vector is a numpy array: `length = gensim.matutils.blas_nrm2(vec)`
@@ -17,7 +36,7 @@ Also note that if you want the length just to normalize a vector to unit length,
 ---
 
 ### Q3: How do you calculate the matrix V in LSI space?
-A: Given a model `lsi = LsiModel(X, ...)`, with the truncated singular value decomposition of your corpus `X` being `X=U*S*V^T`, doing `lsi[X]` computes `U^-1*X`, which equals `V*S` (basic linear algebra). So if you want `V`, divide `lsi[X]` by `S`: 
+**Answer:** Given a model `lsi = LsiModel(X, ...)`, with the truncated singular value decomposition of your corpus `X` being `X=U*S*V^T`, doing `lsi[X]` computes `U^-1*X`, which equals `V*S` (basic linear algebra). So if you want `V`, divide `lsi[X]` by `S`: 
 
   `V = gensim.matutils.corpus2dense(lsi[X], len(lsi.projection.s)).T / lsi.projection.s`, to get `V` as a 2d numpy array.
 
@@ -26,14 +45,14 @@ A: After creating the LSI model `lsi = models.LsiModel(corpus, ...)`, the U and 
 
 
 ### Q5: I am getting out of memory errors with LSI. How much memory do I need?
-A: The final model is stored as a matrix of `num_terms x num_topics` numbers. With 8 bytes per number (double precision), that's `8 * num_terms * num_topics`, i.e. for 100k terms in dictionary and 500 topics, the model will be `8*100,000*500 = 400MB`. 
+**Answer:** The final model is stored as a matrix of `num_terms x num_topics` numbers. With 8 bytes per number (double precision), that's `8 * num_terms * num_topics`, i.e. for 100k terms in dictionary and 500 topics, the model will be `8*100,000*500 = 400MB`. 
 
 That's just the output -- during the actual computation of this model, temporary copies are needed, so in practice, you'll need about 3x that amount. For the 100k dictionary and 500 topics example, you'll actually need ~1.2GB to create the LSI model.
 
 When out of memory, you'll have to either reduce the dictionary size or the number of topics (or add RAM!). The memory footprint is not affected by the number of training documents, though.
 
 ### Q6: I have many text files under a directory, each file is a single document. How do I create a corpus from that?
-A: See http://radimrehurek.com/gensim/tut1.html#corpus-streaming-one-document-at-a-time . If you're having trouble going through the files, have a look at the following snippet (it accepts all `.txt` files, even in nested subdirectories):
+**Answer:** See http://radimrehurek.com/gensim/tut1.html#corpus-streaming-one-document-at-a-time . If you're having trouble going through the files, have a look at the following snippet (it accepts all `.txt` files, even in nested subdirectories):
 
 ```python
 
@@ -62,7 +81,7 @@ for vector in corpus: # convert each document to a bag-of-word vector
 
 ### Q7: I have many text files under a directory, each file is a single document. How do I create a word2vec model from that?
 
-A: (by [Christian Ledermann](https://github.com/cleder))
+**Answer:** (by [Christian Ledermann](https://github.com/cleder))
 
 *This code makes the simplifying assumption that sentence-ending punctuation should be excluded from the text and that `.` and `:` always end a sentence. [text-sentence text tokenizer and sentence splitter](https://pypi.python.org/pypi/text-sentence/) may be a better alternative*
 
@@ -86,7 +105,7 @@ model = gensim.models.Word2Vec(DirOfPlainTextCorpus('/path/to/dir'), size=200, m
 
 ### Q8: How can I filter a saved corpus and its corresponding dictionary?
 
-A: (by [Yaser Martinez](https://github.com/elyase))
+**Answer:** (by [Yaser Martinez](https://github.com/elyase))
 
 The function `dictionary.filter_extremes` changes the original IDs so we need to reread and (optionally) rewrite the old corpus using a transformation:
 
@@ -111,11 +130,7 @@ corpora.MmCorpus.serialize('filtered_corpus.mm', vt[corpus], id2word=new_dict)
 
 ### Q9: How do I load a model in Python 3 that was trained and saved using Python 2?
 
-A: 
-
-This has been [fixed](https://github.com/RaRe-Technologies/gensim/pull/1039) in 0.13.4 release
-
-If you are using an earlier version, read the solution below.
+**Answer:** This was [resolved](https://github.com/RaRe-Technologies/gensim/pull/1039) in the 0.13.4 release. If you're using Gensim 0.13.4 or later, such loading should work out of the box. If you are using an earlier version, read the solution below.
 
 (by [Matti Lyra](https://github.com/mattilyra))
 
@@ -178,7 +193,7 @@ lda.id2word = id2word
 
 ### Q10: Loading a word2vec model fails with `UnicodeDecodeError: 'utf-8' codec can't decode bytes in position ...`
 
-**A:** The strings (words) stored in your model are not valid utf8. By default, gensim decodes the words using the `strict` encoding settings, which results in the above exception whenever an invalid utf8 sequence is encountered.
+**Answer:** The strings (words) stored in your model are not valid utf8. By default, gensim decodes the words using the `strict` encoding settings, which results in the above exception whenever an invalid utf8 sequence is encountered.
 
 The fix is on your side and it is to either:
 
@@ -188,7 +203,7 @@ b) Set the `unicode_errors` flag when running `load_word2vec_model`, e.g. `load_
 
 ### Q11: I've trained my `Word2Vec`/`Doc2Vec`/etc model repeatedly using the exact same text corpus, but the vectors are different each time. Is there a bug or have I made a mistake? (*2vec training non-determinism)
 
-**A:** The *2vec models (word2vec, fasttext, doc2vec…) use random initialization, then most modes use additional randomization during training. Even when all this randomness comes from a pseudorandom-number-generator that's been seeded to give a reproducible stream of random numbers (which gensim does by default), the usual case of multi-threaded training introduces can further change the exact training-order of text examples, and thus the final model state. (And, in Python 3.x, the hashing of strings is randomized each re-launch of the Python interpreter - changing the iteration ordering of some model dicts, and thus making even the same string-of-random-number-draws pick different words in different launches.)
+**Answer:** The *2vec models (word2vec, fasttext, doc2vec…) use random initialization, then most modes use additional randomization during training. Even when all this randomness comes from a pseudorandom-number-generator that's been seeded to give a reproducible stream of random numbers (which gensim does by default), the usual case of multi-threaded training introduces can further change the exact training-order of text examples, and thus the final model state. (And, in Python 3.x, the hashing of strings is randomized each re-launch of the Python interpreter - changing the iteration ordering of some model dicts, and thus making even the same string-of-random-number-draws pick different words in different launches.)
 
 So, it is to be expected that models vary from run to run, even trained on the same data. There's no single "right place" for any word-vector or doc-vector to wind up: just positions that are at progressively more-useful distances & directions from other vectors co-trained inside the same model. (In general, only vectors that were trained together in an interleaved session of contrasting uses become comparable in their coordinates.) 
 
@@ -198,7 +213,7 @@ You can try to force determinism, by using `workers=1` to limit training to a si
 
 ### Q12: I've used `Doc2Vec` `infer_vector()` on a single text, but the resulting vector is different each time. Is there a bug or have I made a mistake? (doc2vec inference non-determinism)
 
-**A:** Inference is just a constrained form of training, and thus the answer [above](#q11-ive-trained-my-word2vecdoc2vecetc-model-repeatedly-using-the-exact-same-text-corpus-but-the-vectors-are-different-each-time-is-there-a-bug-or-have-i-made-a-mistake-2vec-training-non-determinism) also applies here: it is normal for subsequent runs on the same text to give different results. However, the results from subsequent runs should be of similar quality – and in the specific constrained case of inferring a single text's vector against an otherwise frozen `Doc2Vec` model, that means those resulting vectors should generally be fairly close to one another. 
+**Answer:** Inference is just a constrained form of training, and thus the answer [above](#q11-ive-trained-my-word2vecdoc2vecetc-model-repeatedly-using-the-exact-same-text-corpus-but-the-vectors-are-different-each-time-is-there-a-bug-or-have-i-made-a-mistake-2vec-training-non-determinism) also applies here: it is normal for subsequent runs on the same text to give different results. However, the results from subsequent runs should be of similar quality – and in the specific constrained case of inferring a single text's vector against an otherwise frozen `Doc2Vec` model, that means those resulting vectors should generally be fairly close to one another. 
 
 You may be able to achieve 'tighter' results from `infer_vector()` by supplying a larger-than-default `epochs` parameter. If this does not help, there may be other problems. Your model may be underpowered/overfit, so a text's vector isn't forced to a single place, but could fit equally well many places. The text might be too short, especially after out-of-vocabulary words are ignored. You might be supplying a string, rather than a list-of-tokens, and a plain string will just be seen as a list-of-single-letter tokens (of which very few will be known words). 
 
