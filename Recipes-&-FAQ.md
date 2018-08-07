@@ -221,4 +221,4 @@ You may be able to achieve 'tighter' results from `infer_vector()` by supplying 
 
 ---
 
-Not seeing your question here? Try asking on the mailing list. If enough people share the same problem, not only will the Gensim developers add it to this FAQ, but they may even fix the code/documentation ;)
+Not seeing your question here? Try asking on the [Gensim mailing list](https://groups.google.com/forum/#!forum/gensim). If enough people share the same problem, not only will the Gensim developers add it to this FAQ, but they may even fix the code/documentation ;)
