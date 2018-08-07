@@ -186,7 +186,7 @@ a) Store your model using a program that understands unicode and utf8 (such as g
 
 b) Set the `unicode_errors` flag when running `load_word2vec_model`, e.g. `load_word2vec_model(..., unicode_errors='ignore')`. Note that this silences the error, but the utf8 problem is still there -- invalid utf8 characters will just be ignored in this case.
 
-### Q11: "I've trained my `Word2Vec`/`Doc2Vec`/etc model repeatedly using the exact same text corpus, but the vectors are different each time. Is there a bug or have I made a mistake?" (*2vec training non-determinism)
+### Q11: I've trained my `Word2Vec`/`Doc2Vec`/etc model repeatedly using the exact same text corpus, but the vectors are different each time. Is there a bug or have I made a mistake? (*2vec training non-determinism)
 
 **A:** The *2vec models (word2vec, fasttext, doc2vec…) use random initialization, then most modes use additional randomization during training. Even when all this randomness comes from a pseudorandom-number-generator that's been seeded to give a reproducible stream of random numbers (which gensim does by default), the usual case of multi-threaded training introduces can further change the exact training-order of text examples, and thus the final model state. (And, in Python 3.x, the hashing of strings is randomized each re-launch of the Python interpreter - changing the iteration ordering of some model dicts, and thus making even the same string-of-random-number-draws pick different words in different launches.)
 
@@ -196,7 +196,7 @@ Suitable training parameters should yield models that are roughly as useful, fro
 
 You can try to force determinism, by using `workers=1` to limit training to a single thread – and, if in Python 3.x, using the `PYTHONHASHSEED` environment variable to disable its usual string hash randomization. But training will be much slower than with more threads. And, you'd be obscuring the inherent randomness/approximateness of the underlying algorithms, in way that might make results more fragile and dependent on the luck of a particular setup.
 
-### Q12: "I've used `Doc2Vec` `infer_vector()` on a single text, but the resulting vector is different each time. Is there a bug or have I made a mistake?" (doc2vec inference non-determinism)
+### Q12: I've used `Doc2Vec` `infer_vector()` on a single text, but the resulting vector is different each time. Is there a bug or have I made a mistake? (doc2vec inference non-determinism)
 
 **A:** Inference is just a constrained form of training, and thus the answer [above](#q11-ive-trained-my-word2vecdoc2vecetc-model-repeatedly-using-the-exact-same-text-corpus-but-the-vectors-are-different-each-time-is-there-a-bug-or-have-i-made-a-mistake-2vec-training-non-determinism) also applies here: it is normal for subsequent runs on the same text to give different results. However, the results from subsequent runs should be of similar quality – and in the specific constrained case of inferring a single text's vector against an otherwise frozen `Doc2Vec` model, that means those resulting vectors should generally be fairly close to one another. 
 
