@@ -1,4 +1,4 @@
-Add your useful code snippets and recipes here. You can also post a short question -- please only ask questions that can be fully answered in a sentence or two. No open-ended questions or discussions here.
+This page collects code snippets and recipes for common Gensim-related questions. Technical, no open-ended questions or discussions here.
 
 ### Table of contents
 
