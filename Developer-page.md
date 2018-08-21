@@ -73,7 +73,7 @@ If updating `README.md`, then update `LONG_DESCRIPTION` in `setup.py`
 Also, **don't forget to update `CHANGELOG.md`**
 ```sh
 git add CHANGELOG.md
-git commit -m "bump changelos to ${RELEASE}"
+git commit -m "bump CHANGELOG to ${RELEASE}"
 ```
 
 To finalize the release, re-generate Cython files (if changed): 
