@@ -132,12 +132,12 @@ Update [coda-forge repository](https://github.com/conda-forge/gensim-feedstock),
 
 And update documentation at http://radimrehurek.com/gensim:
 ```sh
-tox -e docs
+tox -e compile,docs
 cd docs/src
 make upload
 ```
 
-Tweet about successfull release :+1: 
+Tweet about the successfull release :+1: 
 
 Legal
 ------
