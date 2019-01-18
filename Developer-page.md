@@ -65,6 +65,7 @@ git checkout -b release-${RELEASE} develop
 Bump up version in `setup.py`, `docs/src/conf.py` and `gensim/__init__.py`, [commit example](https://github.com/RaRe-Technologies/gensim/commit/9600638587c03785fd18559d03b85e7d45ab341f).
 
 ```sh
+git add docs/src/conf.py gensim/__init__.py  setup.py
 git commit -m "bump version to ${RELEASE}"
 ```
 
@@ -79,18 +80,19 @@ git commit -m "bump CHANGELOG to ${RELEASE}"
 To finalize the release, re-generate Cython files (if changed): 
 
 ```sh
-cython gensim/corpora/_mmreader.pyx
-cython gensim/_matutils.pyx
-cython gensim/models/fasttext_inner.pyx
-cython gensim/models/doc2vec_inner.pyx
-cython gensim/models/word2vec_inner.pyx
-cython gensim/models/_utils_any2vec.pyx
-cython --cplus gensim/models/word2vec_corpusfile.pyx
-cython --cplus gensim/models/doc2vec_corpusfile.pyx
-cython --cplus gensim/models/fasttext_corpusfile.pyx
+cython -2 gensim/corpora/_mmreader.pyx
+cython -2 gensim/_matutils.pyx
+cython -2 gensim/models/nmf_pgd.pyx
+cython -2 gensim/models/fasttext_inner.pyx
+cython -2 gensim/models/doc2vec_inner.pyx
+cython -2 gensim/models/word2vec_inner.pyx
+cython -2 gensim/models/_utils_any2vec.pyx
+cython -2 --cplus gensim/models/word2vec_corpusfile.pyx
+cython -2 --cplus gensim/models/doc2vec_corpusfile.pyx
+cython -2 --cplus gensim/models/fasttext_corpusfile.pyx
 
-git add gensim/corpora/_mmreader.c gensim/_matutils.c gensim/models/fasttext_inner.c gensim/models/doc2vec_inner.c gensim/models/word2vec_inner.c gensim/models/_utils_any2vec.c gensim/models/word2vec_corpusfile.cpp gensim/models/doc2vec_corpusfile.cpp gensim/models/fasttext_corpusfile.cpp
-git commit -m "regenerated C files with Cython"
+git add gensim/corpora/_mmreader.c gensim/_matutils.c gensim/models/nmf_pgd.c gensim/models/fasttext_inner.c gensim/models/doc2vec_inner.c gensim/models/word2vec_inner.c gensim/models/_utils_any2vec.c gensim/models/word2vec_corpusfile.cpp gensim/models/doc2vec_corpusfile.cpp gensim/models/fasttext_corpusfile.cpp
+git commit -m "regenerated C/CPP files with Cython"
 ```
 
 and then merge the branch into `master`, tag and merge `master` to `develop`:
