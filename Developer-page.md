@@ -13,8 +13,9 @@ When adding a new file to the repo please add corresponding `rst` file in `docs/
 
 API documentation that appears on the web is automatically generated from docstrings, via [Sphinx](http://sphinx.pocoo.org):
 
-    tox -e docs  # generate new docs version, will be available in docs/src/_build/html
-    tox -e docs-upload  # generate new docs version and upload it to site (need ssh permissions)
+    tox -e compile,docs  # generate new docs version, will be available in docs/src/_build/html
+    cd docs/src
+    make upload  # upload new docs to site (need ssh permissions)
 
 Docstrings
 -----------
@@ -49,12 +50,14 @@ Code style
 [PEP8](https://www.python.org/dev/peps/pep-0008/) in common: no trailing whitespace in the source code, whitespace on empty Python lines (lines separating blocks of code/methods etc.) and so on. No vertical indents (only hanging indents).
 For automating checking your code style (except indents), please run
 ```sh
-tox -e flake8
+tox -e flake8,flake8-docs
 ```
 
 Making a new release
 ----------------------
-Check that all CI in gensim repository passed correctly for last commit in 'develop`
+#### Make an release on github
+
+Check that all CI in gensim repository passed correctly for last commit in `develop`
 
 To start a new release, first, branch off `develop`:
 ```sh
@@ -105,9 +108,13 @@ git checkout develop
 git merge --no-ff master
 git push origin develop
 ```
-Add text description in https://github.com/piskvorky/gensim/tags
+Add text description in https://github.com/piskvorky/gensim/tags (typically, copy-paste head of changelog).
 
-Update https://github.com/MacPython/gensim-wheels (`BUILD_COMMIT` in [Travis](https://github.com/MacPython/gensim-wheels/blob/master/.travis.yml#L4)/[AppVeyor](https://github.com/MacPython/gensim-wheels/blob/master/appveyor.yml#L3) config + update gensim subrepository, [commit example](https://github.com/MacPython/gensim-wheels/commit/db196de8de3c8c1115d014b3d0bfa66803b47ec5))
+#### Build wheels for all platforms
+
+Next important step - build wheels for all platforms, for this, you should use [MacPython/gensim-wheels](https://github.com/MacPython/gensim-wheels) repo.
+
+Update https://github.com/MacPython/gensim-wheels (`BUILD_COMMIT` in [Travis](https://github.com/MacPython/gensim-wheels/blob/master/.travis.yml#L4)/[AppVeyor](https://github.com/MacPython/gensim-wheels/blob/master/appveyor.yml#L3) config + update gensim subrepository (if needed) [commit example](https://github.com/MacPython/gensim-wheels/commit/db196de8de3c8c1115d014b3d0bfa66803b47ec5))
 
 After CI in gensim-wheels repo will finish, download all wheels + generate sdist:
 ```sh
@@ -125,12 +132,16 @@ Load all wheels to "wild" [PyPI](https://pypi.python.org/pypi/gensim):
 tox -e upload-wheels
 ```
 
-Update [coda-forge repository](https://github.com/conda-forge/gensim-feedstock), see [commit example](https://github.com/conda-forge/gensim-feedstock/commit/fee2ff7f74dc5986a1aa8ed3d047458f6dd11d89)
-- version (+ build information if this isn't "real" release, more information available [in README.md])(https://github.com/conda-forge/gensim-feedstock/blob/master/README.md#updating-gensim-feedstock)
-- hash (needed hash will be available at https://pypi.org/project/gensim/#files SHA256 of `gensim-X.Y.Z.tar.gz` )
+#### Build for `conda-forge`
 
 
-And update documentation at http://radimrehurek.com/gensim:
+Update [coda-forge repository](https://github.com/conda-forge/gensim-feedstock), see [commit example](https://github.com/conda-forge/gensim-feedstock/commit/fee2ff7f74dc5986a1aa8ed3d047458f6dd11d89).
+
+More information about `conda-forge` available in [conda-forge/gensim-feedstock/](https://github.com/conda-forge/gensim-feedstock/blob/master/README.md#updating-gensim-feedstock).
+
+#### Update an actual documentation
+
+Last step - update documentation at http://radimrehurek.com/gensim:
 ```sh
 tox -e compile,docs
 cd docs/src
