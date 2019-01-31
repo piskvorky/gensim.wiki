@@ -151,11 +151,12 @@ After CI in gensim-wheels repo will finish, download all wheels + generate sdist
 ```sh
 tox -e download-wheels
 ```
-
+<!---
 Test gensim with [test PyPI](https://testpypi.python.org/pypi), check that all looks good after loading [on gensim page](https://testpypi.python.org/pypi?:action=display&name=gensim)
 ```sh
 tox -e test-pypi
 ```
+-->
 
 Load all wheels to "wild" [PyPI](https://pypi.python.org/pypi/gensim):
     
