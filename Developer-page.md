@@ -74,7 +74,38 @@ git commit -m "bump version to ${RELEASE}"
 
 If updating `README.md`, then update `LONG_DESCRIPTION` in `setup.py`
 
-Also, **don't forget to update `CHANGELOG.md`**
+Also, **don't forget to update `CHANGELOG.md`**, you can use script for semi-automatic changelog generation
+```python
+import requests
+
+"""
+Extract commit information from DEFAULT repository branch (`develop` in current case)
+and generate lines from changelog (as well-formatted markdown)
+"""
+
+commits = []
+num_pages = 3
+page_size = 30
+
+for page in range(1, num_pages + 1):
+    r = requests.get(
+        "https://api.github.com/repos/RaRe-Technologies/gensim/commits?since=2018-07-10&page={}".format(page))
+    commits.extend(r.json())
+    
+for _ in commits:
+    message = _["commit"]["message"].split("\n")[0].strip()
+    try:
+        pr = int(message[-7:].replace("(", "").replace(")", "").replace("#", ""))
+    except:
+        pr = None
+    message = message[:-7].strip()
+    
+    
+    author = "__[@{nick}]({url})__".format(nick=_["author"]["login"], url=_["author"]["html_url"])
+    print(
+        "* {msg} ({author}, [#{pr}](https://github.com/RaRe-Technologies/gensim/pull/{pr}))"
+        .format(msg=message, author=author, pr=pr))
+```
 ```sh
 git add CHANGELOG.md
 git commit -m "bump CHANGELOG to ${RELEASE}"
