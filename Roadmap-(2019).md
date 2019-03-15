@@ -1,4 +1,4 @@
-(copy-pasted from [Roadmap 2018](https://github.com/RaRe-Technologies/gensim/wiki/Roadmap-(2018)), same priorities – not much progress in 2018)
+*(copy-pasted from [Roadmap 2018](https://github.com/RaRe-Technologies/gensim/wiki/Roadmap-(2018)), same priorities – not much progress in 2018)*
 
 Intro
 -----
