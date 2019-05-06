@@ -114,6 +114,16 @@ Next important step - build wheels for all platforms, for this, you should use [
 
 Update https://github.com/MacPython/gensim-wheels (`BUILD_COMMIT` in [Travis](https://github.com/MacPython/gensim-wheels/blob/master/.travis.yml#L4)/[AppVeyor](https://github.com/MacPython/gensim-wheels/blob/master/appveyor.yml#L3) config + update gensim subrepository (if needed) [commit example](https://github.com/MacPython/gensim-wheels/commit/db196de8de3c8c1115d014b3d0bfa66803b47ec5))
 
+If youor gensim-wheels is a fresh clone, you'll need to initialize the gensim submodule with the following command:
+
+    git submodule update --init --recursive
+
+You can then update the submodule to point to the appropriate commit:
+
+    cd gensim; git fetch origin; git checkout "$RELEASE"; git pull
+    cd ..
+    git commit -m "update gensim submodule to point to tag $RELEASE"
+
 After CI in gensim-wheels repo will finish, download all wheels + generate sdist:
 ```sh
 tox -e download-wheels
