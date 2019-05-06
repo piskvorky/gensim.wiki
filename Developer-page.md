@@ -54,91 +54,58 @@ tox -e flake8,flake8-docs
 ```
 
 Making a new release
-----------------------
-#### Make an release on github
+--------------------
+
+#### Prepare
 
 Check that all CI in gensim repository passed correctly for last commit in `develop`
 
-To start a new release, first, branch off `develop`:
-```sh
-export RELEASE=X.Y.Z
-git checkout -b release-${RELEASE} develop
-```
+To prepare a new release, first run:
 
-Bump up version in `setup.py`, `docs/src/conf.py` and `gensim/__init__.py`, [commit example](https://github.com/RaRe-Technologies/gensim/commit/9600638587c03785fd18559d03b85e7d45ab341f).
+    $ export RELEASE=1.2.3  # The version you'll be releasing
+    $ bash release/prepare.sh $RELEASE
 
-```sh
-git add docs/src/conf.py gensim/__init__.py  setup.py
-git commit -m "bump version to ${RELEASE}"
-```
+The above command will do the following for you:
 
-If updating `README.md`, then update `LONG_DESCRIPTION` in `setup.py`
+- Check out a release branch
+- Bump versions
+- Rebuild Cython extensions
+- Update the change log
 
-Also, **don't forget to update `CHANGELOG.md`**, you can use script for semi-automatic changelog generation
-```python
-import requests
+Once the script completes, you'll have the chance to make other changes manually if anything isn't 100% correct.
 
-"""
-Extract commit information from DEFAULT repository branch (`develop` in current case)
-and generate lines from changelog (as well-formatted markdown)
-"""
+For example, if updating `README.md`, then update `LONG_DESCRIPTION` in `setup.py`
 
-commits = []
-num_pages = 3
-page_size = 30
+Some things to check:
 
-for page in range(1, num_pages + 1):
-    r = requests.get(
-        "https://api.github.com/repos/RaRe-Technologies/gensim/commits?since=2018-07-10&page={}".format(page))
-    commits.extend(r.json())
-    
-for _ in commits:
-    message = _["commit"]["message"].split("\n")[0].strip()
-    try:
-        pr = int(message[-7:].replace("(", "").replace(")", "").replace("#", ""))
-    except:
-        pr = None
-    message = message[:-7].strip()
-    
-    
-    author = "__[@{nick}]({url})__".format(nick=_["author"]["login"], url=_["author"]["html_url"])
-    print(
-        "* {msg} ({author}, [#{pr}](https://github.com/RaRe-Technologies/gensim/pull/{pr}))"
-        .format(msg=message, author=author, pr=pr))
-```
-```sh
-git add CHANGELOG.md
-git commit -m "bump CHANGELOG to ${RELEASE}"
-```
+- [ ] Does CHANGELOG.md contain a section for the new release?
+- [ ] Does CHANGELOG.md contain a complete list of merged PRs?
+- [ ] Does CHANGELOG.md contain a full list of deprecated features?
+- [ ] Do setup.py, docs/src/conf.py and gensim/__init__.py list the new release as the version?
 
-To finalize the release, re-generate Cython files (if changed): 
+#### Merge
 
-```sh
-cython -2 gensim/corpora/_mmreader.pyx
-cython -2 gensim/_matutils.pyx
-cython -2 gensim/models/nmf_pgd.pyx
-cython -2 gensim/models/fasttext_inner.pyx
-cython -2 gensim/models/doc2vec_inner.pyx
-cython -2 gensim/models/word2vec_inner.pyx
-cython -2 gensim/models/_utils_any2vec.pyx
-cython -2 --cplus gensim/models/word2vec_corpusfile.pyx
-cython -2 --cplus gensim/models/doc2vec_corpusfile.pyx
-cython -2 --cplus gensim/models/fasttext_corpusfile.pyx
+Run:
 
-git add gensim/corpora/_mmreader.c gensim/_matutils.c gensim/models/nmf_pgd.c gensim/models/fasttext_inner.c gensim/models/doc2vec_inner.c gensim/models/word2vec_inner.c gensim/models/_utils_any2vec.c gensim/models/word2vec_corpusfile.cpp gensim/models/doc2vec_corpusfile.cpp gensim/models/fasttext_corpusfile.cpp
-git commit -m "regenerated C/CPP files with Cython"
-```
+    bash release/merge.sh $RELEASE
 
-and then merge the branch into `master`, tag and merge `master` to `develop`:
-```sh
-git checkout master
-git merge --no-ff release-${RELEASE}
-git tag -a ${RELEASE} -m "${RELEASE}"
-git push --tags origin master
-git checkout develop
-git merge --no-ff master
-git push origin develop
-```
+The above command will:
+
+- merge the release branch into develop
+- merge develop into master
+- tag master with the appropriate release tag
+
+#### Push
+
+First, double check that everything is in order.
+This your last chance to make a mistake without anybody noticing.
+
+Run:
+
+    bash release/push.sh
+
+The above command will push your changes to github, including the new tag.
+
 Add text description in https://github.com/piskvorky/gensim/tags (typically, copy-paste head of changelog).
 
 #### Build wheels for all platforms
