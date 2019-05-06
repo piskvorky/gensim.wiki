@@ -81,7 +81,7 @@ Some things to check:
 - [ ] Does CHANGELOG.md contain a section for the new release?
 - [ ] Does CHANGELOG.md contain a complete list of merged PRs?
 - [ ] Does CHANGELOG.md contain a full list of deprecated features?
-- [ ] Do setup.py, docs/src/conf.py and gensim/__init__.py list the new release as the version?
+- [ ] Do setup.py, docs/src/conf.py and `gensim/__init__.py` list the new release as the version?
 
 #### Merge
 
