@@ -114,7 +114,7 @@ Next important step - build wheels for all platforms, for this, you should use [
 
 Update https://github.com/MacPython/gensim-wheels (`BUILD_COMMIT` in [Travis](https://github.com/MacPython/gensim-wheels/blob/master/.travis.yml#L4)/[AppVeyor](https://github.com/MacPython/gensim-wheels/blob/master/appveyor.yml#L3) config + update gensim subrepository (if needed) [commit example](https://github.com/MacPython/gensim-wheels/commit/db196de8de3c8c1115d014b3d0bfa66803b47ec5))
 
-If youor gensim-wheels is a fresh clone, you'll need to initialize the gensim submodule with the following command:
+If your gensim-wheels is a fresh clone, you'll need to initialize the gensim submodule with the following command:
 
     git submodule update --init --recursive
 
@@ -123,6 +123,12 @@ You can then update the submodule to point to the appropriate commit:
     cd gensim; git fetch origin; git checkout "$RELEASE"; git pull
     cd ..
     git commit -m "update gensim submodule to point to tag $RELEASE"
+
+Now, you must battle to get the CI of gensim-wheels to complete every build.
+This is a relatively fragile process: builds can fail for unknown reasons, especially when run in parallel.
+In case of any failures, restart them one by one.
+Make sure you wait for the previous build to complete before starting a new one: they seem to crash consistently when running in parallel.
+A single build takes around 30 min, and there are currently 15 builds for each commit, so expect the CI wrangling to occupy most of your day, as a background task.
 
 After CI in gensim-wheels repo will finish, download all wheels + generate sdist:
 ```sh
