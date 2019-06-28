@@ -26,3 +26,23 @@ The summary of the above presentation is: there are four distinct kinds of docum
 Each kind has its own intended audience, purpose, and writing style.
 When you make a PR with new functionality, please consider authoring each kind of documentation.
 At the very least, you will (indirectly) author reference documentation through module, class and function docstrings.
+
+## Correctness
+
+Incorrect documentation can be worse than no documentation at all.
+Take the following steps to ensure correctness:
+
+- Run Python's doctest module on your docstrings
+- Run your Jupyter notebooks from scratch, removing any temporary files/results
+
+## Using data in your documentation
+
+Some parts of the documentation require real-world data to be useful.
+For example, you may need more than just a toy example to demonstrate the benefits of one model over another.
+This subsection provides some tips for including data in your documentation.
+
+If possible, use data available via Gensim's [downloader API](https://radimrehurek.com/gensim/gensim_numfocus/auto_examples/010_tutorials/run_downloader_api.html).
+This will reduce the risk of your documentation becoming obsolete because required data is no longer available.
+
+Use the smallest possible dataset: avoid making people unnecessarily load large datasets and models.
+This will make your documentation faster to run and easier for people to use (they can modify your examples and re-run them quickly).
