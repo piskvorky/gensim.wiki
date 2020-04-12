@@ -147,7 +147,10 @@ In case of any failures, restart them one by one.
 Make sure you wait for the previous build to complete before starting a new one: they seem to crash consistently when running in parallel.
 A single build takes around 30 min, and there are currently 15 builds for each commit, so expect the CI wrangling to occupy most of your day, as a background task.
 
-After CI in gensim-wheels repo will finish, download all wheels + generate sdist:
+Once the CI workers are done, your wheels will show up at http://gensim-wheels.s3-website-us-east-1.amazonaws.com/
+.
+Download all wheels + generate sdist:
+
 ```sh
 tox -e download-wheels
 ```
@@ -164,8 +167,14 @@ Load all wheels to "wild" [PyPI](https://pypi.python.org/pypi/gensim):
 tox -e upload-wheels
 ```
 
-#### Build for `conda-forge`
+Check that the wheels have been uploaded properly to https://pypi.org/project/gensim/#files.
+You can them delete them from S3 to save on AWS costs:
 
+```sh
+aws --profile smart_open s3 rm --recursive s3://gensim-wheels/
+```
+
+#### Build for `conda-forge`
 
 Update [coda-forge repository](https://github.com/conda-forge/gensim-feedstock), see [commit example](https://github.com/conda-forge/gensim-feedstock/commit/fee2ff7f74dc5986a1aa8ed3d047458f6dd11d89).
 
