@@ -127,9 +127,9 @@ Add text description in https://github.com/piskvorky/gensim/tags (typically, cop
 
 #### Build wheels for all platforms
 
-Next important step - build wheels for all platforms, for this, you should use [MacPython/gensim-wheels](https://github.com/MacPython/gensim-wheels) repo.
+Next important step - build wheels for all platforms, for this, you should use [RaRe-Technologies/gensim-wheels](https://github.com/RaRe-Technologies/gensim-wheels) repo.
 
-Update https://github.com/MacPython/gensim-wheels (`BUILD_COMMIT` in [Travis](https://github.com/MacPython/gensim-wheels/blob/master/.travis.yml#L4)/[AppVeyor](https://github.com/MacPython/gensim-wheels/blob/master/appveyor.yml#L3) config + update gensim subrepository (if needed) [commit example](https://github.com/MacPython/gensim-wheels/commit/db196de8de3c8c1115d014b3d0bfa66803b47ec5))
+Update https://github.com/RaRe-Technologies/gensim-wheels (`BUILD_COMMIT` in [Travis](https://github.com/RaRe-Technologies/gensim-wheels/blob/master/.travis.yml#L4)/[AppVeyor](https://github.com/RaRe-Technologies/gensim-wheels/blob/master/appveyor.yml#L3) config + update gensim subrepository (if needed) [commit example](https://github.com/RaRe-Technologies/gensim-wheels/commit/db196de8de3c8c1115d014b3d0bfa66803b47ec5))
 
 If your gensim-wheels is a fresh clone, you'll need to initialize the gensim submodule with the following command:
 
@@ -141,10 +141,13 @@ You can then update the submodule to point to the appropriate commit:
     cd ..
     git commit -m "update gensim submodule to point to tag $RELEASE"
 
-Now, you must battle to get the CI of gensim-wheels to complete every build.
+Now, you must battle to get the CI of gensim-wheels to complete on every build.
+
 This is a relatively fragile process: builds can fail for unknown reasons, especially when run in parallel.
 In case of any failures, restart them one by one.
+
 Make sure you wait for the previous build to complete before starting a new one: they seem to crash consistently when running in parallel.
+
 A single build takes around 30 min, and there are currently 15 builds for each commit, so expect the CI wrangling to occupy most of your day, as a background task.
 
 Once the CI workers are done, your wheels will show up at http://gensim-wheels.s3-website-us-east-1.amazonaws.com/
@@ -161,7 +164,7 @@ tox -e test-pypi
 ```
 -->
 
-Load all wheels to "wild" [PyPI](https://pypi.python.org/pypi/gensim):
+Upload all wheels to [PyPI](https://pypi.python.org/pypi/gensim):
     
 ```sh
 tox -e upload-wheels
@@ -189,7 +192,7 @@ cd docs/src
 make upload
 ```
 
-Tweet about the successfull release :+1: 
+Tweet about the successful release :+1: 
 
 Legal
 ------
