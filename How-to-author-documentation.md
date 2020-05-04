@@ -8,11 +8,11 @@ By "helpful", we mean that your documentation answers questions that Gensim user
 For example:
 
 - What is this new functionality?
-- _Why_ is it important?
+- _Why_ is it important? _Why_ should I use this and not something else?
 - _How_ is it relevant to Gensim?
-- _What_ can I do with it? What are some real-world applications?
+- _What_ can I do with it? What are its real-world applications?
 - _How_ do I use it to achieve those things?
-- ... and others (if you can think of them, please add them here)
+- ... as opposed to "what formula does this use" or "what paper does this implement" (which is good to include too, but more of a footnote)
 
 Before you author documentation, I suggest reading ["What nobody tells you about documentation"](https://www.divio.com/blog/documentation/) or watching its [accompanying video](https://www.youtube.com/watch?v=t4vKPhjcMZg) (or even both, if you're really keen).
 
