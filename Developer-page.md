@@ -34,6 +34,9 @@ API documentation that appears on the web is automatically generated from docstr
     cd docs/src
     make upload  # upload new docs to site (need ssh permissions)
 
+Gensim tutorials and how-tos live in our Gallery; see https://radimrehurek.com/gensim/auto_examples/howtos/run_doc.html#sphx-glr-auto-examples-howtos-run-doc-py
+ for how to update the Gallery.
+
 Docstrings
 -----------
 
