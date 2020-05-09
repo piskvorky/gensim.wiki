@@ -1,3 +1,5 @@
+# General notes
+
 Gensim is a large project with a wide range of functionality.
 Unfortunately, not all of this functionality is documented _well_, and some of it is not documented at all.
 Without good documentation, users are unable to unlock Gensim's full potential.
@@ -46,3 +48,7 @@ This will reduce the risk of your documentation becoming obsolete because requir
 
 Use the smallest possible dataset: avoid making people unnecessarily load large datasets and models.
 This will make your documentation faster to run and easier for people to use (they can modify your examples and re-run them quickly).
+
+# Technical instructions
+
+Follow the steps at https://radimrehurek.com/gensim/auto_examples/howtos/run_doc.html#sphx-glr-auto-examples-howtos-run-doc-py.
