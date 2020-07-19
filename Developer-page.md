@@ -73,6 +73,13 @@ For automating checking your code style (except indents), please run
 tox -e flake8,flake8-docs
 ```
 
+Unresolved problems
+-------------------
+
+> I personally use FIXME to denote sections that must be resolved before a release (like critical bugs, stubs) & grep for FIXME before a release, to verify none are left. And use TODO for things that can be released later, incrementally, more "wish list".
+
+If in doubt, make a new github ticket and describe it sufficiently well for another person to pick up the problem and deal with it.
+
 Making a new release
 --------------------
 
