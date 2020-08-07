@@ -193,14 +193,21 @@ Update [coda-forge repository](https://github.com/conda-forge/gensim-feedstock),
 
 More information about `conda-forge` available in [conda-forge/gensim-feedstock/](https://github.com/conda-forge/gensim-feedstock/blob/master/README.md#updating-gensim-feedstock).
 
-#### Update an actual documentation
+#### Update public documentation
 
-Last step - update documentation at http://radimrehurek.com/gensim:
+Update the documentation at http://radimrehurek.com/gensim:
+
 ```sh
 tox -e compile,docs
 cd docs/src
 make upload
 ```
+
+#### Update setup.py to point to the new version
+
+Us as developers, as well as people installing the "bleeding edge" from Github, shouldn't see the last released version in `gensim.__version__`. It's misleading. Instead, change the version in `setup.py` to report the **next expected release**, e.g. `version='4.0.0.dev0'.
+
+#### Let the world know!
 
 Tweet about the successful release :+1: 
 
