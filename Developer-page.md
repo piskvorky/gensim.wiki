@@ -205,7 +205,7 @@ make upload
 
 #### Update Gensim version to report the next release
 
-Us as developers, as well as people installing the "bleeding edge" from Github, shouldn't see the last released version in `gensim.__version__`. It's misleading. Instead, change the Gensim version to report the **next expected release**, e.g. `4.1.1.dev0' if the last released version above was `4.1.0`.
+Us as developers, as well as people installing the "bleeding edge" from Github, shouldn't see the last released version in `gensim.__version__`. It's misleading. Instead, change the Gensim version to report the **next expected release**, e.g. `4.1.1.dev0` if the last released version above was `4.1.0`.
 
 Use the [bump_version.py](https://github.com/RaRe-Technologies/gensim/blob/develop/release/bump_version.py) script to update the version consistently in all places, and commit the result to `develop`.
 
