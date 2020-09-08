@@ -17,7 +17,7 @@ This page collects code snippets and recipes for common Gensim-related questions
   - [Q10: Loading a word2vec model fails with `UnicodeDecodeError: 'utf-8' codec can't decode bytes in position …`](#q10-loading-a-word2vec-model-fails-with-unicodedecodeerror-utf-8-codec-cant-decode-bytes-in-position-)
   - [Q11: I've trained my Word2Vec/Doc2Vec/etc model repeatedly using the exact same text corpus, but the vectors are different each time. Is there a bug or have I made a mistake?](#q11-ive-trained-my-word2vecdoc2vecetc-model-repeatedly-using-the-exact-same-text-corpus-but-the-vectors-are-different-each-time-is-there-a-bug-or-have-i-made-a-mistake-2vec-training-non-determinism)
   - [Q12: I've used Doc2Vec infer_vector() on a single text, but the resulting vector is different each time. Is there a bug or have I made a mistake?](#q12-ive-used-doc2vec-infer_vector-on-a-single-text-but-the-resulting-vector-is-different-each-time-is-there-a-bug-or-have-i-made-a-mistake-doc2vec-inference-non-determinism)
-
+  - [Q13: How do I export a trained word2vec model to Keras?](#q13-how-do-i-export-a-trained-word2vec-model-to-keras)
  
 ### Q1: How many times does a feature with id `123` appear in a corpus?
 **Answer:** `total_sum = sum(dict(doc).get(123, 0) for doc in corpus)`
@@ -220,6 +220,23 @@ You can try to force determinism, by using `workers=1` to limit training to a si
 You may be able to achieve 'tighter' results from `infer_vector()` by supplying a larger-than-default `epochs` parameter. If this does not help, there may be other problems. Your model may be underpowered/overfit, so a text's vector isn't forced to a single place, but could fit equally well many places. The text might be too short, especially after out-of-vocabulary words are ignored. You might be supplying a string, rather than a list-of-tokens, and a plain string will just be seen as a list-of-single-letter tokens (of which very few will be known words). 
 
 (There are potential ways to force determinism, [discussed in issue #447](https://github.com/RaRe-Technologies/gensim/issues/447), but as above, this is not recommended. When such variance from run-to-run is small, that's a good sign and downstream tests should tolerate it. If such variance is large, other issues with model or data quality should be fixed, rather than forcing a superficial stability.)
+
+
+### Q13: How do I export a trained word2vec model to Keras?
+
+```python
+from tensorflow.keras.layers import Embedding
+
+model = …  # your trained Gensim word2vec model
+weights = model.wv.vectors
+
+layer = Embedding(
+    input_dim=weights.shape[0],
+    output_dim=weights.shape[1],
+    weights=[weights],
+    trainable=False,  # or True if you want to allow updates to this layer
+)
+```
 
 ---
 
