@@ -224,6 +224,8 @@ You may be able to achieve 'tighter' results from `infer_vector()` by supplying 
 
 ### Q13: How do I export a trained word2vec model to Keras?
 
+**Answer:**
+
 ```python
 from tensorflow.keras.layers import Embedding
 
