@@ -1,4 +1,4 @@
-So you trained an embedding model using Gensim, and now you want to use the result in a Keras / Tensorflow pipeline. How do you connect the two?
+So you trained a Word2Vec, Doc2Vec or FastText embedding model using Gensim, and now you want to use the result in a Keras / Tensorflow pipeline. How do you connect the two?
 
 Use this function:
 
