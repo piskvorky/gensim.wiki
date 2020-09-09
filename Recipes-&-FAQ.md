@@ -226,19 +226,7 @@ You may be able to achieve 'tighter' results from `infer_vector()` by supplying 
 
 **Answer:**
 
-```python
-from tensorflow.keras.layers import Embedding
-
-model = …  # your trained Gensim word2vec model
-weights = model.wv.vectors
-
-layer = Embedding(
-    input_dim=weights.shape[0],
-    output_dim=weights.shape[1],
-    weights=[weights],
-    trainable=False,  # or True if you want to allow updates to this layer
-)
-```
+See the wiki page at https://github.com/RaRe-Technologies/gensim/wiki/Using-Gensim-Word2Vec-with-Keras-and-Tensorflow
 
 ---
 
