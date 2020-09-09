@@ -34,7 +34,7 @@ def gensim_to_keras_embedding(model, train_embeddings=False):
 ```
 
 So, in other words:
-1. The trained weights are represented by `model.wv.vectors`, which is a 2D matrix of shape `(number of word, dimensionality of vector for each word)`.
+1. The trained weights are in `model.wv.vectors`, which is a 2D matrix of shape `(number of word, dimensionality of vector for each word)`.
 2. The mapping between the word indices in this matrix (integers) and the words themselves (strings) is in `model.wv.index_to_key`.
 
 **Note**: The code talks about "keys" instead of "words", because various embedding models can in principle be used with non-word inputs. For example, in doc2vec the keys are "document tags". The algorithms don't really care what the interpretation of the `key` string is – it's an opaque identifier, relevant only as an identifier of co-occurrence patterns with other keys.
