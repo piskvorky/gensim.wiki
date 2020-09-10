@@ -11,8 +11,8 @@ def gensim_to_keras_embedding(model, train_embeddings=False):
     Parameters
     ----------
     train_embeddings : bool
-        If False, the weights are frozen and stopped from being updated.
-        If True, the weights can / will be further updated.
+        If False, the returned weights are frozen and stopped from being updated.
+        If True, the weights can / will be further updated in Keras.
 
     Returns
     -------
