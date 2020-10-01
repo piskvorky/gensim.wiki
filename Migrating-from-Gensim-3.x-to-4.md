@@ -25,3 +25,7 @@ TK - Precomputation, norms. `fill_norms`, `get_normed_vectors`, `get_vector(norm
 # Changes affecting few if any users
 
 TK - re-integration of 'trainables' and 'vocab' subcomponents into main models; get_vecattr/set_vecattr for decorating vocabulary with other values; lockf changes
+
+[Removed gensim.summarization module](https://github.com/RaRe-Technologies/gensim/pull/2958#issuecomment-701467368).
+Despite its general-sounding name, the module will not satisfy the majority of use cases in production and is likely to waste people's time.
+See [here](https://github.com/RaRe-Technologies/gensim/issues/2592) for more motivation behind this.
