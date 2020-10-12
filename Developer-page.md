@@ -109,7 +109,7 @@ make upload  # upload new docs to site (need ssh permissions)
 
 Make sure your documentation renders correctly. If you added a new module, add a new corresponding `.rst` file under [docs/src](https://github.com/RaRe-Technologies/gensim/tree/develop/docs/src).
 
-Gensim tutorials and how-tos live in our [gallery](https://radimrehurek.com/gensim/auto_examples/index.html); see https://radimrehurek.com/gensim/auto_examples/howtos/run_doc.html#sphx-glr-auto-examples-howtos-run-doc-py for how to update the gallery.
+Gensim tutorials and how-tos live in our [gallery](https://radimrehurek.com/gensim/auto_examples/index.html). See [here](https://radimrehurek.com/gensim/auto_examples/howtos/run_doc.html#sphx-glr-auto-examples-howtos-run-doc-py) for how to update the gallery.
 
 Git flow
 ---------
@@ -128,9 +128,10 @@ We never squash PRs, PRs are merged with their full history, including the merge
 Mark gotchas and unresolved problems in code
 --------------------------------------------
 
-* `FIXME` to denote sections that must be resolved before a release (like critical bugs, stubs)
-  - We `grep` for `FIXME` before a release, to verify none are left.
-* `TODO` for things that can be released later, incrementally, more a "wish list" item.
+* `FIXME` for sections that **must be resolved** before a release.
+  - Internal notes for critical bugs, unfinished stubs, temporary debugging code, logging. Anything internal that shouldn't see the light of day.
+  - We `grep` for `FIXME`s before a release, to verify none are left.
+* `TODO` for things that can be finished later, incrementally. "Wish list" items, not blocking a release.
 * `XXX`, `Note`: note to other programmers, or (often) your future self.
 
 If in doubt, make a new Github ticket and describe it sufficiently well for another person to pick up the problem and deal with it.
