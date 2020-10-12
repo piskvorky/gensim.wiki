@@ -1,103 +1,159 @@
-The code for `gensim` is hosted here, on github. Contributions in the form of [pull requests](https://help.github.com/articles/about-pull-requests/) are welcome, be it for code or documentation. You may also report an issue or bug [here](https://github.com/piskvorky/gensim/issues).
+This document contains guidelines and advice for [Gensim](https://github.com/RaRe-Technologies/gensim) contributors. If you're interested in contributing some functionality, please read this first.
 
-How Can I Contribute?
----------------------
+Is my contribution a good fit?
+------------------------------
 
-Gensim is a fairly mature package that has been used successfully by many individuals and companies, both for rapid prototyping and in production.
-That doesn't mean it's perfect though:
+Gensim's mission is to provide NLP practitioners (SW engineers, data scientists) with **unsupervised learning** of **document representation** and **document similarity**, especially on very large datasets. 
 
-* there are parts that could be implemented more efficiently (in C, for example), or make better use of parallelism (multiple machines cores)
-* new algorithms are published all the time; help gensim keep up by `discussing them <http://groups.google.com/group/gensim>`_ and `contributing code <https://github.com/piskvorky/gensim/wiki/Developer-page>`_
-* your **feedback is most welcome** and appreciated (and it's not just the code!):
-  `idea contributions <https://github.com/piskvorky/gensim/wiki/Ideas-&-Features-proposals>`_,
-  `bug reports <https://github.com/piskvorky/gensim/issues>`_ or just consider contributing
-  `user stories and general questions <http://groups.google.com/group/gensim/topics>`_.
+This scope includes topic modelling, vector embeddings, fast document retrieval etc.
 
-Gensim has no ambition to become an all-encompassing framework, across all NLP (or even Machine Learning) subfields.
-Its mission is to help NLP practitioners try out popular topic modelling algorithms
-on large datasets easily, and to facilitate prototyping of new algorithms for researchers.
+There are many worthwhile ideas in NLP **not** within Gensim's purview: supervised learning, unproven academic algorithms (not robust), slow algorithms (not practical).
 
-If you don't feel confident in your git and/or Python, you can get up-to-speed with [these tutorials](http://matthew-brett.github.com/pydagogue/). If your contribution is more in the idea department rather than code, use the [gensim mailing list](http://groups.google.com/group/gensim).
+If unsure, let us know at the [Gensim mailing list](https://groups.google.com/g/gensim) first, we can discuss your idea there.
+
+How do I contribute?
+--------------------
+
+- **Bug fixes**: leave a comment in its issue letting us (and others) know you're working on it. If there's no bug issue for it yet, open one first.
+- **New functionality** (new algorithm, module): Get feedback early on the [Gensim mailing list](https://groups.google.com/g/gensim), to avoid putting a lot of effort into something that the core maintainers will ultimately reject. What matters to us the most is clear motivation ("Why is this needed? Who needs it?") and a clean, maintainable implementation ("How"; we can help you with that).
+- Implement your contribution using the style guide below, **including documentation and testing**.
+- Open a Github PR and accept [legal](#legal).
+
+Code style
+----------
+
+Gensim automatically run CI tests, including for code style (`tox -e flake8,flake8-docs`):
+
+1. Strict [PEP8](https://www.python.org/dev/peps/pep-0008/), except we allow line lengths up to 120 characters where this improves readability. Use 4 spaces for indents, no tabs.
+
+2. Hanging indent everywhere:
+  ```python
+  my_list = [
+      1, 2, 3, 4, 5,
+      "some", "other", "elements",  # mind the trailing comma!
+  ]
+  ```
+
+  **No vertical indent!**
+  ```python
+  my_list = [1, 2, 3, 4, 5,  # NO!
+             "some", "other", "elements"]  # DISGUSTING!
+             
+  ```
+
+3. Hanging indent also in overlong function calls and fnc definitions:
+  ```python
+  result = my_long_function(
+      length, width, depth,
+      name="hello", age=12.3,  # mind the trailing comma!
+  )
+
+  def my_super_function(
+          person_name, another_parameter, third_parameter,
+          default=None, last_param=frozenset([1, 2, 3]),  # mind the trailing comma!
+      ):
+      """Calculate the gizmo for all things.
+
+      Parameters
+      ----------
+      first_parameter : int
+         Integer to be factorized; must be >= 1.
+      …
+
+      Returns
+      -------
+      float
+          The gizmo of all things.
+
+      """
+      return 0.0  
+  ```
+
+4. Use trailing commas in element enumerations (lists, dicts, function parameters, etc).
+  ```python
+  my_dict = {
+      'a': 1,
+      'b': 2,
+      'c': 3,  # mind the trailing comma!
+  }
+  ```
+  This and the previous two guidelines improve readability of code diffs, and minimize errors
+  when extending the code in the future.
+
+5. Use full sentences in docstrings and code comments, including proper punctuation:
+  ```
+  # This is a comment. It's properly capitalized and explains the "WHY?" for a block of
+  # code, its invariants, design considerations and alternatives.
+  # Feel to include links to issues/resources where relevant.
+  ```
+
+6. Docstrings follow the [NumPy doc style](https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard).
+  Treat them as an overview of the functionality, to anchor a class or method conceptually,
+  and document their parameters. **Not** to describe how things work internally in detail.
+
+  Any non-obvious tricks and coding patterns that may confuse a literate Python programmer need
+  a source code comment. Explicit is better than implicit.
+
 
 Documentation
 -------------
 
-Python docstrings are for an overview of the functionality, to anchor a class or method conceptually and check their parameters, **not** to describe how things work internally in detail. For all other cases, the code ought to be its own documentation. Any non-obvious tricks and coding patterns that may confuse an otherwise literate Python programmer need a source code comment.
+The [public API documentation](https://radimrehurek.com/gensim/) is automatically generated from docstrings, via [Sphinx](http://sphinx.pocoo.org):
 
-**Gensim is in permanent need of better tutorials, usage examples, as well as clearer docstrings. Contributions are most welcome.**
+```bash
+tox -e compile,docs  # generate new docs version, will be available in docs/src/_build/html
+cd docs/src
+make upload  # upload new docs to site (need ssh permissions)
+```
 
-When adding a new file to the repo please add corresponding `rst` file in `docs/src` and update `apiref.rst`
+Make sure your documentation renders correctly. If you added a new module, add a new corresponding `.rst` file under [docs/src](https://github.com/RaRe-Technologies/gensim/tree/develop/docs/src).
 
-API documentation that appears on the web is automatically generated from docstrings, via [Sphinx](http://sphinx.pocoo.org):
-
-    tox -e compile,docs  # generate new docs version, will be available in docs/src/_build/html
-    cd docs/src
-    make upload  # upload new docs to site (need ssh permissions)
-
-Gensim tutorials and how-tos live in our Gallery; see https://radimrehurek.com/gensim/auto_examples/howtos/run_doc.html#sphx-glr-auto-examples-howtos-run-doc-py
- for how to update the Gallery.
-
-Docstrings
------------
-
-All docstrings should follow [numpy-style format](http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_numpy.html). The docstrings are used for generating documentation so
-we really care about the quality of the doc strings. See the example of numpy-style docstring on [sphinx page](http://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_numpy.html) and [numpy docstrings detailed guide](https://github.com/numpy/numpy/blob/master/doc/HOWTO_DOCUMENT.rst.txt)
+Gensim tutorials and how-tos live in our [gallery](https://radimrehurek.com/gensim/auto_examples/index.html); see https://radimrehurek.com/gensim/auto_examples/howtos/run_doc.html#sphx-glr-auto-examples-howtos-run-doc-py for how to update the gallery.
 
 Git flow
 ---------
 
-Branching model follows [[http://nvie.com/posts/a-successful-git-branching-model/]]: 
-
 * `master` branch is stable, HEAD is always the latest release
 * `develop` branch contains the latest code for the next release.
-* various feature branches, to be merged into `develop` upon completion
-* include the issue number in the name of the branch
+* various feature branches and PRs, to be merged into `develop` after review
 
 For a new feature, branch off `develop`:
 
     $ git checkout -b myfeature develop
 
-To merge a feature back into `develop`:
+We never squash PRs, PRs are merged with their full history, including the merge commit (for easier reverts). Make sure your commit messages are meaningful and clean.
 
-    $ git checkout develop
-    $ git merge --no-ff myfeature
-    $ git branch -d myfeature
-    $ git push --tags origin develop
 
-Code style
------------
+Mark gotchas and unresolved problems in code
+--------------------------------------------
 
-[PEP8](https://www.python.org/dev/peps/pep-0008/) in common: no trailing whitespace in the source code, whitespace on empty Python lines (lines separating blocks of code/methods etc.) and so on. No vertical indents (only hanging indents).
-For automating checking your code style (except indents), please run
-```sh
-tox -e flake8,flake8-docs
-```
+* `FIXME` to denote sections that must be resolved before a release (like critical bugs, stubs)
+  - We `grep` for `FIXME` before a release, to verify none are left.
+* `TODO` for things that can be released later, incrementally, more a "wish list" item.
+* `XXX`, `Note`: note to other programmers, or (often) your future self.
 
-Unresolved problems
--------------------
+If in doubt, make a new Github ticket and describe it sufficiently well for another person to pick up the problem and deal with it.
 
-> I personally use FIXME to denote sections that must be resolved before a release (like critical bugs, stubs) & grep for FIXME before a release, to verify none are left. And use TODO for things that can be released later, incrementally, more "wish list".
-
-If in doubt, make a new github ticket and describe it sufficiently well for another person to pick up the problem and deal with it.
-
-Making a new release
---------------------
+Make a new release (for maintainers)
+------------------------------------
 
 #### Prepare
 
-Check that all CI in gensim repository passed correctly for last commit in `develop`
+Check that all CI checks are passing.
 
 To prepare a new release, first run:
 
-    $ export RELEASE=1.2.3  # The version you'll be releasing
-    $ bash release/prepare.sh $RELEASE
+```bash
+$ export RELEASE=1.2.3  # The version you'll be releasing
+$ bash release/prepare.sh $RELEASE
+```
 
 The above command will do the following for you:
 
 - Check out a release branch
 - Bump versions
 - Rebuild Cython extensions
-- Update the change log
+- Update the [change log](https://github.com/RaRe-Technologies/gensim/blob/develop/CHANGELOG.md)
 
 Once the script completes, you'll have the chance to make other changes manually if anything isn't 100% correct.
 
@@ -114,7 +170,10 @@ Some things to check:
 
 Run:
 
-    bash release/merge.sh $RELEASE
+
+```bash
+bash release/merge.sh $RELEASE
+```
 
 The above command will:
 
@@ -129,7 +188,9 @@ This your last chance to make a mistake without anybody noticing.
 
 Run:
 
-    bash release/push.sh
+```bash
+bash release/push.sh
+```
 
 The above command will push your changes to github, including the new tag.
 
@@ -137,7 +198,7 @@ Add text description in https://github.com/piskvorky/gensim/tags (typically, cop
 
 #### Build wheels for all platforms
 
-Next important step - build wheels for all platforms, for this, you should use [RaRe-Technologies/gensim-wheels](https://github.com/RaRe-Technologies/gensim-wheels) repo.
+Next important step - build wheels for all platforms, using the [RaRe-Technologies/gensim-wheels](https://github.com/RaRe-Technologies/gensim-wheels) repo.
 
 Update https://github.com/RaRe-Technologies/gensim-wheels (`BUILD_COMMIT` in [Travis](https://github.com/RaRe-Technologies/gensim-wheels/blob/master/.travis.yml#L4)/[AppVeyor](https://github.com/RaRe-Technologies/gensim-wheels/blob/master/appveyor.yml#L3) config + update gensim subrepository (if needed) [commit example](https://github.com/RaRe-Technologies/gensim-wheels/commit/db196de8de3c8c1115d014b3d0bfa66803b47ec5))
 
@@ -153,7 +214,7 @@ You can then update the submodule to point to the appropriate commit:
 
 Now, you must battle to get the CI of gensim-wheels to complete on every build.
 
-This is a relatively fragile process: builds can fail for unknown reasons, especially when run in parallel.
+This is a relatively fragile process: gensim-wheel builds can fail for unknown reasons, especially when run in parallel.
 In case of any failures, restart them one by one.
 
 Make sure you wait for the previous build to complete before starting a new one: they seem to crash consistently when running in parallel.
@@ -168,7 +229,7 @@ Download all wheels + generate sdist:
 tox -e download-wheels
 ```
 <!---
-Test gensim with [test PyPI](https://testpypi.python.org/pypi), check that all looks good after loading [on gensim page](https://testpypi.python.org/pypi?:action=display&name=gensim)
+Test gensim with [test PyPI](https://testpypi.python.org/pypi), check that all looks good after loading [on the Gensim page](https://testpypi.python.org/pypi?:action=display&name=gensim)
 ```sh
 tox -e test-pypi
 ```
@@ -191,7 +252,7 @@ aws --profile smart_open s3 rm --recursive s3://gensim-wheels/
 
 Update [coda-forge repository](https://github.com/conda-forge/gensim-feedstock), see [commit example](https://github.com/conda-forge/gensim-feedstock/commit/fee2ff7f74dc5986a1aa8ed3d047458f6dd11d89).
 
-More information about `conda-forge` available in [conda-forge/gensim-feedstock/](https://github.com/conda-forge/gensim-feedstock/blob/master/README.md#updating-gensim-feedstock).
+More information about `conda-forge` is available in [conda-forge/gensim-feedstock/](https://github.com/conda-forge/gensim-feedstock/blob/master/README.md#updating-gensim-feedstock).
 
 #### Update public documentation
 
@@ -216,14 +277,6 @@ Tweet about the successful release :+1:
 Legal
 ------
 
-By submitting your contribution to be included in the `gensim` project, you **agree to assign joint ownership** of your changes (your code patch, documentation fix, whatever) to me, Radim Řehůřek.
+By submitting your contribution to Gensim, you **agree to assign all rights of your changes to me**, Radim Řehůřek. For countries where such assignment is not legally possible (e.g. EU), you agree to **grant a permanent, irrevocable, royalty-free license** to do as I please with your contribution.
 
-This means I will have the full rights to incorporate, distribute and/or further modify your changes, without any fees or restrictions from you.
-
-This is needed in open-source projects because you are automatically the copyright owner of your contribution by law, and I couldn't do anything with it without your permission.
-
-An example file header:
-```python
-# Copyright (C) 2016 Radim Rehurek <radim@rare-technologies.com>
-# Copyright (C) 2016 Your Name <me@gmail.com>
-```
+This means I will have the full rights to incorporate, distribute and/or further modify your changes, without any fees or restrictions from you. I am not interested in any legalese (Gensim is free, I have no budget for it), so if this doesn't work you, I'm sorry but I cannot accept your code.
