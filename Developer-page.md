@@ -27,72 +27,73 @@ Gensim automatically run CI tests, including for code style (`tox -e flake8,flak
 1. Strict [PEP8](https://www.python.org/dev/peps/pep-0008/), except we allow line lengths up to 120 characters where this improves readability. Use 4 spaces for indents, no tabs.
 
 2. Hanging indent everywhere:
-  ```python
-  my_list = [
-      1, 2, 3, 4, 5,
-      "some", "other", "elements",  # mind the trailing comma!
-  ]
-  ```
+   ```python
+   my_list = [
+       1, 2, 3, 4, 5,
+       "some", "other", "elements",  # mind the trailing comma!
+   ]
+   ```
 
-  **No vertical indent!**
-  ```python
-  my_list = [1, 2, 3, 4, 5,                # NO!
-             "some", "other", "elements"]  # DISGUSTING!
+   No vertical indent please!
+   ```python
+   my_list = [1, 2, 3, 4, 5,                # NO!
+              "some", "other", "elements"]  # DISGUSTING!
              
-  ```
+   ```
 
 3. Hanging indent also in overlong function calls and fnc definitions:
-  ```python
-  result = my_long_function(
-      length, width, depth,
-      name="hello", age=12.3,  # mind the trailing comma!
-  )
-
-  def my_super_function(
-          person_name, another_parameter, third_parameter,
-          default=None, last_param=frozenset([1, 2, 3]),  # mind the trailing comma!
-      ):
-      """Calculate the gizmo for all things.
-
-      Parameters
-      ----------
-      first_parameter : int
-         Integer to be factorized; must be >= 1.
-      …
-
-      Returns
-      -------
-      float
-          The gizmo of all things.
-
-      """
+   ```python
+   result = my_long_function(
+       length, width, depth,
+       name="hello", age=12.3,  # mind the trailing comma!
+   )
+ 
+   def my_super_function(
+           person_name, another_parameter, third_parameter,
+           default=None, last_param=frozenset([1, 2, 3]),  # mind the trailing comma!
+       ):
+       """Calculate the gizmo for all things.
+ 
+       Parameters
+       ----------
+       first_parameter : int
+          Integer to be factorized; must be >= 1.
+       …
+ 
+       Returns
+       -------
+       float
+           The gizmo of all things.
+ 
+       """
       return 0.0  
-  ```
+   ```
 
 4. Use trailing commas in element enumerations (lists, dicts, function parameters, etc).
-  ```python
-  my_dict = {
-      'a': 1,
-      'b': 2,
-      'c': 3,  # mind the trailing comma!
-  }
-  ```
-  This and the previous two guidelines improve readability of code diffs, and minimize errors
-  when extending the code in the future.
+   ```python
+   my_dict = {
+       'a': 1,
+       'b': 2,
+       'c': 3,  # mind the trailing comma!
+   }
+   ```
+
+   This and the previous two guidelines improve readability of code diffs, and minimize errors
+   when extending the code in the future.
 
 5. Use full sentences in docstrings and code comments, including proper punctuation:
-  ```
-  # This is a comment. It's properly capitalized and explains the "WHY?" for a block of
-  # code, its invariants, design considerations and alternatives.
-  # Feel to include links to issues/resources where relevant.
-  ```
+   ```
+   # This is a comment. It's properly capitalized and explains the "WHY?" for a block of
+   # code, its invariants, design considerations and alternatives.
+   # Feel to include links to issues/resources where relevant.
+   ```
 
 6. Docstrings follow the [NumPy doc style](https://numpydoc.readthedocs.io/en/latest/format.html#docstring-standard).
-  Treat them as an overview of the functionality, to anchor a class or method conceptually,
-  and document their parameters. **Not** to describe how things work internally in detail.
+   Treat them as an overview of the functionality, to anchor a class or method conceptually,
+   and document their parameters. **Not** to describe how things work internally in detail.
 
-  Any non-obvious tricks and coding patterns that may confuse a literate Python programmer need
-  a source code comment. Explicit is better than implicit.
+   Any non-obvious tricks and coding patterns that may confuse a literate Python programmer need
+   a source code comment. Explicit is better than implicit.
 
 
 Documentation
