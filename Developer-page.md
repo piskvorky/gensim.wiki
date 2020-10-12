@@ -95,6 +95,15 @@ Gensim automatically run CI tests, including for code style (`tox -e flake8,flak
    Any non-obvious tricks and coding patterns that may confuse a literate Python programmer need
    a source code comment. Explicit is better than implicit.
 
+7. Mark gotchas and unresolved problems in code comments, using:
+
+   * `FIXME` for sections that **must be resolved** before a release.
+     - Internal notes for critical bugs, unfinished stubs, temporary debugging code, logging. Anything internal that shouldn't see the light of day.
+     - We `grep` for `FIXME`s before a release, to verify none are left.
+   * `TODO` for things that can be finished later, incrementally. "Wish list" items, not blocking a release.
+   * `XXX`, `Note`: note to other programmers, or (often) your future self.
+
+   If in doubt, make a new Github ticket and describe it sufficiently well for another person to pick up the problem and deal with it.
 
 Documentation
 -------------
@@ -124,17 +133,6 @@ For a new feature, branch off `develop`:
 
 We never squash PRs, PRs are merged with their full history, including the merge commit (for easier reverts). Make sure your commit messages are meaningful and clean.
 
-
-Mark gotchas and unresolved problems in code
---------------------------------------------
-
-* `FIXME` for sections that **must be resolved** before a release.
-  - Internal notes for critical bugs, unfinished stubs, temporary debugging code, logging. Anything internal that shouldn't see the light of day.
-  - We `grep` for `FIXME`s before a release, to verify none are left.
-* `TODO` for things that can be finished later, incrementally. "Wish list" items, not blocking a release.
-* `XXX`, `Note`: note to other programmers, or (often) your future self.
-
-If in doubt, make a new Github ticket and describe it sufficiently well for another person to pick up the problem and deal with it.
 
 Make a new release (for maintainers)
 ------------------------------------
