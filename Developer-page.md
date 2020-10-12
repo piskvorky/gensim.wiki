@@ -36,7 +36,7 @@ Gensim automatically run CI tests, including for code style (`tox -e flake8,flak
 
   **No vertical indent!**
   ```python
-  my_list = [1, 2, 3, 4, 5,  # NO!
+  my_list = [1, 2, 3, 4, 5,                # NO!
              "some", "other", "elements"]  # DISGUSTING!
              
   ```
