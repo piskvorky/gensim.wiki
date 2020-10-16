@@ -19,7 +19,7 @@ How do I contribute?
 - Implement your contribution using the style guide below, **including documentation and testing**.
 - Open a Github PR and accept [legal](#legal).
 
-Please be patient. Gensim is a project run by volunteers – we all have jobs and make no money from Gensim. We'll get to your contribution faster if it's articulate and well-motivated.
+Please be patient. Gensim is a project run by volunteers – we all have our jobs, Gensim is a hobby. We'll get to your contribution faster if it's articulate and well-motivated.
 
 Code style
 ----------
