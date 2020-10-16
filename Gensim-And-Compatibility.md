@@ -1,6 +1,6 @@
 # Upgrading Python
 
-Gensim supports any Python before its end-of-life:
+Gensim supports any Python that's before its end-of-life:
 * Old Python releases (not supported): https://devguide.python.org/devcycle/#end-of-life-branches
 * Active Python releases (supported): https://devguide.python.org/#branchstatus
 
