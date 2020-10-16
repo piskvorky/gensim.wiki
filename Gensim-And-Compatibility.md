@@ -10,7 +10,11 @@ Current (supported) Pythons are automatically tested via Gensim's continuous int
 
 Gensim uses "semantic versioning": `major.minor.bugfix`, though not fanatically. **Always read the [release notes](https://github.com/RaRe-Technologies/gensim/releases) carefully**!
 
-To upgrade to the latest release, simply run `pip install --upgrade gensim``
+To upgrade to the latest release, simply run
+
+```bash
+pip install --upgrade gensim
+```
 
 # Upgrading trained models
 
