@@ -27,7 +27,8 @@ Code style
 Gensim automatically run CI tests, including for code style (`tox -e flake8,flake8-docs`):
 
 1. Strict [PEP8](https://www.python.org/dev/peps/pep-0008/), except we allow line lengths up to 120 characters where this improves readability. Use 4 spaces for indents, no tabs.
-   - Only use Python language constructs from officially supported Python versions: see [Gensim and Compatibility](https://github.com/RaRe-Technologies/gensim/wiki/Gensim-And-Compatibility).
+   
+    Use only Python language constructs from [officially supported Python versions](https://github.com/RaRe-Technologies/gensim/wiki/Gensim-And-Compatibility).
 
 2. Hanging indent everywhere:
    ```python
