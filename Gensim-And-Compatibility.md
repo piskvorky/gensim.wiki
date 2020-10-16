@@ -8,7 +8,7 @@ Current (supported) Pythons are automatically tested via Gensim's continuous int
 
 # Upgrading Gensim
 
-Gensim uses "semantic versioning": `major.minor.bugfix`, though not fanatically. **Always read the [release notes](https://github.com/RaRe-Technologies/gensim/releases) carefully**!
+Gensim follows "semantic versioning": `major.minor.bugfix`, though not fanatically. **Always read the [release notes](https://github.com/RaRe-Technologies/gensim/releases) carefully**!
 
 To upgrade to the latest release, simply run
 
