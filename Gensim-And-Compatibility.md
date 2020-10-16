@@ -30,4 +30,4 @@ python -m gensim.scripts.upgrade_model_4.3_to_4.4 /path/to/old_model.gensim /pat
 
 This will upgrade a model stored with an immediately preceding Gensim version (e.g. `4.3`) to the current version (e.g. `4.4`), and store it under a new filename.
 
-If you have a model serialized several versions back (e.g. `4.1`), you'll have to upgrade in multiple hops: 4.1 => 4.2 => 4.3 => 4.4. Or re-train your model from scratch.
+If you have a model serialized several versions back (e.g. `4.1`), you'll have to upgrade in multiple hops: 4.1 => 4.2 => 4.3 => 4.4. Or re-train your model from scratch in the latest.
