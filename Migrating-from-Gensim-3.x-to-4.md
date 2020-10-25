@@ -79,7 +79,7 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
 
 ### Additional FastText-specific changes
 
-7. Check if a word is fully "OOV" (out of vocabulary)
+7. check if a word is fully "OOV" (out of vocabulary) for FastText
 
    ```python
    "night" in model.wv.vocab  # 🚫
@@ -87,7 +87,7 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    "night" in model.wv.key_to_index  # 👍
     ```
 
-   Of course for fastText, even OOV words still vectors (assembled from vectors of character ngrams), so the following is **not** a good way to test presence of a vector:
+   Of course, even OOV words have vectors in FastText (assembled from vectors of character ngrams), so the following is **not** a good way to test presence of a vector:
 
    ```python
    "night" in model.wv  # 🚫 always True for FastText!
