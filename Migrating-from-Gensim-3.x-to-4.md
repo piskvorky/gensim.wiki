@@ -125,4 +125,4 @@ If you're unsure or getting unexpected results, let us know at the [Gensim maili
 
 10. Renamed overly broad `similarities.index` to the more appropriate `similarities.annoy`.
 
-11. FIXME Misha anything else? HDP? wrappers? sklearn?
+11. FIXME Misha anything else? HDP? wordrank? wrappers? sklearn?
