@@ -87,10 +87,11 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    "night" in model.wv.key_to_index  # 👍
     ```
 
-   Of course, even OOV words have vectors in FastText (assembled from vectors of character ngrams), so the following is **not** a good way to test presence of a vector:
+   Of course, even OOV words have vectors in FastText (assembled from vectors of their character ngrams), so the following is **not** a good way to test the presence of a vector:
 
    ```python
-   "night" in model.wv  # 🚫 always True for FastText!
+   "no_such_word" in model.wv  # 🚫 always True for FastText!
+   model.wv["no_such_word"]  # returns a vector even for OOV words
    ```
 
 ### Other advanced notes
