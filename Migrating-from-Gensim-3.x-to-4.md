@@ -47,7 +47,7 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    rock_cnt = model.wv.vocab["rock"].count  # 🚫
    vocab_len = len(model.wv.vocab)  # 🚫
 
-   rock_cnt = model.wv.get_attr("rock", "count")  # 👍
+   rock_cnt = model.wv.get_vecattr("rock", "count")  # 👍
    vocab_len = len(model.wv)  # 👍
    ```
 
