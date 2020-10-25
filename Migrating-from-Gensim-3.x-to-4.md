@@ -8,7 +8,7 @@ Gensim 4.0+ is Python 3 only. See the [Gensim & Compatibility policy page](https
 
 ## 2. Word2Vec, FastText, Doc2Vec, KeyedVectors
 
-The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone significant refactoring for clarity, consistency, efficiency & maintainability.
+The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone significant internal refactoring for clarity, consistency, efficiency & maintainability.
 
 1. `size` ctr parameter is now `vector_size`:
 
