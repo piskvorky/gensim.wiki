@@ -41,7 +41,7 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    random_word = random.choice(model.wv.index_to_key)  # 👍
    ```
 
-4. `vocab` became `get_vecattr()` and `set_vec_attr()`, is more efficient and allows setting arbitrary metadata for each vector key
+4. `vocab` became `get_vecattr()` and `set_vec_attr()`
 
    ```python
    rock_cnt = model.wv.vocab["rock"].count  # 🚫
