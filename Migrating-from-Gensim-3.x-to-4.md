@@ -126,12 +126,12 @@ If you're unsure or getting unexpected results, let us know at the [Gensim maili
 
 ## 4. Removal of deprecations and unmaintained modules
 
-8. Removed `gensim.summarization`
+9. Removed `gensim.summarization`
 
    Despite its general-sounding name, the module will not satisfy the majority of use cases in production and is likely to waste people's time. See [this Github ticket](https://github.com/RaRe-Technologies/gensim/issues/2592) for more motivation behind this.
 
-9. Removed "TFIDF pivoted normalization". A rarely used contributed module, of poor quality of both code and documentation.
+10. Removed "TFIDF pivoted normalization". A rarely used contributed module, of poor quality of both code and documentation.
 
-10. Renamed overly broad `similarities.index` to the more appropriate `similarities.annoy`.
+11. Renamed overly broad `similarities.index` to the more appropriate `similarities.annoy`.
 
-11. FIXME Misha anything else? HDP? wordrank? wrappers? sklearn?
+12. FIXME Misha anything else? HDP? wordrank? wrappers? sklearn?
