@@ -14,15 +14,24 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
 
    ```python
    model = Word2Vec(size=100, …)  # 🚫
+   model = FastText(size=100, …)  # 🚫
+   model = Doc2Vec(size=100, …)  # 🚫
+
    model = Word2Vec(vector_size=100, …)  # 👍
+   model = FastText(vector_size=100, …)  # 👍
+   model = Doc2Vec(vector_size=100, …)  # 👍
    ```
 
 2. `iter` ctr parameter is now consistently `epochs` everywhere:
 
    ```python
+   model = Word2Vec(iter=5, …)  # 🚫
    model = FastText(iter=5, …)  # 🚫
+   model = Doc2Vec(iter=5, …)  # 🚫
  
+   model = Word2Vec(epochs=5, …)  # 👍
    model = FastText(epochs=5, …)  # 👍
+   model = Doc2Vec(epochs=5, …)  # 👍
    ```
 
 3. `index2word` attribute is now `index_to_key`:
