@@ -93,7 +93,21 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    "night" in model.wv  # 🚫 always True for FastText!
    ```
 
-## Phraser
+### Other advanced notes
+
+The following notes are for advanced users, who were using or extending the Gensim internals more deeply, perhaps relying on protected / private attributes.
+
+* A key change is the creation of a unified `KeyedVectors` class for working with sets-of-vectors, that's reused for both word-vectors and doc-vectors, both when these are a subcomponent of the full algorithm models (for training) and when they are separate vector-sets (for lighter-weight re-use). Thus, this unified class can sharing the same (& often improved) convenience methods & implementations.
+
+* One notable internal implementation change means that performing the usual similarity operations no longer requires the creation of a 2nd full cache of unit-normalized vectors, via the `.init_sims()` method & stored in the `.vectors_norm` property. That used to involve a noticeable delay on 1st use, much higher memory use, and extra complications when attempting to deploy/share vectors among multiple processes.
+
+* A number of errors and inefficiencies in the FastText implementation have been corrected. Model size in memory and when saved to disk will be much smaller, and using `FastText` as if it were `Word2Vec`, by disabling character n-grams (with `max_n=0`), should be as fast & performant as vanilla `Word2Vec`.
+
+* FIXME Gordon: "`corpus_iterable` instead of `sentences`/`documents` – is this true?
+
+If you're unsure or getting unexpected results, let us know at the [Gensim mailing list](https://groups.google.com/forum/#!forum/gensim).
+
+## 3. Phraser
 
 8. `Phraser` class is now called `FrozenPhrases`
 
@@ -110,21 +124,7 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    Note that phrases (collocation detection, multi-word expressions) have been pretty much rewritten from scratch for Gensim 4.0, and are more efficient and flexible now overall.
 
 
-### Other advanced notes
-
-The following notes are for advanced users, who were using or extending the Gensim internals more deeply, perhaps relying on protected / private attributes.
-
-* A key change is the creation of a unified `KeyedVectors` class for working with sets-of-vectors, that's reused for both word-vectors and doc-vectors, both when these are a subcomponent of the full algorithm models (for training) and when they are separate vector-sets (for lighter-weight re-use). Thus, this unified class can sharing the same (& often improved) convenience methods & implementations.
-
-* One notable internal implementation change means that performing the usual similarity operations no longer requires the creation of a 2nd full cache of unit-normalized vectors, via the `.init_sims()` method & stored in the `.vectors_norm` property. That used to involve a noticeable delay on 1st use, much higher memory use, and extra complications when attempting to deploy/share vectors among multiple processes.
-
-* A number of errors and inefficiencies in the FastText implementation have been corrected. Model size in memory and when saved to disk will be much smaller, and using `FastText` as if it were `Word2Vec`, by disabling character n-grams (with `max_n=0`), should be as fast & performant as vanilla `Word2Vec`.
-
-* FIXME Gordon: "`corpus_iterable` instead of `sentences`/`documents` – is this true?
-
-If you're unsure or getting unexpected results, let us know at the [Gensim mailing list](https://groups.google.com/forum/#!forum/gensim).
-
-## 3. Removal of deprecations and unmaintained modules
+## 4. Removal of deprecations and unmaintained modules
 
 8. Removed `gensim.summarization`
 
