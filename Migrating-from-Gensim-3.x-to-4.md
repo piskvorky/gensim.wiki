@@ -19,11 +19,11 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
 
 2. `iter` ctr parameter is now consistently `epochs` everywhere:
 
-  ```python
-  model = FastText(iter=5, …)  # 🚫
-
-  model = FastText(epochs=5, …)  # 👍
-  ```
+   ```python
+   model = FastText(iter=5, …)  # 🚫
+ 
+   model = FastText(epochs=5, …)  # 👍
+   ```
 
 3. `index2word` attribute is now `index_to_key`:
    ```python
@@ -58,7 +58,7 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
 
 6. `Doc2Vec.docvecs` attribute is now `Doc2Vec.dv`
 
-   …and it's a standard `KeyedVectors` object, so it has all the standard attributes and methods of `KeyedVectors`:
+   …and it's a standard `KeyedVectors` object, so has all the standard attributes and methods of `KeyedVectors`:
 
    ```python
    random_doc_id = np.random.randint(doc2vec_model.docvecs.count)  # 🚫
@@ -72,13 +72,17 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
 
 7. Check if a word is fully "OOV" (out of vocabulary)
 
-  ```python
-  "night" in model.wv.vocab  # 🚫
-  
-  "night" in model.wv.key_to_index  # 👍
-   ```
+   ```python
+   "night" in model.wv.vocab  # 🚫
+   
+   "night" in model.wv.key_to_index  # 👍
+    ```
 
-  Of course for fastText, even OOV words still vectors (assembled from vectors of character ngrams).
+   Of course for fastText, even OOV words still vectors (assembled from vectors of character ngrams), so the following is **not** a good way to test presence of a vector:
+
+   ```python
+   "night" in model.wv  # 🚫 always True for FastText!
+   ```
 
 ## Phraser
 
@@ -109,15 +113,15 @@ The following notes are for advanced users, who were using or extending the Gens
 
 * FIXME Gordon: "`corpus_iterable` instead of `sentences`/`documents` – is this true?
 
+If you're unsure or getting unexpected results, let us know at the [Gensim mailing list](https://groups.google.com/forum/#!forum/gensim).
+
 ## 3. Removal of deprecations and unmaintained modules
 
 8. Removed `gensim.summarization`
 
    Despite its general-sounding name, the module will not satisfy the majority of use cases in production and is likely to waste people's time. See [this Github ticket](https://github.com/RaRe-Technologies/gensim/issues/2592) for more motivation behind this.
 
-9. Removed "TFIDF pivoted normalization"
-
-   A rarely used contributed module, of poor quality in both code and documentation.
+9. Removed "TFIDF pivoted normalization". A rarely used contributed module, of poor quality of both code and documentation.
 
 10. Renamed overly broad `similarities.index` to the more appropriate `similarities.annoy`.
 
