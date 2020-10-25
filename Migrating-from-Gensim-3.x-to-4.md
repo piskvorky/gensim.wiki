@@ -97,7 +97,7 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
 
 8. `Phraser` class is now called `FrozenPhrases`
 
-   …to be more explicit in its intent, and easier to tell apart:
+   …to be more explicit in its intent, and easier to tell apart from its chunkier parent `Phrases`:
 
    ```python
    phrases = Phrases(corpus)
