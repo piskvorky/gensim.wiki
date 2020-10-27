@@ -65,9 +65,20 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    normed_vector = model.wv.get_vector("rock", norm=True)  # 👍
    ```
 
+6. no more per-model `vocabulary` and `trainables` subcomponents; properties previously there have been moved back to the model
+
+   ```python
+   out_weights = model.trainables.syn1neg  # 🚫
+   min_count = model.vocabulary.min_count  # 🚫
+
+   out_weights = model.syn1neg  # 👍
+   min_count = model.min_count  # 👍
+
+   ```
+
 ### Additional Doc2Vec-specific changes
 
-6. `Doc2Vec.docvecs` attribute is now `Doc2Vec.dv`
+7. `Doc2Vec.docvecs` attribute is now `Doc2Vec.dv`
 
    …and it's a standard `KeyedVectors` object, so has all the standard attributes and methods of `KeyedVectors`:
 
