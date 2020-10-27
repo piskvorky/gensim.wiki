@@ -34,19 +34,21 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    model = Doc2Vec(epochs=5, …)  # 👍
    ```
 
-3. `index2word` attribute is now `index_to_key`:
+3. `index2word` (or `index2entity`) attribute is now `index_to_key`:
    ```python
    random_word = random.choice(model.wv.index2word)  # 🚫
 
    random_word = random.choice(model.wv.index_to_key)  # 👍
    ```
 
-4. `vocab` became `get_vecattr()` and `set_vec_attr()`
+4. `vocab` dict became `key_to_index` for looking up a key's integer index, or `get_vecattr()` and `set_vecattr()` for other per-key attributes
 
    ```python
+   rock_idx = model.wv.vocab["rock"].index  # 🚫
    rock_cnt = model.wv.vocab["rock"].count  # 🚫
    vocab_len = len(model.wv.vocab)  # 🚫
 
+   rock_idx = model.wv.key_to_index["rock"]
    rock_cnt = model.wv.get_vecattr("rock", "count")  # 👍
    vocab_len = len(model.wv)  # 👍
    ```
@@ -104,7 +106,7 @@ The following notes are for advanced users, who were using or extending the Gens
 
 * A number of errors and inefficiencies in the FastText implementation have been corrected. Model size in memory and when saved to disk will be much smaller, and using `FastText` as if it were `Word2Vec`, by disabling character n-grams (with `max_n=0`), should be as fast & performant as vanilla `Word2Vec`.
 
-* FIXME Gordon: "`corpus_iterable` instead of `sentences`/`documents` – is this true?
+* When supplying a Python iterable corpus to instance-initialization, `build_vocab()`, or `train()`, the parameter name is now `corpus_iterable`, to reflect the central expectation (that it is an iterable) and for correspondence with the `corpus_file` alternative. (The prior model-specific names for this parameter, like `sentences` or `documents`, were overly-specific, and sometimes led users to the mistaken belief that such input must be precisely natural-language sentences.)
 
 If you're unsure or getting unexpected results, let us know at the [Gensim mailing list](https://groups.google.com/forum/#!forum/gensim).
 
