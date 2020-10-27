@@ -142,7 +142,7 @@ If you're unsure or getting unexpected results, let us know at the [Gensim maili
 
 10. Removed `gensim.summarization`
 
-   Despite its general-sounding name, the module will not satisfy the majority of use cases in production and is likely to waste people's time. See [this Github ticket](https://github.com/RaRe-Technologies/gensim/issues/2592) for more motivation behind this.
+    Despite its general-sounding name, the module will not satisfy the majority of use cases in production and is likely to waste people's time. See [this Github ticket](https://github.com/RaRe-Technologies/gensim/issues/2592) for more motivation behind this.
 
 11. Removed "TFIDF pivoted normalization". A rarely used contributed module, of poor quality of both code and documentation.
 
