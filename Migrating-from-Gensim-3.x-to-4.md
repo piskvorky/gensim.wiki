@@ -1,6 +1,6 @@
 # Migrating to Gensim 4.0
 
-Gensim 4.0 is compatible with older releases (3.8.3 and prior) for the most part. *All* your existing stored models and *most* of your existing code will continue to work in 4.0, except:
+Gensim 4.0 is compatible with older releases (3.8.3 and prior) for the most part. Your existing stored models and code will continue to work in 4.0, except:
 
 ## I. No more Python 2
 
