@@ -2,11 +2,11 @@
 
 Gensim 4.0 is compatible with older releases (3.8.3 and prior) for the most part. *All* your existing stored models and *most* of your existing code will continue to work in 4.0, except:
 
-## 1. No more Python 2
+## I. No more Python 2
 
 Gensim 4.0+ is Python 3 only. See the [Gensim & Compatibility policy page](https://github.com/RaRe-Technologies/gensim/wiki/Gensim-And-Compatibility) for supported Python 3 versions.
 
-## 2. Word2Vec, FastText, Doc2Vec, KeyedVectors
+## II. Word2Vec, FastText, Doc2Vec, KeyedVectors
 
 The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone significant internal refactoring for clarity, consistency, efficiency & maintainability.
 
@@ -34,14 +34,15 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    model = Doc2Vec(epochs=5, …)  # 👍
    ```
 
-3. `index2word` (or `index2entity`) attribute is now `index_to_key`:
+3. `index2word` and `index2entity` attribute is now `index_to_key`:
+
    ```python
    random_word = random.choice(model.wv.index2word)  # 🚫
 
    random_word = random.choice(model.wv.index_to_key)  # 👍
    ```
 
-4. `vocab` dict became `key_to_index` for looking up a key's integer index, or `get_vecattr()` and `set_vecattr()` for other per-key attributes
+4. `vocab` dict became `key_to_index` for looking up a key's integer index, or `get_vecattr()` and `set_vecattr()` for other per-key attributes:
 
    ```python
    rock_idx = model.wv.vocab["rock"].index  # 🚫
@@ -65,7 +66,7 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    normed_vector = model.wv.get_vector("rock", norm=True)  # 👍
    ```
 
-6. no more per-model `vocabulary` and `trainables` subcomponents; properties previously there have been moved back to the model
+6. no more `vocabulary` and `trainables` attributes; properties previously there have been moved back to the model:
 
    ```python
    out_weights = model.trainables.syn1neg  # 🚫
@@ -91,8 +92,7 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    ```
 
 ### Additional FastText-specific changes
-
-7. check if a word is fully "OOV" (out of vocabulary) for FastText
+8. check if a word is fully "OOV" (out of vocabulary) for FastText:
 
    ```python
    "night" in model.wv.vocab  # 🚫
@@ -103,7 +103,7 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    Of course, even OOV words have vectors in FastText (assembled from vectors of their character ngrams), so the following is **not** a good way to test the presence of a vector:
 
    ```python
-   "no_such_word" in model.wv  # 🚫 always True for FastText!
+   "no_such_word" in model.wv  # 🚫 always returns True for FastText!
    model.wv["no_such_word"]  # returns a vector even for OOV words
    ```
 
@@ -111,19 +111,19 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
 
 The following notes are for advanced users, who were using or extending the Gensim internals more deeply, perhaps relying on protected / private attributes.
 
-* A key change is the creation of a unified `KeyedVectors` class for working with sets-of-vectors, that's reused for both word-vectors and doc-vectors, both when these are a subcomponent of the full algorithm models (for training) and when they are separate vector-sets (for lighter-weight re-use). Thus, this unified class can sharing the same (& often improved) convenience methods & implementations.
+* A key change is the creation of a unified `KeyedVectors` class for working with sets-of-vectors, that's reused for both word-vectors and doc-vectors, both when these are a subcomponent of the full algorithm models (for training) and when they are separate vector-sets (for lighter-weight re-use). Thus, this unified class shares the same (& often improved) convenience methods & implementations.
 
 * One notable internal implementation change means that performing the usual similarity operations no longer requires the creation of a 2nd full cache of unit-normalized vectors, via the `.init_sims()` method & stored in the `.vectors_norm` property. That used to involve a noticeable delay on 1st use, much higher memory use, and extra complications when attempting to deploy/share vectors among multiple processes.
 
 * A number of errors and inefficiencies in the FastText implementation have been corrected. Model size in memory and when saved to disk will be much smaller, and using `FastText` as if it were `Word2Vec`, by disabling character n-grams (with `max_n=0`), should be as fast & performant as vanilla `Word2Vec`.
 
-* When supplying a Python iterable corpus to instance-initialization, `build_vocab()`, or `train()`, the parameter name is now `corpus_iterable`, to reflect the central expectation (that it is an iterable) and for correspondence with the `corpus_file` alternative. (The prior model-specific names for this parameter, like `sentences` or `documents`, were overly-specific, and sometimes led users to the mistaken belief that such input must be precisely natural-language sentences.)
+* When supplying a Python iterable corpus to instance-initialization, `build_vocab()`, or `train()`, the parameter name is now `corpus_iterable`, to reflect the central expectation (that it is an iterable) and for correspondence with the `corpus_file` alternative. The prior model-specific names for this parameter, like `sentences` or `documents`, were overly-specific, and sometimes led users to the mistaken belief that such input must be precisely natural-language sentences.
 
 If you're unsure or getting unexpected results, let us know at the [Gensim mailing list](https://groups.google.com/forum/#!forum/gensim).
 
-## 3. Phraser
+## III. Phraser
 
-8. `Phraser` class is now called `FrozenPhrases`
+9. `Phraser` class is now called `FrozenPhrases`
 
    …to be more explicit in its intent, and easier to tell apart from its chunkier parent `Phrases`:
 
@@ -138,14 +138,14 @@ If you're unsure or getting unexpected results, let us know at the [Gensim maili
    Note that phrases (collocation detection, multi-word expressions) have been pretty much rewritten from scratch for Gensim 4.0, and are more efficient and flexible now overall.
 
 
-## 4. Removal of deprecations and unmaintained modules
+## IV. Removal of deprecations and unmaintained modules
 
-9. Removed `gensim.summarization`
+10. Removed `gensim.summarization`
 
    Despite its general-sounding name, the module will not satisfy the majority of use cases in production and is likely to waste people's time. See [this Github ticket](https://github.com/RaRe-Technologies/gensim/issues/2592) for more motivation behind this.
 
-10. Removed "TFIDF pivoted normalization". A rarely used contributed module, of poor quality of both code and documentation.
+11. Removed "TFIDF pivoted normalization". A rarely used contributed module, of poor quality of both code and documentation.
 
-11. Renamed overly broad `similarities.index` to the more appropriate `similarities.annoy`.
+12. Renamed overly broad `similarities.index` to the more appropriate `similarities.annoy`.
 
-12. FIXME Misha anything else? HDP? wordrank? wrappers? sklearn?
+13. FIXME Misha anything else? HDP? wordrank? wrappers? sklearn?
