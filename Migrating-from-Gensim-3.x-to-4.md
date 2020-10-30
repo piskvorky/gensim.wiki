@@ -148,4 +148,12 @@ If you're unsure or getting unexpected results, let us know at the [Gensim maili
 
 12. Renamed overly broad `similarities.index` to the more appropriate `similarities.annoy`.
 
-13. FIXME Misha anything else? HDP? wordrank? wrappers? sklearn?
+13. Removed the `gensim.models.wrappers` subpackage (pending merge of [#2972](https://github.com/RaRe-Technologies/gensim/pull/2972)). These wrappers receive little attention from maintainers, and are of lower quality than the remainder of gensim. Specifically, the removed submodules are:
+
+    - gensim.models.wrappers.ldamallet
+    - gensim.models.wrappers.dtmmodel
+    - gensim.models.wrappers.ldavowpalwabbit
+    - gensim.models.wrappers.wordrank
+    - gensim.models.wrappers.varembed
+
+14. FIXME Misha anything else? HDP? wordrank? wrappers? sklearn?
