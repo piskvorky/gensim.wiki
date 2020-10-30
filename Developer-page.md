@@ -238,8 +238,10 @@ tox -e test-pypi
 ```
 -->
 
-Upload all wheels to [PyPI](https://pypi.python.org/pypi/gensim):
-    
+Upload all wheels to [PyPI](https://pypi.python.org/pypi/gensim).
+
+⚠️ **This command will make this release "public". From now on, `pip install -U gensim` will install this release!**
+
 ```sh
 tox -e upload-wheels
 ```
