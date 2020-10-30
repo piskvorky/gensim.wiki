@@ -156,7 +156,6 @@ The above command will do the following for you:
 
 - Check out a release branch
 - Bump versions
-- Rebuild Cython extensions
 - Update the [change log](https://github.com/RaRe-Technologies/gensim/blob/develop/CHANGELOG.md)
 
 Once the script completes, you'll have the chance to make other changes manually if anything isn't 100% correct.
