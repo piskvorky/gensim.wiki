@@ -14,7 +14,7 @@ If unsure, let us know at the [Gensim mailing list](https://groups.google.com/g/
 How do I contribute?
 --------------------
 
-- **Bug fixes**: leave a comment in its issue letting us (and others) know you're working on it. If there's no bug issue for it yet, open one first.
+- **Bug fixes**: leave a comment in its Gensim issue letting us (and others) know you're working on it. If there's no bug issue on Github for it yet, open one first. Please respect the issue template you'll see there: include all the necessary info, versions, HW, etc.
 - **New functionality** (new algorithm, module): Get feedback early on the [Gensim mailing list](https://groups.google.com/g/gensim), to avoid putting a lot of effort into something that the core maintainers will ultimately reject. What matters to us the most is clear motivation ("Why is this needed? Who needs it?") and a clean, maintainable implementation ("How"; we can help you with that).
 - Implement your contribution using the style guide below, **including documentation and testing**.
 - Open a Github PR and accept [legal](#legal).
