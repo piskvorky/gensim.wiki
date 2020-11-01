@@ -202,18 +202,22 @@ Add text description in https://github.com/piskvorky/gensim/tags (typically, cop
 #### Build wheels for all platforms
 
 Next important step - build wheels for all platforms, using the [RaRe-Technologies/gensim-wheels](https://github.com/RaRe-Technologies/gensim-wheels) repo.
-
-Update https://github.com/RaRe-Technologies/gensim-wheels (`BUILD_COMMIT` in [Travis](https://github.com/RaRe-Technologies/gensim-wheels/blob/master/.travis.yml#L4)/[AppVeyor](https://github.com/RaRe-Technologies/gensim-wheels/blob/master/appveyor.yml#L3) config + update gensim subrepository (if needed) [commit example](https://github.com/RaRe-Technologies/gensim-wheels/commit/db196de8de3c8c1115d014b3d0bfa66803b47ec5))
+Clone this repo and cd to it if you haven't already.
 
 If your gensim-wheels is a fresh clone, you'll need to initialize the gensim submodule with the following command:
 
     git submodule update --init --recursive
 
+Update the CI config to point to the new release:
+
+    python bump.py
+
+This takes the tag from the `RELEASE` environment variable and bumps the versions in the relevant files.
+The result should look something like [this](https://github.com/RaRe-Technologies/gensim-wheels/commit/db196de8de3c8c1115d014b3d0bfa66803b47ec5).
+
 You can then update the submodule to point to the appropriate commit:
 
-    cd gensim; git fetch origin; git checkout "$RELEASE"; git pull
-    cd ..
-    git commit -m "update gensim submodule to point to tag $RELEASE"
+    bash update_submodule.sh
 
 Now, you must battle to get the CI of gensim-wheels to complete on every build.
 
