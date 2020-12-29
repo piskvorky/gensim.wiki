@@ -10,7 +10,7 @@ Gensim 4.0+ is Python 3 only. See the [Gensim & Compatibility policy page](https
 
 The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone significant internal refactoring for clarity, consistency, efficiency & maintainability.
 
-1. `size` ctr parameter is now `vector_size`:
+#### 1. `size` ctr parameter is now `vector_size`:
 
    ```python
    model = Word2Vec(size=100, …)  # 🚫
@@ -22,7 +22,7 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    model = Doc2Vec(vector_size=100, …)  # 👍
    ```
 
-2. `iter` ctr parameter is now consistently `epochs` everywhere:
+#### 2. `iter` ctr parameter is now consistently `epochs` everywhere:
 
    ```python
    model = Word2Vec(iter=5, …)  # 🚫
@@ -34,7 +34,7 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    model = Doc2Vec(epochs=5, …)  # 👍
    ```
 
-3. `index2word` and `index2entity` attribute is now `index_to_key`:
+#### 3. `index2word` and `index2entity` attribute is now `index_to_key`:
 
    ```python
    random_word = random.choice(model.wv.index2word)  # 🚫
@@ -42,7 +42,7 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    random_word = random.choice(model.wv.index_to_key)  # 👍
    ```
 
-4. `vocab` dict became `key_to_index` for looking up a key's integer index, or `get_vecattr()` and `set_vecattr()` for other per-key attributes:
+#### 4. `vocab` dict became `key_to_index` for looking up a key's integer index, or `get_vecattr()` and `set_vecattr()` for other per-key attributes:
 
    ```python
    rock_idx = model.wv.vocab["rock"].index  # 🚫
@@ -54,7 +54,7 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    vocab_len = len(model.wv)  # 👍
    ```
 
-5. no more `init_sims()`
+#### 5. no more `init_sims()`
 
    L2-normalized vectors are now computed dynamically, on request. The full numpy array of "normalized vectors" is no longer stored in memory:
 
@@ -66,7 +66,7 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    normed_vector = model.wv.get_vector("rock", norm=True)  # 👍
    ```
 
-6. no more `vocabulary` and `trainables` attributes; properties previously there have been moved back to the model:
+#### 6. no more `vocabulary` and `trainables` attributes; properties previously there have been moved back to the model:
 
    ```python
    out_weights = model.trainables.syn1neg  # 🚫
@@ -79,7 +79,7 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
 
 ### Additional Doc2Vec-specific changes
 
-7. `Doc2Vec.docvecs` attribute is now `Doc2Vec.dv`
+#### 7. `Doc2Vec.docvecs` attribute is now `Doc2Vec.dv`
 
    …and it's a standard `KeyedVectors` object, so has all the standard attributes and methods of `KeyedVectors`:
 
@@ -92,7 +92,8 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    ```
 
 ### Additional FastText-specific changes
-8. check if a word is fully "OOV" (out of vocabulary) for FastText:
+
+#### 8. check if a word is fully "OOV" (out of vocabulary) for FastText:
 
    ```python
    "night" in model.wv.vocab  # 🚫
@@ -123,7 +124,7 @@ If you're unsure or getting unexpected results, let us know at the [Gensim maili
 
 ## III. Phraser
 
-9. `Phraser` class is now called `FrozenPhrases`
+#### 9. `Phraser` class is now called `FrozenPhrases`
 
    …to be more explicit in its intent, and easier to tell apart from its chunkier parent `Phrases`:
 
@@ -140,15 +141,15 @@ If you're unsure or getting unexpected results, let us know at the [Gensim maili
 
 ## IV. Removal of deprecations and unmaintained modules
 
-10. Removed `gensim.summarization`
+#### 10. Removed `gensim.summarization`
 
     Despite its general-sounding name, the module will not satisfy the majority of use cases in production and is likely to waste people's time. See [this Github ticket](https://github.com/RaRe-Technologies/gensim/issues/2592) for more motivation behind this.
 
-11. Removed "TFIDF pivoted normalization". A rarely used contributed module, of poor quality of both code and documentation.
+#### 11. Removed "TFIDF pivoted normalization". A rarely used contributed module, of poor quality of both code and documentation.
 
-12. Renamed overly broad `similarities.index` to the more appropriate `similarities.annoy`.
+#### 12. Renamed overly broad `similarities.index` to the more appropriate `similarities.annoy`.
 
-13. Removed the `gensim.models.wrappers` subpackage (pending merge of [#2972](https://github.com/RaRe-Technologies/gensim/pull/2972)). These wrappers receive little attention from maintainers, and are of lower quality than the remainder of gensim. Specifically, the removed submodules are:
+#### 13. Removed the `gensim.models.wrappers` subpackage (pending merge of [#2972](https://github.com/RaRe-Technologies/gensim/pull/2972)). These wrappers receive little attention from maintainers, and are of lower quality than the remainder of gensim. Specifically, the removed submodules are:
 
     - gensim.models.wrappers.ldamallet
     - gensim.models.wrappers.dtmmodel
@@ -156,4 +157,4 @@ If you're unsure or getting unexpected results, let us know at the [Gensim maili
     - gensim.models.wrappers.wordrank
     - gensim.models.wrappers.varembed
 
-14. FIXME Misha anything else? HDP? wordrank? wrappers? sklearn?
+#### 14. FIXME Misha anything else? HDP? wordrank? wrappers? sklearn?
