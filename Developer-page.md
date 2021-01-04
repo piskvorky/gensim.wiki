@@ -106,7 +106,7 @@ Gensim automatically run CI tests, including for code style (`tox -e flake8,flak
    * `FIXME` for sections that **must be resolved** before a release.
      - Internal notes for critical bugs, unfinished stubs, temporary debugging code, logging. Anything internal that shouldn't see the light of day.
      - We `grep` for `FIXME`s before a release, to verify none are left.
-   * `TODO` for things that can be finished later, incrementally. "Wish list" technical items, not blocking a release, and not fit for a standalone Github issue.
+   * `TODO` for things that can be finished later, incrementally. "Wish list" for a technical improvement, not blocking a release, yet not fit for a standalone Github issue.
    * `XXX`, `Note`: note to other programmers, or (often) your future self.
 
    If in doubt, make a new Github ticket and describe it sufficiently well for another person to pick up the problem and deal with it.
