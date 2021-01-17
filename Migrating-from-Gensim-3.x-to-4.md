@@ -151,10 +151,22 @@ If you're unsure or getting unexpected results, let us know at the [Gensim maili
 
 #### 13. Removed the `gensim.models.wrappers` subpackage (pending merge of [#2972](https://github.com/RaRe-Technologies/gensim/pull/2972)). These wrappers receive little attention from maintainers, and are of lower quality than the remainder of gensim. Specifically, the removed submodules are:
 
-    - gensim.models.wrappers.ldamallet
     - gensim.models.wrappers.dtmmodel
+    - gensim.models.wrappers.ldamallet
     - gensim.models.wrappers.ldavowpalwabbit
-    - gensim.models.wrappers.wordrank
     - gensim.models.wrappers.varembed
+    - gensim.models.wrappers.wordrank
+    - gensim.sklearn_api.atmodel
+    - gensim.sklearn_api.d2vmodel
+    - gensim.sklearn_api.ftmodel
+    - gensim.sklearn_api.hdp
+    - gensim.sklearn_api.ldamodel
+    - gensim.sklearn_api.ldaseqmodel
+    - gensim.sklearn_api.lsimodel
+    - gensim.sklearn_api.phrases
+    - gensim.sklearn_api.rpmodel
+    - gensim.sklearn_api.text2bow
+    - gensim.sklearn_api.tfidf
+    - gensim.sklearn_api.w2vmodel
 
-#### 14. FIXME Misha anything else? HDP? wordrank? wrappers? sklearn?
+#### 14. FIXME Misha anything else? HDP? wordrank?
