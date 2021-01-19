@@ -34,6 +34,8 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    model = Doc2Vec(epochs=5, …)  # 👍
    ```
 
+   Before, the `iter` name was used to match the original word2vec implementation. But `epochs` is more standard and descriptive, plus `iter` clashes with Python's built-in `iter`.
+
 #### 3. `index2word` and `index2entity` attribute is now `index_to_key`:
 
    ```python
