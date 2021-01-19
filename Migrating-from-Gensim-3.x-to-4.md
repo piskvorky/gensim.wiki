@@ -42,7 +42,7 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    random_word = random.choice(model.wv.index_to_key)  # 👍
    ```
 
-   This change was done to unify the terminology: the models maps *keys* to vectors (not just *words* or *entities* to vectors).
+   This unifies the terminology: these models map *keys* to vectors (not just *words* or *entities* to vectors).
 
 #### 4. `vocab` dict became `key_to_index` for looking up a key's integer index, or `get_vecattr()` and `set_vecattr()` for other per-key attributes:
 
