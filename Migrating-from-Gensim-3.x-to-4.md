@@ -83,9 +83,40 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
 
    ```
 
+#### 7. methods like `most_similar()`, `wmdistance()`, `doesnt_match()`, `similarity()`, & others should now be called only on sets-of-word-vectors, not containing `Word2Vec`/`Doc2Vec`/`FastText` full models
+
+The preferred forms of these methods were moved to `KeyedVectors`-like subcomponents many releases ago, but backward-compatibility pass-through methods were retained through `gensim-3.8.3`, with deprecation warnings that they were to be removed in `4.0.0`. They've now been removed; use them on the model's `.wv` subcomponent instead:
+
+   ```python
+   w2v_model.most_similar(word)  # 🚫
+   w2v_model.most_similar_cosmul(word)  # 🚫
+   w2v_model.wmdistance(wordlistA, wordlistB)  # 🚫
+   w2v_model.similar_by_word(word)  # 🚫
+   w2v_model.similar_by_vector(word)  # 🚫
+   w2v_model.doesnt_match(wordlist)  # 🚫
+   w2v_model.similarity(wordA, wordB)  # 🚫
+   w2v_model.n_similarity(wordlistA, wordlistB)  # 🚫
+   w2v_model.evaluate_word_pairs(wordpairs)  # 🚫
+   w2v_model.accuracy(questions)  # 🚫
+   w2v_model.log_accuracy(section)  # 🚫
+
+   w2v_model.wv.most_similar(word)  # 👍
+   w2v_model.wv.most_similar_cosmul(word)  # 👍
+   w2v_model.wv.wmdistance(wordlistA, wordlistB)  # 👍
+   w2v_model.wv.similar_by_word(word)  # 👍
+   w2v_model.wv.similar_by_vector(word)  # 👍
+   w2v_model.wv.doesnt_match(wordlist)  # 👍
+   w2v_model.wv.similarity(wordA, wordB)  # 👍
+   w2v_model.wv.n_similarity(wordlistA, wordlistB)  # 👍
+   w2v_model.wv.evaluate_word_pairs(wordpairs)  # 👍
+   w2v_model.wv.evaluate_word_analogies(questions)  # 👍
+   w2v_model.wv.log_accuracy(section)  # 👍
+   ```
+Most generally, if any call on a full-model (`Word2Vec`, `Doc2Vec`, `FastText`) object only needs the word-vectors to calculate its response, and encounters a `has no attribute` error in `gensim-4.0.0`+, look for a similar method on the contained `KeyedVectors` object instead. 
+
 ### Additional Doc2Vec-specific changes
 
-#### 7. `Doc2Vec.docvecs` attribute is now `Doc2Vec.dv`
+#### 8. `Doc2Vec.docvecs` attribute is now `Doc2Vec.dv`
 
    …and it's a standard `KeyedVectors` object, so has all the standard attributes and methods of `KeyedVectors`:
 
@@ -99,7 +130,7 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
 
 ### Additional FastText-specific changes
 
-#### 8. check if a word is fully "OOV" (out of vocabulary) for FastText:
+#### 9. check if a word is fully "OOV" (out of vocabulary) for FastText:
 
    ```python
    "night" in model.wv.vocab  # 🚫
@@ -130,7 +161,7 @@ If you're unsure or getting unexpected results, let us know at the [Gensim maili
 
 ## III. Phraser
 
-#### 9. `Phraser` class is now called `FrozenPhrases`
+#### 10. `Phraser` class is now called `FrozenPhrases`
 
    …to be more explicit in its intent, and easier to tell apart from its chunkier parent `Phrases`:
 
@@ -147,15 +178,15 @@ If you're unsure or getting unexpected results, let us know at the [Gensim maili
 
 ## IV. Removal of deprecations and unmaintained modules
 
-#### 10. Removed `gensim.summarization`
+#### 11. Removed `gensim.summarization`
 
     Despite its general-sounding name, the module will not satisfy the majority of use cases in production and is likely to waste people's time. See [this Github ticket](https://github.com/RaRe-Technologies/gensim/issues/2592) for more motivation behind this.
 
-#### 11. Removed "TFIDF pivoted normalization". A rarely used contributed module, of poor quality of both code and documentation.
+#### 12. Removed "TFIDF pivoted normalization". A rarely used contributed module, of poor quality of both code and documentation.
 
-#### 12. Renamed overly broad `similarities.index` to the more appropriate `similarities.annoy`.
+#### 13. Renamed overly broad `similarities.index` to the more appropriate `similarities.annoy`.
 
-#### 13. Removed the `gensim.models.wrappers` subpackage (pending merge of [#2972](https://github.com/RaRe-Technologies/gensim/pull/2972)). These wrappers receive little attention from maintainers, and are of lower quality than the remainder of gensim. Specifically, the removed submodules are:
+#### 14. Removed the `gensim.models.wrappers` subpackage (pending merge of [#2972](https://github.com/RaRe-Technologies/gensim/pull/2972)). These wrappers receive little attention from maintainers, and are of lower quality than the remainder of gensim. Specifically, the removed submodules are:
 
     - gensim.models.wrappers.dtmmodel
     - gensim.models.wrappers.ldamallet
@@ -175,4 +206,4 @@ If you're unsure or getting unexpected results, let us know at the [Gensim maili
     - gensim.sklearn_api.tfidf
     - gensim.sklearn_api.w2vmodel
 
-#### 14. FIXME Misha anything else? HDP? wordrank?
+#### 15. FIXME Misha anything else? HDP? wordrank?
