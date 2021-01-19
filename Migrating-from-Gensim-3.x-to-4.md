@@ -83,9 +83,9 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
 
    ```
 
-#### 7. methods like `most_similar()`, `wmdistance()`, `doesnt_match()`, `similarity()`, & others should now be called only on sets-of-word-vectors, not containing `Word2Vec`/`Doc2Vec`/`FastText` full models
+#### 7. methods like `most_similar()`, `wmdistance()`, `doesnt_match()`, `similarity()`, & others moved to KeyedVectors
 
-The preferred forms of these methods were moved to `KeyedVectors`-like subcomponents many releases ago, but backward-compatibility pass-through methods were retained through `gensim-3.8.3`, with deprecation warnings that they were to be removed in `4.0.0`. They've now been removed; use them on the model's `.wv` subcomponent instead:
+These methods were moved to `KeyedVectors` many releases ago and marked as deprecated. They've now been finally removed in Gensim 4.0.0. Use them on the model's `.wv` subcomponent (a `KeyedVectors` object) instead:
 
    ```python
    w2v_model.most_similar(word)  # 🚫
@@ -112,7 +112,8 @@ The preferred forms of these methods were moved to `KeyedVectors`-like subcompon
    w2v_model.wv.evaluate_word_analogies(questions)  # 👍
    w2v_model.wv.log_accuracy(section)  # 👍
    ```
-Most generally, if any call on a full-model (`Word2Vec`, `Doc2Vec`, `FastText`) object only needs the word-vectors to calculate its response, and encounters a `has no attribute` error in `gensim-4.0.0`+, look for a similar method on the contained `KeyedVectors` object instead. 
+
+Most generally, if any call on a full-model (`Word2Vec`, `Doc2Vec`, `FastText`) object only needs the word-vectors to calculate its response, and you encounter a `has no attribute` error in Gensim 4.0.0+, make the call on the contained `KeyedVectors` object instead. 
 
 ### Additional Doc2Vec-specific changes
 
