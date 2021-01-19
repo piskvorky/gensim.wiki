@@ -10,7 +10,7 @@ Gensim 4.0+ is Python 3 only. See the [Gensim & Compatibility policy page](https
 
 The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone significant internal refactoring for clarity, consistency, efficiency & maintainability.
 
-#### 1. `size` ctr parameter is now `vector_size`:
+#### 1. `size` ctr parameter is now consistently `vector_size` everywhere:
 
    ```python
    model = Word2Vec(size=100, …)  # 🚫
@@ -42,6 +42,8 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    random_word = random.choice(model.wv.index_to_key)  # 👍
    ```
 
+   This change was done to unify the terminology: the models maps *keys* to vectors (not just *words* or *entities* to vectors).
+
 #### 4. `vocab` dict became `key_to_index` for looking up a key's integer index, or `get_vecattr()` and `set_vecattr()` for other per-key attributes:
 
    ```python
@@ -65,6 +67,8 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
 
    normed_vector = model.wv.get_vector("rock", norm=True)  # 👍
    ```
+
+   This allows Gensim 4.0.0 to be much more memory efficient than Gensim <4.0.
 
 #### 6. no more `vocabulary` and `trainables` attributes; properties previously there have been moved back to the model:
 
@@ -99,7 +103,7 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    "night" in model.wv.vocab  # 🚫
    
    "night" in model.wv.key_to_index  # 👍
-    ```
+   ```
 
    Of course, even OOV words have vectors in FastText (assembled from vectors of their character ngrams), so the following is **not** a good way to test the presence of a vector:
 
