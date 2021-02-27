@@ -206,5 +206,6 @@ Despite its general-sounding name, the module will not satisfy the majority of u
     - gensim.sklearn_api.text2bow
     - gensim.sklearn_api.tfidf
     - gensim.sklearn_api.w2vmodel
+    - gensim.viz
 
 #### 15. FIXME Misha anything else? HDP? wordrank?
