@@ -22,12 +22,8 @@ Users store Gensim models using Gensim's native [`.save()` and `.load()` methods
 
 After you upgrade Gensim, your serialized model may be out-of-date: the new Gensim release may have added/removed some attributes, or made other changes.
 
-For this reason, each new Gensim release ([minor or major](#upgrading-gensim), starting with Gensim 4.0) comes with a "model upgrade" script:
+To cut down maintenance effort, **Gensim only guarantees (and automatically tests) compatibility between successive major releases**. That is, a model stored in Gensim `4.X` is guaranteed to load in `4.(X+1)`.
 
-```bash
-python -m gensim.scripts.upgrade_model_4.3_to_4.4 /path/to/old_model.gensim /path/to/new_model.gensim 
-```
+Loading older models *may* work too, but Gensim is a volunteering open source project and we cannot promise anything more.
 
-This will upgrade a model stored with an immediately preceding Gensim version (e.g. `4.3`) to the current version (e.g. `4.4`), and store it under a new filename.
-
-If you have a model serialized several versions back (e.g. `4.1`), you'll have to upgrade in multiple hops: 4.1 => 4.2 => 4.3 => 4.4. Or re-train your model from scratch in the latest release.
+Your other option is to re-train your model from scratch with each upgrade. This may offer additional benefits, because new versions of Gensim may have improved accuracy, fixed bugs etc.
