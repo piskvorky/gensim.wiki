@@ -22,7 +22,7 @@ Users store Gensim models using Gensim's native [`.save()` and `.load()` methods
 
 After you upgrade Gensim, your serialized model may be out-of-date: the new Gensim release may have added/removed some attributes, or made other changes.
 
-To cut down maintenance effort, **Gensim only guarantees (and automatically tests) compatibility between successive major releases**. That is, a model stored in Gensim `4.X` is guaranteed to load in `4.(X+1)`. But not necessarily in `4.(X+2)` etc.
+To cut down maintenance effort, **Gensim only guarantees (and automatically tests) compatibility between successive major releases**. That is, a model stored in Gensim `4.X` is guaranteed to load in `4.(X+1)`. But not necessarily in `4.(X+2)`, `4.(X+3)`, etc.
 
 Loading older models *may* work too, but Gensim is a volunteering open source project and we cannot promise anything more.
 
