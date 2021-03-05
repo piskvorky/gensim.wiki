@@ -24,6 +24,6 @@ After you upgrade Gensim, your serialized model may be out-of-date: the new Gens
 
 To cut down maintenance effort, **Gensim only guarantees (and automatically tests) compatibility between successive major releases**. That is, a model stored in Gensim `4.X` is guaranteed to load in `4.(X+1)`. But not necessarily in `4.(X+2)`, `4.(X+3)`, etc.
 
-Loading older models *may* work too, but Gensim is a volunteering open source project and we cannot promise anything more.
+Loading older models *may* work too, but Gensim is an open source project run by volunteers and we cannot promise anything more.
 
 Your other option is to re-train your model from scratch with each upgrade. This may offer additional benefits, because new versions of Gensim may have improved accuracy, fixed bugs etc.
