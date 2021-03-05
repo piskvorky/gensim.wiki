@@ -26,4 +26,4 @@ To cut down maintenance effort, **Gensim only guarantees (and automatically test
 
 Loading older models *may* work too, but Gensim is an open source project run by volunteers and we cannot promise anything more.
 
-Your other option is to re-train your model from scratch with each Gensim upgrade. This may offer additional benefits, because new version may have improved accuracy, fixed bugs etc.
+Your other option is to re-train your model from scratch with each Gensim upgrade. This may offer additional benefits, because new versions fix bugs, improve accuracy, runtime & memory, etc.
