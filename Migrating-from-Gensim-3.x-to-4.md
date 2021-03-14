@@ -115,6 +115,21 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
 
    Most generally, if any call on a full model (`Word2Vec`, `Doc2Vec`, `FastText`) object only needs the word vectors to calculate its response, and you encounter a `has no attribute` error in Gensim 4.0.0+, make the call on the contained `KeyedVectors` object instead. 
 
+   In addition, `wmdistance` will normalize vectors to unit length now by default:
+
+   ```python
+   # 🚫 BEFORE
+   model.init_sims(replace=True)  # 🚫 Normalize the vectors.
+   distance = model.wmdistance(wordlistA, wordlistB)  # 🚫 Compute WMD distance.
+
+   # 👍 Now in 4.0+
+   distance = model.wv.wmdistance(wordlistA, wordlistB)  # 👍 normalize vectors to unit L2 norm by default.
+   distance = model.wv.wmdistance(wordlistA, wordlistB, norm=False)  # 👍 no vector normalization.
+   ```
+
+#### 7. methods like `most_similar()`, `wmdistance()`, `doesnt_match()`, `similarity()`, & others moved to KeyedVectors
+
+
 ### Additional Doc2Vec-specific changes
 
 #### 8. `Doc2Vec.docvecs` attribute is now `Doc2Vec.dv`
