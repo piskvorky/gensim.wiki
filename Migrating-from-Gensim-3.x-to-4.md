@@ -119,12 +119,12 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
 
    ```python
    # 🚫 BEFORE
-   model.init_sims(replace=True)  # 🚫 Normalize the vectors.
-   distance = model.wmdistance(wordlistA, wordlistB)  # 🚫 Compute WMD distance.
+   model.init_sims(replace=True)  # 🚫 First normalize all embedding vectors.
+   distance = model.wmdistance(wordlistA, wordlistB)  # 🚫 Then compute WMD distance.
 
    # 👍 Now in 4.0+
-   distance = model.wv.wmdistance(wordlistA, wordlistB)  # 👍 normalize vectors to unit L2 norm by default.
-   distance = model.wv.wmdistance(wordlistA, wordlistB, norm=False)  # 👍 no vector normalization.
+   distance = model.wv.wmdistance(wordlistA, wordlistB)  # 👍 WMD distance over normalized embedding vectors.
+   distance = model.wv.wmdistance(wordlistA, wordlistB, norm=False)  # 👍 WMD over non-normalizated vectors.
    ```
 
 #### 7. methods like `most_similar()`, `wmdistance()`, `doesnt_match()`, `similarity()`, & others moved to KeyedVectors
