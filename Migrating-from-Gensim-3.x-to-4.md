@@ -4,7 +4,7 @@ Gensim 4.0 is compatible with older releases (3.8.3 and prior) for the most part
 
 ## I. No more Python 2
 
-Gensim 4.0+ is Python 3 only. See the [Gensim & Compatibility policy page](https://github.com/RaRe-Technologies/gensim/wiki/Gensim-And-Compatibility) for supported Python 3 versions.
+Gensim 4.0+ is Python 3 only. See the [Gensim & Compatibility policy page](https://github.com/RaRe-Technologies/gensim/wiki/Gensim-And-Compatibility) for supported Python 3 versions. **They train much faster and consume less RAM** (see [benchmarks](https://github.com/RaRe-Technologies/gensim/releases/tag/4.0.0beta)).
 
 ## II. Word2Vec, FastText, Doc2Vec, KeyedVectors
 
