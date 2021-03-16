@@ -127,16 +127,17 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    distance = model.wv.wmdistance(wordlistA, wordlistB, norm=False)  # 👍 WMD over non-normalizated vectors.
    ```
 
-#### 8. Removed on_batch_begin and on_batch_end callbacks
+#### 8. Removed `on_batch_begin` and `on_batch_end` callbacks
 
-Using these callbacks could introduce race conditions.
+These two training callbacks confused users and introduced race conditions.
+
 Gensim now ignores these two functions entirely, even if implementations for them are present.
 Don't implement these callbacks; use `on_epoch_begin` and `on_epoch_end` instead.
 See [relevant discussion](https://github.com/RaRe-Technologies/gensim/issues/2182).
 
 ### Additional Doc2Vec-specific changes
 
-#### 8. `Doc2Vec.docvecs` attribute is now `Doc2Vec.dv`
+#### 9. `Doc2Vec.docvecs` attribute is now `Doc2Vec.dv`
 
    …and it's a standard `KeyedVectors` object, so has all the standard attributes and methods of `KeyedVectors`:
 
@@ -150,7 +151,7 @@ See [relevant discussion](https://github.com/RaRe-Technologies/gensim/issues/218
 
 ### Additional FastText-specific changes
 
-#### 9. check if a word is fully "OOV" (out of vocabulary) for FastText:
+#### 10. check if a word is fully "OOV" (out of vocabulary) for FastText:
 
    ```python
    "night" in model.wv.vocab  # 🚫
@@ -181,7 +182,7 @@ If you're unsure or getting unexpected results, let us know at the [Gensim maili
 
 ## III. Phraser
 
-#### 10. `Phraser` class is now called `FrozenPhrases`
+#### 11. `Phraser` class is now called `FrozenPhrases`
 
    …to be more explicit in its intent, and easier to tell apart from its chunkier parent `Phrases`:
 
@@ -198,15 +199,15 @@ If you're unsure or getting unexpected results, let us know at the [Gensim maili
 
 ## IV. Removal of deprecations and unmaintained modules
 
-#### 11. Removed `gensim.summarization`
+#### 12. Removed `gensim.summarization`
 
 Despite its general-sounding name, the module will not satisfy the majority of use cases in production and is likely to waste people's time. See [this Github ticket](https://github.com/RaRe-Technologies/gensim/issues/2592) for more motivation behind this.
 
-#### 12. Removed "TFIDF pivoted normalization". A rarely used contributed module, of poor quality of both code and documentation.
+#### 13. Removed "TFIDF pivoted normalization". A rarely used contributed module, of poor quality of both code and documentation.
 
-#### 13. Renamed overly broad `similarities.index` to the more appropriate `similarities.annoy`.
+#### 14. Renamed overly broad `similarities.index` to the more appropriate `similarities.annoy`.
 
-#### 14. Removed the `gensim.models.wrappers` subpackage (pending merge of [#2972](https://github.com/RaRe-Technologies/gensim/pull/2972)). These wrappers receive little attention from maintainers, and are of lower quality than the remainder of gensim. Specifically, the removed submodules are:
+#### 15. Removed the `gensim.models.wrappers` subpackage (pending merge of [#2972](https://github.com/RaRe-Technologies/gensim/pull/2972)). These wrappers receive little attention from maintainers, and are of lower quality than the remainder of gensim. Specifically, the removed submodules are:
 
     - gensim.models.wrappers.dtmmodel
     - gensim.models.wrappers.ldamallet
@@ -227,4 +228,4 @@ Despite its general-sounding name, the module will not satisfy the majority of u
     - gensim.sklearn_api.w2vmodel
     - gensim.viz
 
-#### 15. FIXME Misha anything else? HDP? wordrank?
+#### 16. FIXME Misha anything else? HDP? wordrank?
