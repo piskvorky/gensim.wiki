@@ -127,8 +127,12 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
    distance = model.wv.wmdistance(wordlistA, wordlistB, norm=False)  # 👍 WMD over non-normalizated vectors.
    ```
 
-#### 7. methods like `most_similar()`, `wmdistance()`, `doesnt_match()`, `similarity()`, & others moved to KeyedVectors
+#### 8. Removed on_batch_begin and on_batch_end callbacks
 
+Using these callbacks could introduce race conditions.
+Gensim now ignores these two functions entirely, even if implementations for them are present.
+Don't implement these callbacks; use `on_epoch_begin` and `on_epoch_end` instead.
+See [relevant discussion](https://github.com/RaRe-Technologies/gensim/issues/2182).
 
 ### Additional Doc2Vec-specific changes
 
