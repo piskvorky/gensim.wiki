@@ -129,11 +129,9 @@ The `*2Vec`-related classes (`Word2Vec`, `FastText`, & `Doc2Vec`) have undergone
 
 #### 8. Removed `on_batch_begin` and `on_batch_end` callbacks
 
-These two training callbacks confused users and introduced race conditions.
+These two training callbacks had [muddled semantics](https://github.com/RaRe-Technologies/gensim/issues/2182), confused users and introduced race conditions. Use `on_epoch_begin` and `on_epoch_end` instead.
 
-Gensim now ignores these two functions entirely, even if implementations for them are present.
-Don't implement these callbacks; use `on_epoch_begin` and `on_epoch_end` instead.
-See [relevant discussion](https://github.com/RaRe-Technologies/gensim/issues/2182).
+Gensim 4.0 now ignores these two functions entirely, even if implementations for them are present.
 
 ### Additional Doc2Vec-specific changes
 
