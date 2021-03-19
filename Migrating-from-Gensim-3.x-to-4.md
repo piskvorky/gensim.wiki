@@ -201,11 +201,21 @@ If you're unsure or getting unexpected results, let us know at the [Gensim maili
 
 Despite its general-sounding name, the module will not satisfy the majority of use cases in production and is likely to waste people's time. See [this Github ticket](https://github.com/RaRe-Technologies/gensim/issues/2592) for more motivation behind this.
 
-#### 13. Removed "TFIDF pivoted normalization". A rarely used contributed module, of poor quality of both code and documentation.
+#### 13. Removed "TFIDF pivoted normalization".
 
-#### 14. Renamed overly broad `similarities.index` to the more appropriate `similarities.annoy`.
+A rarely used contributed module, of poor quality of both code and documentation.
 
-#### 15. Removed the `gensim.models.wrappers` subpackage (pending merge of [#2972](https://github.com/RaRe-Technologies/gensim/pull/2972)). These wrappers receive little attention from maintainers, and are of lower quality than the remainder of gensim. Specifically, the removed submodules are:
+#### 14. Renamed `similarities.index` to `similarities.annoy`.
+
+The original module was named too broadly. Now it's clearer this module employs the Annoy kNN library, while there's also `similarities.nmslib` etc.
+
+#### 15. Removed the entire `gensim.models.wrappers` subpackage.
+
+These wrappers required too much maintenance because of their 3rd party code. There were no volunters to maintain and support them in Gensim. 
+
+If you depend on any of the modules below, feel free to copy it out of Gensim 3.8.3 (the last release where they appear), and extend & maintain them yourself.
+
+The removed submodules are:
 
     - gensim.models.wrappers.dtmmodel
     - gensim.models.wrappers.ldamallet
