@@ -219,7 +219,7 @@ The result should look something like [this](https://github.com/RaRe-Technologie
 
 You can then update the submodule to point to the appropriate commit:
 
-    bash update_submodule.sh
+    bash update_submodule.sh "$RELEASE"
 
 Now, you must battle to get the CI of gensim-wheels to complete on every build.
 
