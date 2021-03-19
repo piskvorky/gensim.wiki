@@ -205,7 +205,7 @@ Despite its general-sounding name, the module will not satisfy the majority of u
 
 A rarely used contributed module, of poor quality of both code and documentation.
 
-#### 14. Renamed `similarities.index` to `similarities.annoy`.
+#### 14. Renamed `similarities.index` to `similarities.annoy`
 
 The original module was named too broadly. Now it's clearer this module employs the Annoy kNN library, while there's also `similarities.nmslib` etc.
 
