@@ -209,11 +209,11 @@ A rarely used contributed module, of poor quality of both code and documentation
 
 The original module was named too broadly. Now it's clearer this module employs the Annoy kNN library, while there's also `similarities.nmslib` etc.
 
-#### 15. Removed the entire `gensim.models.wrappers` subpackage.
+#### 15. Removed third party wrappers
 
-These wrappers required too much maintenance because of their 3rd party code. There were no volunters to maintain and support them in Gensim. 
+These wrappers of 3rd party libraries required too much effort. There were no volunteers to maintain and support them properly in Gensim. 
 
-If you depend on any of the modules below, feel free to copy it out of Gensim 3.8.3 (the last release where they appear), and extend & maintain them yourself.
+If your work depends on any of the modules below, feel free to copy it out of Gensim 3.8.3 (the last release where they appear), and extend & maintain the wrapper yourself.
 
 The removed submodules are:
 
