@@ -16,6 +16,13 @@ To upgrade to the latest release, simply run
 pip install --upgrade gensim
 ```
 
+For power users, if you want to try a pre-release (beta, release candidate):
+
+```bash
+pip install --upgrade --pre gensim
+```
+
+
 # Upgrading trained models
 
 Users store Gensim models using Gensim's native [`.save()` and `.load()` methods](https://radimrehurek.com/gensim/utils.html#gensim.utils.SaveLoad).
