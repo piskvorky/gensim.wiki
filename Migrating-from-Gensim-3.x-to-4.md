@@ -137,14 +137,16 @@ Gensim 4.0 now ignores these two functions entirely, even if implementations for
 
 #### 9. `Doc2Vec.docvecs` attribute is now `Doc2Vec.dv`
 
-   …and it's a standard `KeyedVectors` object, so has all the standard attributes and methods of `KeyedVectors`:
+   …and it's now a standard `KeyedVectors` object, so has all the standard attributes and methods of `KeyedVectors` (but no specialized properties like `vectors_docs`):
 
    ```python
    random_doc_id = np.random.randint(doc2vec_model.docvecs.count)  # 🚫
    document_vector = doc2vec_model.docvecs["some_document_tag"]  # 🚫
+   all_docvecs = doc2vec_model.docvecs.vectors_docs  # 🚫
 
    random_doc_id = np.random.randint(len(doc2vec_models.dv))  # 👍
    document_vector = doc2vec_model.dv["some_document_tag"]  # 👍
+   all_docvecs = doc2vec_model.dv.vectors  # 👍
    ```
 
 ### Additional FastText-specific changes
