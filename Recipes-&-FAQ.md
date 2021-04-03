@@ -100,7 +100,7 @@ class DirOfPlainTextCorpus(object):
             for sentence in self.SPLIT_SENTENCES.split(text):
                 yield gensim.utils.simple_preprocess(sentence, deacc=True)
 
-model = gensim.models.Word2Vec(DirOfPlainTextCorpus('/path/to/dir'), size=200, min_count=5, workers=2)
+model = gensim.models.Word2Vec(DirOfPlainTextCorpus('/path/to/dir'), vector_size=200, min_count=5, workers=2)
 ```
 
 ### Q8: How can I filter a saved corpus and its corresponding dictionary?
@@ -201,7 +201,7 @@ a) Store your model using a program that understands unicode and utf8 (such as g
 
 b) Set the `unicode_errors` flag when running `load_word2vec_model`, e.g. `load_word2vec_model(..., unicode_errors='ignore')`. Note that this silences the error, but the utf8 problem is still there -- invalid utf8 characters will just be ignored in this case.
 
-### Q11: I've trained my `Word2Vec`/`Doc2Vec`/etc model repeatedly using the exact same text corpus, but the vectors are different each time. Is there a bug or have I made a mistake? (*2vec training non-determinism)
+### Q11: I've trained my `Word2Vec` / `Doc2Vec` / etc model repeatedly using the exact same text corpus, but the vectors are different each time. Is there a bug or have I made a mistake? (*2vec training non-determinism)
 
 **Answer:** The *2vec models (word2vec, fasttext, doc2vec…) begin with random initialization, then most modes use additional randomization during training. (For example, the training windows are randomly truncated as an efficient way of weighting nearer words higher. The negative examples in the default negative-sampling mode are chosen randomly. And the downsampling of highly-frequent words, as controlled by the `sample` parameter, is driven by random choices. These behaviors were all defined in the original Word2Vec paper's algorithm description.)
 
