@@ -145,6 +145,8 @@ Make a new release (for maintainers)
 
 #### Prepare
 
+For any major dependencies that have clear version-support/end-of-life policies, ensure that we specify a version that will not reach end-of-life within 6 months of our date-of-release. (For now, this is only NumPy, via [NEP29's guidance](https://numpy.org/neps/nep-0029-deprecation_policy.html).)
+
 Check that all CI checks are passing.
 
 To prepare a new release, first run:
