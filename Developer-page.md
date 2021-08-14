@@ -153,7 +153,7 @@ To prepare a new release, first run:
 
 ```bash
 $ export RELEASE=1.2.3  # The version you'll be releasing
-$ bash release/prepare.sh $RELEASE
+$ bash release/prepare.sh
 ```
 
 The above command will do the following for you:
@@ -179,7 +179,7 @@ Run:
 
 
 ```bash
-bash release/merge.sh $RELEASE
+bash release/merge.sh
 ```
 
 The above command will:
@@ -221,7 +221,7 @@ The result should look something like [this](https://github.com/RaRe-Technologie
 
 You can then update the submodule to point to the appropriate commit:
 
-    bash update_submodule.sh "$RELEASE"
+    bash update_submodule.sh
 
 Now, you must battle to get the CI of gensim-wheels to complete on every build.
 
