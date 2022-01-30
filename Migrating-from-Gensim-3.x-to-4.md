@@ -149,6 +149,16 @@ Gensim 4.0 now ignores these two functions entirely, even if implementations for
    all_docvecs = doc2vec_model.dv.vectors  # 👍
    ```
 
+Because the vectors for document tags are now in a standard `KeyedVectors`, prior specific-to-`Doc2Vec` accessors like `doctags_syn0`, `vectors_docs`, or `index_to_doctag` are no longer supported; the analogous generic accessors should be used instead:
+
+   ```python
+   all_docvecs = doc2vec_model.docvecs.doctag_syn0  # 🚫
+   all_docvecs = doc2vec_model.docvecs.vectors_docs  # 🚫 
+   doctag = doc2vec_model.dv.index_to_doctag[n]  # 🚫 
+   
+   all_docvecs = doc2vec_model.dv.vectors  # 👍 
+   doctag = doc2vec_model.dv.index_to_key[n]  # 👍 
+
 ### Additional FastText-specific changes
 
 #### 10. check if a word is fully "OOV" (out of vocabulary) for FastText:
