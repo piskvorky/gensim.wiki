@@ -157,7 +157,8 @@ Because the vectors for document tags are now in a standard `KeyedVectors`, prio
    doctag = doc2vec_model.dv.index_to_doctag[n]  # 🚫 
    
    all_docvecs = doc2vec_model.dv.vectors  # 👍 
-   doctag = doc2vec_model.dv.index_to_key[n]  # 👍 
+   doctag = doc2vec_model.dv.index_to_key[n]  # 👍
+   ```
 
 ### Additional FastText-specific changes
 
