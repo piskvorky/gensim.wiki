@@ -154,7 +154,7 @@ Because the vectors for document tags are now in a standard `KeyedVectors`, prio
    ```python
    all_docvecs = doc2vec_model.docvecs.doctag_syn0  # 🚫
    all_docvecs = doc2vec_model.docvecs.vectors_docs  # 🚫 
-   doctag = doc2vec_model.dv.index_to_doctag[n]  # 🚫 
+   doctag = doc2vec_model.docvecs.index_to_doctag[n]  # 🚫 
    
    all_docvecs = doc2vec_model.dv.vectors  # 👍 
    doctag = doc2vec_model.dv.index_to_key[n]  # 👍
