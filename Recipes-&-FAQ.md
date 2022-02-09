@@ -226,8 +226,7 @@ You may be able to achieve 'tighter' results from `infer_vector()` by supplying 
 
 **Answer:**
 
-See the wiki page at https://github.com/RaRe-Technologies/gensim/wiki/Using-Gensim-Word2Vec-with-Keras-and-Tensorflow
-
+See the wiki page at https://github.com/RaRe-Technologies/gensim/wiki/Using-Gensim-Embeddings-with-Keras-and-Tensorflow
 ---
 
 Not seeing your question here? Try asking on the [Gensim mailing list](https://groups.google.com/forum/#!forum/gensim). If enough people share the same problem, not only will the Gensim developers add it to this FAQ, but they may even fix the code/documentation ;)
