@@ -122,29 +122,22 @@ cd docs/src
 make upload  # upload new docs to site (need ssh permissions)
 ```
 
-Make sure your documentation renders correctly. If you added a new module, add a new corresponding `.rst` file under [docs/src](https://github.com/RaRe-Technologies/gensim/tree/develop/docs/src).
+Make sure your documentation changes render correctly. If you added a new module, add a new corresponding `.rst` file under [docs/src](https://github.com/RaRe-Technologies/gensim/tree/develop/docs/src).
 
 Gensim tutorials and how-tos live in our [gallery](https://radimrehurek.com/gensim/auto_examples/index.html). See [here](https://radimrehurek.com/gensim/auto_examples/howtos/run_doc.html#sphx-glr-auto-examples-howtos-run-doc-py) for how to update the gallery.
 
 Testing
 -------
 
-A suite of unit tests is run automatically on each pull request.
+A suite of unit tests is run automatically on each Github pull request.
 
 To run those tests locally on your dev machine, in your own installation of Gensim:
 
 ```bash
 pip install -e .  # compile and install Gensim from the current directory
+pip install -e .[docs,test]  # additional dependencies in case you also need to rebuild the HTML docs
 pytest gensim  # run tests
 ```
-
-If you need to also rebuild the Gensim HTML documentation for some reason, you'll have to install Sphinx:
-
-
-```bash
-pip install sphinx sphinxcontrib-napoleon
-```
-
 
 Git flow
 ---------
