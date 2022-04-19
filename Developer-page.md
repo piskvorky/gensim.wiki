@@ -126,6 +126,19 @@ Make sure your documentation renders correctly. If you added a new module, add a
 
 Gensim tutorials and how-tos live in our [gallery](https://radimrehurek.com/gensim/auto_examples/index.html). See [here](https://radimrehurek.com/gensim/auto_examples/howtos/run_doc.html#sphx-glr-auto-examples-howtos-run-doc-py) for how to update the gallery.
 
+Testing
+-------
+
+A suite of unit tests is run automatically on each pull request.
+
+To run those tests locally on your dev machine, in your own installation of Gensim:
+
+```bash
+pip install -e .  # compile and install Gensim from the current directory
+pytest gensim  # run tests
+```
+
+
 Git flow
 ---------
 
