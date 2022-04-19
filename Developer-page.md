@@ -138,6 +138,13 @@ pip install -e .  # compile and install Gensim from the current directory
 pytest gensim  # run tests
 ```
 
+If you need to also rebuild the Gensim HTML documentation for some reason, you'll have to install Sphinx:
+
+
+```bash
+pip install sphinx sphinxcontrib-napoleon
+```
+
 
 Git flow
 ---------
