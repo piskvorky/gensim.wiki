@@ -63,46 +63,21 @@ Add text description in https://github.com/piskvorky/gensim/tags (typically, cop
 
 #### Build wheels for all platforms
 
-Next important step - build wheels for all platforms, using the [RaRe-Technologies/gensim-wheels](https://github.com/RaRe-Technologies/gensim-wheels) repo.
-Clone this repo and cd to it if you haven't already.
+Our CI will build wheels for the release.
+You can see an example CI run [here](https://github.com/RaRe-Technologies/gensim/actions/runs/2218905000).
+Once the build is successful, these wheels will end up on our [S3 bucket](http://gensim-wheels.s3-website-us-east-1.amazonaws.com/).
+We'll use the wheelhouse project to download these wheels to your local dev machine and then publish them to PyPI.
+Before you do that:
 
-If your gensim-wheels is a fresh clone, you'll need to initialize the gensim submodule with the following command:
+1. Confirm the CI workers are done, and that all wheels built successfully
+2. Confirm the wheels made it to http://gensim-wheels.s3-website-us-east-1.amazonaws.com/ - look for the particular release in the filenames.
 
-    git submodule update --init --recursive
 
-Update the CI config to point to the new release:
-
-    python bump.py
-
-This takes the tag from the `RELEASE` environment variable and bumps the versions in the relevant files.
-The result should look something like [this](https://github.com/RaRe-Technologies/gensim-wheels/commit/db196de8de3c8c1115d014b3d0bfa66803b47ec5).
-
-You can then update the submodule to point to the appropriate commit:
-
-    bash update_submodule.sh
-
-Now, you must battle to get the CI of gensim-wheels to complete on every build.
-
-This is a relatively fragile process: gensim-wheel builds can fail for unknown reasons, especially when run in parallel.
-In case of any failures, restart them one by one.
-
-Make sure you wait for the previous build to complete before starting a new one: they seem to crash consistently when running in parallel.
-
-A single build takes around 30 min, and there are currently 15 builds for each commit, so expect the CI wrangling to occupy most of your day, as a background task.
-
-Once the CI workers are done, your wheels will show up at http://gensim-wheels.s3-website-us-east-1.amazonaws.com/
-.
-Download all wheels + generate sdist:
+Then, to download all wheels + generate sdist:
 
 ```sh
 tox -e download-wheels
 ```
-<!---
-Test gensim with [test PyPI](https://testpypi.python.org/pypi), check that all looks good after loading [on the Gensim page](https://testpypi.python.org/pypi?:action=display&name=gensim)
-```sh
-tox -e test-pypi
-```
--->
 
 Upload all wheels to [PyPI](https://pypi.python.org/pypi/gensim).
 
@@ -118,6 +93,8 @@ You can them delete them from S3 to save on AWS costs:
 ```sh
 aws --profile smart_open s3 rm --recursive s3://gensim-wheels/
 ```
+
+The AWS bucket automatically deletes older releases, so the above step is not strictly necessary.
 
 #### Build for `conda-forge`
 
