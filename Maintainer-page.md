@@ -11,7 +11,7 @@ To prepare a new release, first run:
 
 ```bash
 $ export RELEASE=1.2.3  # The version you'll be releasing
-$ bash release/prepare.sh
+$ bash release/prepare.sh $RELEASE
 ```
 
 The above command will do the following for you:
