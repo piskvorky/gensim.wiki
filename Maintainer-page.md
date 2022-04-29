@@ -7,7 +7,17 @@ For any major dependencies that have clear version-support/end-of-life policies,
 
 Check that all CI checks are passing.
 
-To prepare a new release, first run:
+To prepare a new release, first checkout a fresh copy of Gensim:
+
+```bash
+cd /tmp
+git clone git@github.com:RaRe-Technologies/gensim.git && cd /tmp/gensim
+git remote add upstream git@github.com:RaRe-Technologies/gensim.git
+pip install -e .
+pip install requests
+```
+
+And then run:
 
 ```bash
 $ export RELEASE=1.2.3  # The version you'll be releasing
