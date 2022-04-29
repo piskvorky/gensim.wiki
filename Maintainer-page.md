@@ -98,7 +98,7 @@ tox -e upload-wheels
 ```
 
 Check that the wheels have been uploaded properly to https://pypi.org/project/gensim/#files.
-You can them delete them from S3 to save on AWS costs:
+You can then delete them from S3 to save on AWS costs:
 
 ```sh
 aws --profile smart_open s3 rm --recursive s3://gensim-wheels/
