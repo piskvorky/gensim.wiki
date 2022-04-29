@@ -12,9 +12,9 @@ To prepare a new release, first checkout a fresh copy of Gensim:
 ```bash
 cd /tmp
 git clone git@github.com:RaRe-Technologies/gensim.git && cd /tmp/gensim
-git remote add upstream git@github.com:RaRe-Technologies/gensim.git
+git remote add upstream git@github.com:RaRe-Technologies/gensim.git  # expected by prepare.sh
 pip install -e .
-pip install requests
+pip install requests  # expected by update_changelog.py
 ```
 
 And then run:
