@@ -79,7 +79,9 @@ Once the build is successful, these wheels will end up on our [S3 bucket](http:/
 We'll use the wheelhouse project to download these wheels to your local dev machine and then publish them to PyPI.
 Before you do that:
 
-1. Confirm the CI workers are done, and that all wheels built successfully
+1. Confirm the CI workers are done at https://github.com/RaRe-Technologies/gensim/actions, and that all wheels built successfully:
+    ![Screenshot (14)](https://user-images.githubusercontent.com/610412/166137429-6e5e7785-b502-4e4a-99fb-9e585d19a6e2.png)
+
 2. Confirm the wheels made it to http://gensim-wheels.s3-website-us-east-1.amazonaws.com/ - look for the particular release in the filenames.
 
 
