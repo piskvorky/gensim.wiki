@@ -96,6 +96,7 @@ Upload all wheels to [PyPI](https://pypi.python.org/pypi/gensim).
 ⚠️ **The following command will make this release "public". From then on, `pip install -U gensim` will install this release!**
 
 ```sh
+pip install tox
 tox -e upload-wheels
 ```
 
