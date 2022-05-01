@@ -88,8 +88,8 @@ Before you do that:
 Then, to download all wheels + generate sdist:
 
 ```sh
-pip install tox
-tox -e download-wheels
+pip install wheelhouse_uploader twine
+python setup.py sdist fetch_artifacts
 ```
 
 Upload all wheels to [PyPI](https://pypi.python.org/pypi/gensim).
@@ -97,7 +97,7 @@ Upload all wheels to [PyPI](https://pypi.python.org/pypi/gensim).
 ⚠️ **The following command will make this release "public". From then on, `pip install -U gensim` will install this release!**
 
 ```sh
-tox -e upload-wheels
+twine upload dist/gensim-"$RELEASE"*
 ```
 
 Check that the wheels have been uploaded properly to https://pypi.org/project/gensim/#files.
@@ -120,9 +120,8 @@ More information about `conda-forge` is available in [conda-forge/gensim-feedsto
 Update the documentation at http://radimrehurek.com/gensim:
 
 ```sh
-tox -e compile,docs
-cd docs/src
-make upload
+python setup.py build_ext --inplace
+make -C docs/src html upload
 ```
 
 #### Update Gensim version to report the next release
