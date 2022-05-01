@@ -88,6 +88,7 @@ Before you do that:
 Then, to download all wheels + generate sdist:
 
 ```sh
+pip install tox
 tox -e download-wheels
 ```
 
@@ -96,7 +97,6 @@ Upload all wheels to [PyPI](https://pypi.python.org/pypi/gensim).
 ⚠️ **The following command will make this release "public". From then on, `pip install -U gensim` will install this release!**
 
 ```sh
-pip install tox
 tox -e upload-wheels
 ```
 
