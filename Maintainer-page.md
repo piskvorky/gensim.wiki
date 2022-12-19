@@ -74,7 +74,7 @@ Add text description in https://github.com/piskvorky/gensim/tags (typically, cop
 #### Build wheels for all platforms
 
 Our CI will build wheels for the release.
-You can see an example CI run [here](https://github.com/RaRe-Technologies/gensim/actions/runs/2218905000).
+We use Github Actions ([example](https://github.com/RaRe-Technologies/gensim/actions/runs/2218905000)) for the majority of the builds, and Travis CI for aarch64 ([example](https://app.travis-ci.com/github/RaRe-Technologies/gensim/builds/258992319)).
 Once the build is successful, these wheels will end up on our [S3 bucket](http://gensim-wheels.s3-website-us-east-1.amazonaws.com/).
 We'll use the wheelhouse project to download these wheels to your local dev machine and then publish them to PyPI.
 Before you do that:
