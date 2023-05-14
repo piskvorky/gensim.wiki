@@ -117,6 +117,7 @@ Documentation
 The [public API documentation](https://radimrehurek.com/gensim/) is automatically generated from docstrings, via [Sphinx](http://sphinx.pocoo.org):
 
 ```bash
+pip install ".[docs]"
 tox -e compile,docs  # generate new docs version, will be available in docs/src/_build/html
 cd docs/src
 make upload  # upload new docs to site (need ssh permissions)
